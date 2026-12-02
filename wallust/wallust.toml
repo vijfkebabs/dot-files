@@ -1,5 +1,6 @@
 [templates]
 hypr = { template = 'colors.lua',               target = '~/.config/hypr/colors.lua' }
+mango = { template = 'mango.conf',              target = '~/.config/mango/colors.conf' }
 waybar = { template = 'waybar.template.css',    target = '~/.config/waybar/wallust/colors-waybar.css' }
 rofi = { template = "colors.rasi",              target = "~/.config/rofi/colors.rasi" }
 kitty = { template = "colors-kitty.conf",       target = "~/.config/kitty/colors-kitty.conf" }

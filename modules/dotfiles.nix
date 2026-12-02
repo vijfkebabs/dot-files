@@ -8,6 +8,7 @@ let
     fastfetch = "fastfetch";
     fish = "fish";
     hypr = "hypr";
+    mango = "mango";
     kitty = "kitty";
     nvim = "nvim";
     qutebrowser = "qutebrowser";
@@ -16,6 +17,7 @@ let
     swaync = "swaync";
     wallust = "wallust";
     waybar = "waybar";
+    "quickshell/wallpaper-picker" = "quickshell/wallpaper-picker";
     waypaper = "waypaper";
     wezterm = "WezTerm";
     windhawk = "windhawk";
@@ -30,6 +32,7 @@ in
     btop
     fastfetch
     fish
+    git
     kitty
     neovim
     pywalfox-native
@@ -39,7 +42,6 @@ in
     spicetify-cli
     swaynotificationcenter
     vscode
-    waybar
     waypaper
     wallust
     wezterm
@@ -58,6 +60,10 @@ in
   home.file."Pictures/wallpapers".source = link "${repo}/wallpapers";
   home.file.".config/Code/User/settings.json".source =
     link "${repo}/.vscode/settings.json";
+  home.file.".local/bin/dotfile-switcher" = {
+    source = link "${repo}/scripts/dotfile-switcher";
+    executable = true;
+  };
 
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \

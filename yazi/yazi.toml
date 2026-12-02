@@ -4,6 +4,6 @@ url = "*"
 run = "git"
 
 [[plugin.prepend_fetchers]]
-group  = "git"
+group = "git"
 url = "*/"
 run = "git"

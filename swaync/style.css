@@ -1,67 +1,67 @@
 :root {
-  --cc-bg: #0F0F14ee; /* ~0.94 opacity */
-  --noti-border-color: #994D84bf; /* ~0.72 opacity */
-  --noti-bg: #0F0F14;
+  --cc-bg: #12121Aee; /* ~0.94 opacity */
+  --noti-border-color: #527074bf; /* ~0.72 opacity */
+  --noti-bg: #12121A;
   --noti-bg-alpha: 0.6;
-  --noti-bg-darker: #38383C;
-  --noti-bg-hover: #978CA3;
-  --noti-bg-focus: #994D84bf;
-  --noti-close-bg: #978CA3;
-  --noti-close-bg-hover: #040590;
-  --text-color: #E9DFF6;
-  --text-color-disabled: #978CA3;
-  --bg-selected: #994D84;
+  --noti-bg-darker: #150D1D;
+  --noti-bg-hover: #536E8D;
+  --noti-bg-focus: #527074bf;
+  --noti-close-bg: #536E8D;
+  --noti-close-bg-hover: #546A7A;
+  --text-color: #9CB8DA;
+  --text-color-disabled: #536E8D;
+  --bg-selected: #527074;
   --border-radius: 5px;
   --border: 1px solid var(--noti-border-color);
   --notification-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-@define-color cc-bg #0F0F14ee;
-@define-color noti-border-color #994D84bf;
-@define-color noti-bg #0F0F14ee;
-@define-color noti-bg-opaque #0F0F14;
-@define-color noti-bg-darker #38383C;
-@define-color noti-bg-hover #978CA3;
-@define-color noti-bg-hover-opaque #978CA3;
-@define-color noti-bg-focus #994D84bf;
-@define-color noti-close-bg #978CA3;
-@define-color noti-close-bg-hover #040590;
-@define-color text-color #E9DFF6;
-@define-color text-color-disabled #978CA3;
-@define-color bg-selected #994D84;
+@define-color cc-bg #12121Aee;
+@define-color noti-border-color #527074bf;
+@define-color noti-bg #12121Aee;
+@define-color noti-bg-opaque #12121A;
+@define-color noti-bg-darker #150D1D;
+@define-color noti-bg-hover #536E8D;
+@define-color noti-bg-hover-opaque #536E8D;
+@define-color noti-bg-focus #527074bf;
+@define-color noti-close-bg #536E8D;
+@define-color noti-close-bg-hover #546A7A;
+@define-color text-color #9CB8DA;
+@define-color text-color-disabled #536E8D;
+@define-color bg-selected #527074;
 
 .notification-row .notification-background .notification.critical {
-  border-color: #040590;
+  border-color: #546A7A;
 }
 
 .notification-row .notification-background .notification.low {
-  border-color: #51172F;
+  border-color: #4F2548;
 }
 
 .notification-row .notification-background .notification .notification-default-action:hover,
 .notification-row .notification-background .notification .notification-action > button:hover {
-  background: #978CA3;
+  background: #536E8D;
 }
 
 .control-center {
-  background: #0F0F14ee;
-  border: 1px solid #994D84bf;
+  background: #12121Aee;
+  border: 1px solid #527074bf;
 }
 
 .control-center .widget-title,
 .control-center .widget-title > label {
-  color: #E9DFF6;
+  color: #9CB8DA;
 }
 
 .control-center .widget-title > button {
-  background: #51172F;
-  color: #0F0F14;
+  background: #4F2548;
+  color: #12121A;
 }
 
 .control-center .widget-title > button:hover {
-  background: #51172F;
+  background: #4F2548;
 }
 
 .widget-dnd > switch:checked {
-  background: #994D84;
+  background: #527074;
 }

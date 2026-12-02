@@ -11,9 +11,17 @@ c.colors.tabs.even.bg = "#212121"
 c.colors.tabs.odd.bg = "#212121"
 c.colors.tabs.selected.even.bg = "#212121"
 c.colors.tabs.selected.odd.bg = "#212121"
+c.fileselect.handler = "external"
+c.fileselect.single_file.command = ["kitty", "yazi", "--chooser-file={}"]
+c.fileselect.multiple_files.command = ["kitty", "yazi", "--chooser-file={}"]
+c.fileselect.folder.command = ["kitty", "yazi", "--cwd-file={}"]
+c.downloads.location.directory = "~"
+c.downloads.location.prompt = True
 config.set("colors.webpage.darkmode.enabled", True, "*://youtube.com/*")
 config.set("colors.webpage.darkmode.enabled", True, "*://*.youtube.com/*")
 config.set("colors.webpage.darkmode.enabled", True, "*://orion.hogent.be/*")
+config.set("colors.webpage.darkmode.enabled", True, "*://hogenttin.github.io/*")
+config.set("colors.webpage.darkmode.enabled", True, "*://krisbuytaert.be/*")
 c.tabs.position = "top"
 c.url.start_pages = [(Path.home() / ".config" / "qutebrowser" / "startpage" / "index.html").as_uri()]
 c.url.default_page = c.url.start_pages[0]

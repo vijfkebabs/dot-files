@@ -1,0 +1,351 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+state_dir="$data_home/dotfile-switcher"
+profiles_dir="$state_dir/profiles"
+backups_dir="$state_dir/backups"
+active_file="$state_dir/active"
+rofi_bin="${ROFI_BIN:-rofi}"
+
+config_ids=(
+    hypr mango sway waybar quickshell rofi wofi kitty alacritty foot wezterm
+    nvim helix fish zsh bash btop yazi qutebrowser swaync mako dunst
+    hyprlock swaylock waypaper wallust gtk-3.0 gtk-4.0
+)
+
+declare -A config_labels=(
+    [hypr]="Hyprland"
+    [mango]="Mango"
+    [sway]="Sway"
+    [waybar]="Waybar"
+    [quickshell]="QuickShell"
+    [rofi]="Rofi"
+    [wofi]="Wofi"
+    [kitty]="Kitty"
+    [alacritty]="Alacritty"
+    [foot]="Foot"
+    [wezterm]="WezTerm"
+    [nvim]="Neovim"
+    [helix]="Helix"
+    [fish]="Fish"
+    [zsh]="Zsh"
+    [bash]="Bash"
+    [btop]="btop"
+    [yazi]="Yazi"
+    [qutebrowser]="qutebrowser"
+    [swaync]="SwayNC"
+    [mako]="Mako"
+    [dunst]="Dunst"
+    [hyprlock]="Hyprlock"
+    [swaylock]="Swaylock"
+    [waypaper]="Waypaper"
+    [wallust]="Wallust"
+    [gtk-3.0]="GTK 3"
+    [gtk-4.0]="GTK 4"
+)
+
+mkdir -p "$profiles_dir" "$backups_dir"
+
+menu() {
+    local prompt="$1"
+    shift
+    printf '%s\n' "$@" | "$rofi_bin" -dmenu -i -p "$prompt"
+}
+
+message() {
+    "$rofi_bin" -e "$1"
+}
+
+config_path() {
+    printf '%s/%s' "$config_home" "$1"
+}
+
+valid_config_id() {
+    local candidate
+    for candidate in "${config_ids[@]}"; do
+        [[ "$1" == "$candidate" ]] && return 0
+    done
+    return 1
+}
+
+valid_backup_id() {
+    [[ "$1" =~ ^[0-9]{8}-[0-9]{6}-[0-9]+$ ]]
+}
+
+restore_backup() {
+    local backup_dir="$1"
+    local manifest="$backup_dir/manifest"
+    local attempt_dir="$backup_dir/after-restore-$(date +%s)-$$"
+    local id had target
+    local -A seen=()
+
+    if [[ ! -f "$manifest" ]]; then
+        message "The backup is incomplete; no configs were changed."
+        return 1
+    fi
+
+    while IFS=$'\t' read -r id had; do
+        [[ -n "$id" ]] || continue
+        if ! valid_config_id "$id" || [[ -n "${seen[$id]:-}" ]] \
+            || [[ "$had" != "0" && "$had" != "1" ]] \
+            || { [[ "$had" == "1" ]] && [[ ! -e "$backup_dir/original/$id" && ! -L "$backup_dir/original/$id" ]]; }; then
+            message "The backup is incomplete or invalid; no configs were changed."
+            return 1
+        fi
+        seen["$id"]=1
+    done < "$manifest"
+
+    mkdir -p "$attempt_dir"
+    while IFS=$'\t' read -r id had; do
+        [[ -n "$id" ]] || continue
+        target="$(config_path "$id")"
+        if [[ -e "$target" || -L "$target" ]]; then
+            if ! mv -- "$target" "$attempt_dir/$id"; then
+                message "Could not move the active $id config; restore stopped."
+                return 1
+            fi
+        fi
+        if [[ "$had" == "1" ]]; then
+            mkdir -p "$(dirname "$target")"
+            if ! mv -- "$backup_dir/original/$id" "$target"; then
+                message "Could not restore ${config_labels[$id]:-$id}; the active version is preserved at $attempt_dir/$id."
+                return 1
+            fi
+        fi
+    done < "$manifest"
+}
+
+restore_active() {
+    local backup_id
+    if [[ ! -f "$active_file" ]]; then
+        message "Your original configs are already active."
+        return 0
+    fi
+
+    IFS= read -r backup_id < "$active_file"
+    if ! valid_backup_id "$backup_id" || [[ ! -d "$backups_dir/$backup_id" ]]; then
+        message "The active backup record is invalid. No configs were changed."
+        return 1
+    fi
+    if ! restore_backup "$backups_dir/$backup_id"; then
+        return 1
+    fi
+    rm -- "$active_file"
+    message "Restored your saved configs. The tried profile is kept in $profiles_dir."
+}
+
+config_source() {
+    local repo="$1"
+    local id="$2"
+
+    if [[ -d "$repo/.config/$id" && ! -L "$repo/.config" && ! -L "$repo/.config/$id" ]]; then
+        printf '%s/.config/%s' "$repo" "$id"
+    elif [[ -d "$repo/$id" && ! -L "$repo/$id" ]]; then
+        printf '%s/%s' "$repo" "$id"
+    else
+        return 1
+    fi
+}
+
+repo_name() {
+    local url="$1"
+    local path name owner
+
+    path="${url%%\?*}"
+    path="${path%/}"
+    name="${path##*/}"
+    name="${name%.git}"
+    owner="${path%/*}"
+    owner="${owner##*/}"
+    name="${owner:+$owner-}$name"
+    name="$(printf '%s' "$name" | tr -cs '[:alnum:]._-' '-')"
+    name="${name#-}"
+    name="${name%-}"
+    [[ -n "$name" && "$name" != "." && "$name" != ".." ]] || return 1
+    printf '%s' "$name"
+}
+
+add_profile() {
+    local url name temp_dir destination
+
+    url="$(printf '' | "$rofi_bin" -dmenu -p 'HTTPS or SSH Git URL') " || return 0
+    url="${url% }"
+    [[ -n "$url" ]] || return 0
+    case "$url" in
+        https://*|ssh://*|git@*:* ) ;;
+        *)
+            message "Use an HTTPS or SSH Git URL. No other Git transports are allowed."
+            return 1
+            ;;
+    esac
+    [[ "$url" != *[$'\n\r\t ']* ]] || {
+        message "The repository URL cannot contain spaces or newlines."
+        return 1
+    }
+
+    name="$(repo_name "$url")" || {
+        message "Could not derive a safe profile name from that URL."
+        return 1
+    }
+    destination="$profiles_dir/$name"
+    if [[ -e "$destination" ]]; then
+        message "Profile '$name' already exists. Remove it first or use a different repository name."
+        return 1
+    fi
+
+    temp_dir="$(mktemp -d "$profiles_dir/.import.XXXXXX")"
+    if ! git -c core.hooksPath=/dev/null clone --depth 1 --no-checkout -- "$url" "$temp_dir/repo" \
+        || ! mkdir "$temp_dir/tree" \
+        || ! git -C "$temp_dir/repo" archive --format=tar HEAD | tar -xf - -C "$temp_dir/tree"; then
+        rm -rf -- "$temp_dir"
+        message "Could not import that repository. Check the URL and your Git access."
+        return 1
+    fi
+
+    printf '%s\n' "$url" > "$temp_dir/tree/.dotfile-switcher-source"
+    mv -- "$temp_dir/tree" "$destination"
+    rm -rf -- "$temp_dir"
+    message "Imported '$name'. The switcher will never run the repo's install scripts."
+}
+
+list_profiles() {
+    find "$profiles_dir" -mindepth 1 -maxdepth 1 -type d ! -name '.import.*' -printf '%f\n' | sort -f
+}
+
+apply_profile() {
+    local profile="$1"
+    local repo="$profiles_dir/$profile"
+    local -a found=()
+    local -a choices=()
+    local -a selected=()
+    local -A source_paths=()
+    local id source chosen line confirm backup_id backup_dir manifest had target
+    local source_config
+
+    [[ -d "$repo" ]] || {
+        message "That profile is no longer available."
+        return 1
+    }
+    for id in "${config_ids[@]}"; do
+        if source_config="$(config_source "$repo" "$id")"; then
+            found+=("$id")
+            choices+=("$id  —  ${config_labels[$id]}")
+            source_paths["$id"]="$source_config"
+        fi
+    done
+    if ((${#found[@]} == 0)); then
+        message "No supported config folders found. Supported apps are listed in the switcher docs."
+        return 1
+    fi
+
+    chosen="$(printf '%s\n' "${choices[@]}" | "$rofi_bin" -dmenu -i -multi-select -p "Select configs to try")" || return 0
+    [[ -n "$chosen" ]] || return 0
+    while IFS= read -r line; do
+        id="${line%% *}"
+        valid_config_id "$id" || continue
+        for source in "${found[@]}"; do
+            [[ "$source" == "$id" ]] && selected+=("$id")
+        done
+    done <<< "$chosen"
+    ((${#selected[@]} > 0)) || return 0
+
+    confirm="$(menu "Configs will be backed up; foreign configs are untrusted" \
+        "Cancel" \
+        "Apply ${#selected[@]} selected config(s) from $profile")" || return 0
+    [[ "$confirm" == "Apply ${#selected[@]} selected config(s) from $profile" ]] || return 0
+
+    if [[ -f "$active_file" ]] && ! restore_active; then
+        return 1
+    fi
+
+    backup_id="$(date +%Y%m%d-%H%M%S)-$$"
+    backup_dir="$backups_dir/$backup_id"
+    mkdir -p "$backup_dir/original"
+    : > "$backup_dir/manifest.tmp"
+
+    for id in "${selected[@]}"; do
+        target="$(config_path "$id")"
+        had=0
+        if [[ -e "$target" || -L "$target" ]]; then
+            had=1
+            if ! mv -- "$target" "$backup_dir/original/$id"; then
+                mv -- "$backup_dir/manifest.tmp" "$backup_dir/manifest"
+                if ! restore_backup "$backup_dir"; then
+                    message "Could not back up $target, and rollback was incomplete. Saved copies are in $backup_dir."
+                    return 1
+                fi
+                message "Could not back up $target; stopped before applying the profile."
+                return 1
+            fi
+        fi
+        printf '%s\t%s\n' "$id" "$had" >> "$backup_dir/manifest.tmp"
+    done
+    mv -- "$backup_dir/manifest.tmp" "$backup_dir/manifest"
+
+    for id in "${selected[@]}"; do
+        target="$(config_path "$id")"
+        mkdir -p "$(dirname "$target")"
+        if ! cp -a -- "${source_paths[$id]}" "$target"; then
+            if restore_backup "$backup_dir"; then
+                message "Applying $profile failed. Your saved configs were restored."
+            else
+                message "Applying $profile failed and rollback was incomplete. Saved copies are in $backup_dir."
+            fi
+            return 1
+        fi
+    done
+
+    printf '%s\n' "$backup_id" > "$active_file"
+    message "Applied '$profile'. Reload apps yourself to test it; choose 'Restore my original configs' to undo."
+}
+
+try_profile() {
+    local profile
+    mapfile -t profiles < <(list_profiles)
+    if ((${#profiles[@]} == 0)); then
+        message "No profiles yet. Choose 'Add a Git repository' first."
+        return 0
+    fi
+    profile="$(printf '%s\n' "${profiles[@]}" | "$rofi_bin" -dmenu -i -p 'Choose a dotfile profile')" || return 0
+    [[ -n "$profile" ]] || return 0
+    [[ "$profile" != */* && "$profile" != "." && "$profile" != ".." ]] || return 1
+    apply_profile "$profile"
+}
+
+remove_profile() {
+    local profile confirm
+    mapfile -t profiles < <(list_profiles)
+    if ((${#profiles[@]} == 0)); then
+        message "There are no imported profiles to remove."
+        return 0
+    fi
+    profile="$(printf '%s\n' "${profiles[@]}" | "$rofi_bin" -dmenu -i -p 'Remove an imported profile')" || return 0
+    [[ -n "$profile" && "$profile" != */* && "$profile" != "." && "$profile" != ".." ]] || return 0
+    confirm="$(menu "Remove downloaded profile '$profile'?" "Cancel" "Remove $profile")" || return 0
+    [[ "$confirm" == "Remove $profile" ]] || return 0
+    rm -rf -- "$profiles_dir/$profile"
+    message "Removed '$profile'."
+}
+
+main() {
+    local choice
+    choice="$(menu "Dotfile profiles" \
+        "Add a Git repository" \
+        "Try an imported profile" \
+        "Restore my original configs" \
+        "Remove an imported profile" \
+        "Quit")" || exit 0
+
+    case "$choice" in
+        "Add a Git repository") add_profile ;;
+        "Try an imported profile") try_profile ;;
+        "Restore my original configs") restore_active ;;
+        "Remove an imported profile") remove_profile ;;
+        *) exit 0 ;;
+    esac
+}
+
+main "$@"

@@ -23,6 +23,7 @@
         hypr = import ./modules/hypr.nix;
         kitty = import ./modules/kitty.nix;
         rofi = import ./modules/rofi.nix;
+        quickshell = import ./modules/quickshell.nix;
         waybar = import ./modules/waybar.nix;
         waypaper = import ./modules/waypaper.nix;
         wallust = import ./modules/wallust.nix;
@@ -33,6 +34,7 @@
             self.homeManagerModules.hypr
             self.homeManagerModules.kitty
             self.homeManagerModules.rofi
+            self.homeManagerModules.quickshell
             self.homeManagerModules.waybar
             self.homeManagerModules.waypaper
             self.homeManagerModules.wallust

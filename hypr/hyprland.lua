@@ -11,7 +11,7 @@ hl.monitor({
 require("hyprland.animations")
 require("hyprland.decoration")
 require("hyprland.env")
-require("hyprland.execs")
+require("hyprland.autoexecs")
 require("hyprland.general")
 require("hyprland.gestures")
 require("hyprland.input")

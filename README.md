@@ -22,6 +22,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 | --- | --- | --- |
 | [`hypr/`](./hypr) | [Hyprland](https://hypr.land/) config written in **Lua**, wallpaper script, wallust colors | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
+| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, launched alongside Waybar | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
 | [`kitty/`](./kitty) | [kitty](https://sw.kovidgoyal.net/kitty/) terminal config and generated colors | Linux / macOS |
@@ -94,8 +95,11 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |-- kitty.nix
 |   |-- rofi.nix
 |   |-- wallust.nix
+|   |-- quickshell.nix
 |   |-- waybar.nix
 |   `-- waypaper.nix
+|-- scripts/
+|   `-- dotfile-switcher
 |-- nvim/
 |   |-- .gitignore
 |   |-- .neoconf.json
@@ -185,6 +189,10 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |   |-- vencord.theme.css
 |   |   `-- waybar.template.css
 |   `-- wallust.toml
+|-- quickshell/
+|   `-- wallpaper-picker/
+|       |-- shell.qml
+|       `-- WallpaperPicker.qml
 |-- waybar/
 |   |-- cachyos-yellow.svg
 |   |-- config.jsonc
@@ -278,7 +286,7 @@ Then copy or symlink each folder to its place (back up your own configs first). 
  
 ### Dependencies
  
-Used by the Hyprland config and its keybinds: `hyprland`, `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `udiskie`, `syncthing`, `hyprtasking` (via `hyprpm`) and `quickshell`. Install what you actually use.
+Used by the Wayland config and its keybinds: `hyprland`, `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`). Install what you actually use.
  
 The fonts are JetBrainsMono Nerd Font.
 
@@ -308,7 +316,8 @@ Some keybinds (`SUPER` is the main modifier):
 | --- | --- |
 | `SUPER + Space` | Rofi app launcher |
 | `SUPER + T` | Terminal (kitty) |
-| `SUPER + W` / `SUPER + SHIFT + W` | Waypaper / random wallpaper |
+| `SUPER + W` / `SUPER + SHIFT + W` | QuickShell wallpaper picker / random wallpaper |
+| `SUPER + ALT + O` | Dotfile profile switcher |
 | `SUPER + P` / `SUPER + SHIFT + P` | Region screenshot / color picker |
 | `SUPER + N` | Toggle notification center |
 | `SUPER + K` | Switch keyboard layout |
@@ -355,22 +364,36 @@ Change the wallpaper and re-theme everything with the included script:
 ~/.config/hypr/scripts/wall.sh /path/to/wallpaper.png
 ```
  
-It runs `awww img`, `wallust run` and `hyprctl reload`. To use it from Waypaper, set it as the post command with `$wallpaper` as the argument.
+It runs `awww img`, `wallust run` and reloads Hyprland when active. The QuickShell picker also refreshes SwayNC, qutebrowser, VS Code and Pywalfox after changing wallpapers.
  
 After wallust runs:
  
-- **Kitty, Waybar, Rofi, Hyprland:** pick up the new colors on reload or next launch.
+- **Kitty, QuickShell, Rofi, Hyprland:** pick up the new colors on reload or next launch. QuickShell watches the generated Wallust palette.
 - **Neovim:** run `:colorscheme wallust` (or restart Neovim) to load the new colors.
 - **Vencord:** enable `wallust.theme.css` under Settings → Vencord → Themes once.
 - **btop:** set `color_theme = "wallust"` in `btop.conf` and restart btop.
 - **Spicetify:** run `spicetify apply` to load the new `color.ini`.
-### Waybar
+### Waybar and QuickShell wallpaper picker
  
 ```bash
 ln -sfn "$PWD/waybar" ~/.config/waybar
+ln -sfn "$PWD/quickshell/wallpaper-picker" ~/.config/quickshell/wallpaper-picker
+quickshell --config wallpaper-picker
 ```
  
-Workspaces on the left, clock in the center, and media (MPRIS), volume, CPU, memory, battery, Bluetooth, Wi-Fi, notifications and lock on the right. `wallust/colors-waybar.css` is generated.
+Waybar is the system bar. The separate QuickShell picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. The picker uses the configured wallpaper folder, previews images in a searchable three-column grid, and applies them with awww before regenerating Wallust colors.
+
+### Dotfile profile switcher
+
+Install the launcher and open it with `SUPER + ALT + O`:
+
+```bash
+mkdir -p ~/.local/bin
+ln -sfn "$PWD/scripts/dotfile-switcher" ~/.local/bin/dotfile-switcher
+dotfile-switcher
+```
+
+Add an HTTPS or SSH Git repository, choose only the supported app configs you want to try, then apply them. The switcher keeps the original configs under `~/.local/share/dotfile-switcher/backups`; choose **Restore my original configs** to switch back. It imports repository files without running install scripts and limits changes to selected folders such as `hypr`, `mango`, `waybar`, `kitty`, `nvim`, `fish`, and `rofi` under `~/.config`. Reload the apps you want to try manually. Config files themselves are still untrusted code: only apply and launch configs from repositories you trust. Profiles are kept separately under `~/.local/share/dotfile-switcher/profiles`.
  
 ### Rofi
  
@@ -512,7 +535,8 @@ On NixOS the Linux configs are linked by a flake using [Home Manager](https://gi
 | `modules/hypr.nix` | `hyprland` | Package module only; `dotfiles.nix` links `~/.config/hypr` |
 | `modules/kitty.nix` | `kitty` | Package module only; `dotfiles.nix` links `~/.config/kitty` |
 | `modules/rofi.nix` | `rofi` | Package module only; `dotfiles.nix` links `~/.config/rofi` |
-| `modules/waybar.nix` | `waybar` | Package module only; `dotfiles.nix` links `~/.config/waybar` |
+| `modules/quickshell.nix` | `quickshell` | Package module; `dotfiles.nix` links `~/.config/quickshell/wallpaper-picker` |
+| `modules/waybar.nix` | `waybar` | Package module; `dotfiles.nix` links `~/.config/waybar` |
 | `modules/waypaper.nix` | `waypaper`, `awww` | Package module only; `dotfiles.nix` links `~/.config/waypaper` |
 | `modules/wallust.nix` | `wallust` | Package module only; `dotfiles.nix` links `~/.config/wallust` |
 | `modules/apps.nix` | btop, fastfetch, SwayNC, VS Code, Discord/Vencord, Spotify, Spicetify and Pywalfox | App packages and shell initialization |
@@ -564,7 +588,7 @@ home-manager switch --flake ~/Documents/dot-files#itlab
 ### 3. First login
  
 1. Log out and choose **Hyprland** in the login manager, or run `Hyprland` from a TTY.
-2. Open `waypaper` and pick a wallpaper (or run `~/.config/hypr/scripts/wall.sh <image>`). This runs wallust and generates the color files for Hyprland, Waybar, Rofi and kitty.
+2. Press `SUPER + W` to open the QuickShell wallpaper picker (or run `~/.config/hypr/scripts/wall.sh <image>`). This applies the wallpaper with awww and generates the color files for Hyprland, QuickShell, Rofi and kitty.
 3. Reload with `hyprctl reload` if something is not themed yet.
  
 ### NixOS notes
@@ -625,7 +649,7 @@ The config starts [komorebi](https://github.com/LGUG2323/komorebi) with `whkd` (
  
 ## Wallpapers
  
-`wallpapers/` is a collection of wallpapers. Point Waypaper at it (or at a copy) and pick one with `SUPER + W`.
+`wallpapers/` is the collection used by the QuickShell picker and Waypaper fallback. Open the picker with `SUPER + W`; use `SUPER + SHIFT + W` to choose one randomly.
  
 ## Notes
  

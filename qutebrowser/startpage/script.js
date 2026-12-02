@@ -16,8 +16,8 @@ const engines = {
   'gh ':  'https://github.com/search?q=',
   'aw ':  'https://wiki.archlinux.org/index.php?search=',
   'yt ':  'https://youtube.com/results?search_query=',
-  'cd':   'https://claude.ai',
   'ddg ': 'https://duckduckgo.com/?kae=d&q=',
+  'sp ': 'https://startpage.com/search?query=',
 };
 const def = 'https://duckduckgo.com/?kae=d&q=';
 

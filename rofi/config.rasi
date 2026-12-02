@@ -76,7 +76,7 @@ configuration {
 @import "colors.rasi"
 
 * {
-    font: "CaskaydiaCove Nerd Font, bold 12";
+    font: "JetBrainsMono Nerd Font, bold 12";
 }
 
 /* Main Rofi window */

@@ -1,10 +1,10 @@
 :root {
-  --base: #111019;
-  --surface: #0D0821;
-  --rose: #572BAB;
-  --iris: #7C44C5;
-  --text: #EDA3FF;
-  --muted: #9B54CE;
-  --wallpaper: url("/home/bruinhol/Documents/dot-files/wallpapers/newblackhole3purple.png");
+  --base: #12121A;
+  --surface: #150D1D;
+  --rose: #546A7A;
+  --iris: #527074;
+  --text: #9CB8DA;
+  --muted: #536E8D;
+  --wallpaper: url("/home/bruinhol/Documents/dot-files/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z.gif");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

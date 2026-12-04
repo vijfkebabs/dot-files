@@ -21,6 +21,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 | Folder | What it contains | Platform |
 | --- | --- | --- |
 | [`hypr/`](./hypr) | [Hyprland](https://hypr.land/) config written in **Lua**, wallpaper script, wallust colors | Linux |
+| [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
 | [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, launched alongside Waybar | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
@@ -35,7 +36,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 | [`Vencord/`](./Vencord) | [Vencord](https://vencord.dev/) settings, QuickCSS and the wallust theme | Any |
 | [`windhawk/`](./windhawk) | [Windhawk](https://windhawk.net/) mod settings (taskbar, Start menu, tray, ...) | Windows |
 | [`yasb/`](./yasb) | [YASB](https://github.com/amnweb/yasb) status bar config, styles, theme and wallpapers | Windows |
-| [`wallpapers/`](./wallpapers) | Wallpaper collection used with awww / waypaper | Any |
+| `~/Documents/wallpapers` | Separate wallpaper collection repo used with awww / Waypaper | Any |
 | [`flake.nix`](./flake.nix), [`modules/`](./modules) | Nix flake and [Home Manager](https://github.com/nix-community/home-manager) modules that link the Linux configs above | NixOS |
  
 ## Project tree
@@ -85,6 +86,18 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |   |-- functions.lua
 |   |   `-- json.lua
 |   `-- variables.lua
+|-- mango/
+|   |-- animations.conf
+|   |-- autostart.conf
+|   |-- colors.conf
+|   |-- config.conf
+|   |-- env.conf
+|   |-- general.conf
+|   |-- input.conf
+|   |-- keybinds.conf
+|   |-- rules.conf
+|   `-- scripts/
+|       `-- wall.sh
 |-- kitty/
 |   |-- colors-kitty.conf
 |   `-- kitty.conf
@@ -170,7 +183,6 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |   `-- settings.json
 |   `-- themes/
 |       `-- wallust.theme.css
-|-- wallpapers/  
 |-- wallust/
 |   |-- templates/
 |   |   |-- btop.theme
@@ -275,10 +287,12 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowc awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
+
+The wallpaper collection is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
  
 Then copy or symlink each folder to its place (back up your own configs first). Exact paths are listed per tool below. On NixOS, follow the [NixOS](#nixos) section instead, which does the linking for you.
  
@@ -286,7 +300,7 @@ Then copy or symlink each folder to its place (back up your own configs first). 
  
 ### Dependencies
  
-Used by the Wayland config and its keybinds: `hyprland`, `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
 The fonts are JetBrainsMono Nerd Font.
 
@@ -332,6 +346,17 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 ```
+
+### MangoWC
+
+`mango/` is an alternative compositor configuration converted from the Hyprland setup. It starts Waybar and the QuickShell wallpaper picker with the same wallpaper shortcuts, and uses Mango's built-in overview instead of the Hyprland tasking plugin. Install MangoWC and the shared tools you use from the [dependencies](#dependencies) list, then link and validate the config:
+
+```bash
+ln -sfn "$PWD/mango" ~/.config/mango
+mango -p ~/.config/mango/config.conf
+```
+
+Choose Mango from your login manager to start the session. `SUPER + W` opens the QuickShell wallpaper picker, `SUPER + SHIFT + W` chooses a random wallpaper, `SUPER + Space` opens Rofi, and `SUPER + M` quits Mango. The complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
  
 ### Wallust (dynamic theming)
  
@@ -531,7 +556,7 @@ On NixOS the Linux configs are linked by a flake using [Home Manager](https://gi
  
 | Module | Installs | Links |
 | --- | --- | --- |
-| `modules/dotfiles.nix` | The desktop, terminal, theme and cross-platform tools | Maps the repository directories into `~/.config`, with wallpapers in `~/Pictures/wallpapers` and VS Code settings in `~/.config/Code/User/settings.json` |
+| `modules/dotfiles.nix` | The desktop, terminal, theme and cross-platform tools | Maps the repository directories (including Mango) into `~/.config`, with wallpapers in `~/Pictures/wallpapers` and VS Code settings in `~/.config/Code/User/settings.json` |
 | `modules/hypr.nix` | `hyprland` | Package module only; `dotfiles.nix` links `~/.config/hypr` |
 | `modules/kitty.nix` | `kitty` | Package module only; `dotfiles.nix` links `~/.config/kitty` |
 | `modules/rofi.nix` | `rofi` | Package module only; `dotfiles.nix` links `~/.config/rofi` |
@@ -649,7 +674,7 @@ The config starts [komorebi](https://github.com/LGUG2323/komorebi) with `whkd` (
  
 ## Wallpapers
  
-`wallpapers/` is the collection used by the QuickShell picker and Waypaper fallback. Open the picker with `SUPER + W`; use `SUPER + SHIFT + W` to choose one randomly.
+The wallpaper collection lives in a separate repository at `~/Documents/wallpapers` and is used by the QuickShell picker and Waypaper fallback. Keep it at that path for the picker, Waypaper and Home Manager wallpaper link to work. Open the picker with `SUPER + W`; use `SUPER + SHIFT + W` to choose one randomly.
  
 ## Notes
  

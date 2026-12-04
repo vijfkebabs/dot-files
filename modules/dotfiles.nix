@@ -57,7 +57,8 @@ in
     }
   ) (lib.mapAttrs (_name: directory: link "${repo}/${directory}") xdgLinks);
 
-  home.file."Pictures/wallpapers".source = link "${repo}/wallpapers";
+  home.file."Pictures/wallpapers".source =
+    link "${config.home.homeDirectory}/Documents/wallpapers";
   home.file.".config/Code/User/settings.json".source =
     link "${repo}/.vscode/settings.json";
   home.file.".local/bin/dotfile-switcher" = {

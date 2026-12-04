@@ -5,6 +5,6 @@
   --iris: #527074;
   --text: #9CB8DA;
   --muted: #536E8D;
-  --wallpaper: url("/home/bruinhol/Documents/dot-files/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z.gif");
+  --wallpaper: url("/home/bruinhol/Documents/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z.gif");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

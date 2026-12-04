@@ -1,3 +1,115 @@
 {
-    "git.ignoreLimitWarning": true
+    "editor.renderWhitespace": "trailing",
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.fontLigatures": true,
+    "editor.fontFamily": "'JetBrainsMono Nerd Font Mono'",
+    "prettier.tabWidth": 4,
+    "editor.minimap.autohide": "scroll",
+    "security.workspace.trust.startupPrompt": "always",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "prettier.printWidth": 120,
+    "prettier.arrowParens": "avoid",
+    "workbench.colorTheme": "Wallust",
+    "workbench.list.smoothScrolling": true,
+    "editor.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true,
+    "javascript.preferences.importModuleSpecifierEnding": "minimal",
+    "typescript.preferences.importModuleSpecifierEnding": "minimal",
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "codeium.enableCodeLens": false,
+    "typescript.preferences.preferTypeOnlyAutoImports": true,
+    "editor.suggestSelection": "recentlyUsedByPrefix",
+    "editor.quickSuggestions": {
+        "comments": "off",
+        "strings": "off",
+        "other": "off"
+    },
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.parameterHints.enabled": false,
+    "editor.inlineSuggest.enabled": false,
+    "editor.wordBasedSuggestions": "off",
+    "editor.snippetSuggestions": "none",
+    "editor.acceptSuggestionOnCommitCharacter": false,
+    "github.copilot.enable": {
+        "*": false
+    },
+    "workbench.iconTheme": "catppuccin-mocha",
+    "git.enableSmartCommit": true,
+    "codeium.enableConfig": {
+        "*": false
+    },
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "doxdocgen.generic.boolReturnsTrueFalse": false,
+    "terminal.integrated.enableMultiLinePasteWarning": "never",
+    "qt-qml.qmlls.additionalImportPaths": ["/usr/lib/qt6/qml"],
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    "ruff.lineLength": 120,
+    "python.languageServer": "Pylance",
+    "editor.inlayHints.enabled": "off",
+    "qt-qml.qmlls.customExePath": "/usr/bin/qmlls6",
+    "qt-qml.doNotAskForQmllsDownload": true,
+    "workbench.activityBar.location": "top",
+    "files.autoSave": "afterDelay",
+    "chat.editing.confirmEditRequestRemoval": false,
+    "editor.inlineSuggest.edits.allowCodeShifting": "never",
+    "editor.inlineSuggest.edits.renderSideBySide": "never",
+    "editor.inlineSuggest.edits.showLongDistanceHint": false,
+    "github.copilot.nextEditSuggestions.allowWhitespaceOnlyChanges": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "github.copilot.nextEditSuggestions.extendedRange": false,
+    "github.copilot.nextEditSuggestions.fixes": false,
+    "window.zoomLevel": -0.5,
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true,
+        "https://www.reddit.com/search": true,
+        "https://www.reddit.com": true,
+        "https://*.reddit.com": true,
+        "https://www.reddit.com/r/hyprland/search": true,
+        "https://www.reddit.com/r/hyprland": true,
+        "https://www.reddit.com/r": true,
+        "https://www.google.com/search": true,
+        "https://man.archlinux.org/man/waybar-tray.5.en": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://man.archlinux.org": {
+            "approveRequest": false,
+            "approveResponse": true
+        },
+        "https://wiki.hypr.land/Configuring/Dispatchers": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://raw.githubusercontent.com": {
+            "approveRequest": false,
+            "approveResponse": true
+        }
+    },
+    "accessibility.verbosity.inlineCompletions": false,
+    "css.completion.completePropertyWithSemicolon": false,
+    "css.completion.triggerPropertyValueCompletion": false,
+    "git.confirmSync": false,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "explorer.confirmPasteNative": false,
+    "chat.tools.riskAssessment.enabled": false,
+    "chat.defaultConfiguration": {
+        "approvals": "allowAll"
+    },
+    "window.menuBarVisibility": "compact",
+    "github.copilot.chat.localIndex.enabled": true,
+    "chat.sessionSync.enabled": true
 }

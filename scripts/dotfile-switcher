@@ -11,7 +11,7 @@ active_file="$state_dir/active"
 rofi_bin="${ROFI_BIN:-rofi}"
 
 config_ids=(
-    hypr mango sway waybar quickshell rofi wofi kitty alacritty foot wezterm
+    hypr mango sway waybar quickshell rofi wofi fuzzel kitty alacritty foot wezterm
     nvim helix fish zsh bash btop yazi qutebrowser swaync mako dunst
     hyprlock swaylock waypaper wallust gtk-3.0 gtk-4.0
 )
@@ -24,6 +24,7 @@ declare -A config_labels=(
     [quickshell]="QuickShell"
     [rofi]="Rofi"
     [wofi]="Wofi"
+    [fuzzel]="Fuzzel"
     [kitty]="Kitty"
     [alacritty]="Alacritty"
     [foot]="Foot"

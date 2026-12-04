@@ -104,10 +104,10 @@
   },
 
   "custom/lock": {
-    "format": "\uf385",
-    "on-click": "~/.local/share/quickshell-lockscreen/lock.sh",
+    "format": " ",
+    "on-click": "quickshell --config wallpaper-picker ipc call power toggle",
     "tooltip": true,
-    "tooltip-format": "Lock Screen"
+    "tooltip-format": "Power Menu"
   },
 
   "custom/notification": {

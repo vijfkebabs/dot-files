@@ -102,7 +102,11 @@ opacity: 1;
 
 #custom-lock {
     min-width: 16px;
-    font-size: 14px;
+    background-image: url("cachyos-yellow.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+    margin-right: 3px;
 }
 
 #custom-bluetooth:hover,

@@ -55,7 +55,7 @@ Scope {
                     id: timeLabel
                     text: root.timeText
                     color: root.textColor
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: "GohuFont 14 Nerd Font Mono"
                     font.pixelSize: 64
                     font.weight: Font.DemiBold
                     style: Text.Outline
@@ -65,7 +65,7 @@ Scope {
                 Text {
                     text: root.secondsText
                     color: root.accentColor
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: "GohuFont 14 Nerd Font Mono"
                     font.pixelSize: 22
                     anchors.baseline: timeLabel.baseline
                     style: Text.Outline
@@ -76,7 +76,7 @@ Scope {
             Text {
                 text: root.dateText
                 color: root.mutedColor
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: "GohuFont 14 Nerd Font Mono"
                 font.pixelSize: 12
                 style: Text.Outline
                 styleColor: "#99000000"

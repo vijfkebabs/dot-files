@@ -212,7 +212,7 @@ Scope {
                         Text {
                             text: "Wallpapers"
                             color: root.textColor
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: "GohuFont 14 Nerd Font Mono"
                             font.pixelSize: 20
                             font.bold: true
                             anchors.verticalCenter: parent.verticalCenter
@@ -221,7 +221,7 @@ Scope {
                         Text {
                             text: `${root.filteredWallpapers.length} images`
                             color: root.mutedColor
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: "GohuFont 14 Nerd Font Mono"
                             font.pixelSize: 11
                             anchors.verticalCenter: parent.verticalCenter
                         }
@@ -240,7 +240,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: "Shuffle"
                                 color: root.textColor
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: "GohuFont 14 Nerd Font Mono"
                                 font.pixelSize: 11
                             }
                             MouseArea {
@@ -280,7 +280,7 @@ Scope {
                             color: root.textColor
                             selectionColor: root.accentColor
                             selectedTextColor: root.backgroundColor
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: "GohuFont 14 Nerd Font Mono"
                             font.pixelSize: 12
                             onTextChanged: root.searchText = text
                             Keys.onEscapePressed: root.close()
@@ -293,7 +293,7 @@ Scope {
                             visible: searchInput.text.length === 0
                             text: "Search wallpapers..."
                             color: root.mutedColor
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: "GohuFont 14 Nerd Font Mono"
                             font.pixelSize: 12
                         }
                     }
@@ -302,7 +302,7 @@ Scope {
                         visible: root.errorMessage !== ""
                         text: root.errorMessage
                         color: root.textColor
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: "GohuFont 14 Nerd Font Mono"
                         font.pixelSize: 11
                         wrapMode: Text.Wrap
                         width: parent.width
@@ -360,7 +360,7 @@ Scope {
                                         height: 22
                                         text: modelData.substring(modelData.lastIndexOf("/") + 1)
                                         color: root.textColor
-                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.family: "GohuFont 14 Nerd Font Mono"
                                         font.pixelSize: 10
                                         elide: Text.ElideMiddle
                                         verticalAlignment: Text.AlignVCenter
@@ -382,7 +382,7 @@ Scope {
                         visible: root.applying
                         text: `Applying ${root.pendingWallpaper.substring(root.pendingWallpaper.lastIndexOf("/") + 1)}…`
                         color: root.mutedColor
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: "GohuFont 14 Nerd Font Mono"
                         font.pixelSize: 11
                         width: parent.width
                     }

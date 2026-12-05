@@ -116,7 +116,7 @@ Scope {
                     Text {
                         text: "Power menu"
                         color: root.textColor
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: "GohuFont 14 Nerd Font Mono"
                         font.pixelSize: 22
                         font.bold: true
                     }
@@ -152,7 +152,7 @@ Scope {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: modelData.icon
                                         color: root.accentColor
-                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.family: "GohuFont 14 Nerd Font Mono"
                                         font.pixelSize: 22
                                     }
 
@@ -160,7 +160,7 @@ Scope {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: modelData.label
                                         color: root.textColor
-                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.family: "GohuFont 14 Nerd Font Mono"
                                         font.pixelSize: 14
                                     }
                                 }
@@ -179,7 +179,7 @@ Scope {
                         width: parent.width
                         text: root.errorMessage || "Esc or click outside to close"
                         color: root.errorMessage ? "#ff6b6b" : root.mutedColor
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: "GohuFont 14 Nerd Font Mono"
                         font.pixelSize: 11
                         wrapMode: Text.Wrap
                     }

@@ -4,7 +4,7 @@
 
 * {
     all: unset;
-    font-family: "JetBrainsMono Nerd Font ";
+    font-family: "GohuFont 14 Nerd Font Mono";
     font-size: 10px;
 }
 
@@ -53,6 +53,11 @@ window#waybar {
     margin: 0 1px;
     color: @overlay0;
     border-radius: 6px;
+}
+
+#workspaces button label,
+#tags button label {
+    font-size: 16px;
 }
 
 #workspaces button.active,

@@ -26,13 +26,12 @@ Scope {
         errorMessage = "";
     }
 
-    function runAction(action) {
-        if (action.running)
+    function runAction(actionName) {
+        if (actionProcess.running)
             return;
 
         const commands = {
             lock: [`${Quickshell.env("HOME")}/.local/share/quickshell-lockscreen/lock.sh`],
-            suspend: ["systemctl", "suspend"],
             logout: [
                 "bash", "-lc",
                 "if [ -n \"$MANGO_INSTANCE_SIGNATURE\" ]; then mmsg dispatch quit; elif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl dispatch exit; else loginctl terminate-session \"$XDG_SESSION_ID\"; fi"
@@ -41,12 +40,12 @@ Scope {
             poweroff: ["systemctl", "poweroff"]
         };
 
-        actionCommand = commands[action] || [];
+        actionCommand = commands[actionName] || [];
         if (actionCommand.length === 0)
             return;
 
         errorMessage = "";
-        action.running = true;
+        actionProcess.running = true;
         visible = false;
     }
 
@@ -58,7 +57,7 @@ Scope {
     }
 
     Process {
-        id: action
+        id: actionProcess
         command: root.actionCommand
         running: false
         stderr: StdioCollector { id: actionError }
@@ -103,7 +102,7 @@ Scope {
                 id: card
                 anchors.centerIn: parent
                 width: Math.min(parent.width - 40, 520)
-                height: 330
+                height: 270
                 radius: 16
                 color: root.backgroundColor
                 border.color: root.accentColor
@@ -130,7 +129,6 @@ Scope {
                         Repeater {
                             model: [
                                 { label: "Lock", action: "lock", icon: "󰌾" },
-                                { label: "Suspend", action: "suspend", icon: "󰤄" },
                                 { label: "Log out", action: "logout", icon: "󰍃" },
                                 { label: "Restart", action: "reboot", icon: "󰜉" },
                                 { label: "Shut down", action: "poweroff", icon: "󰐥" }

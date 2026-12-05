@@ -65,6 +65,10 @@ in
     source = link "${repo}/scripts/dotfile-switcher";
     executable = true;
   };
+  home.file.".local/bin/toggle-power-menu" = {
+    source = link "${repo}/scripts/toggle-power-menu";
+    executable = true;
+  };
 
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \

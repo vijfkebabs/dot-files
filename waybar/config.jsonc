@@ -104,8 +104,8 @@
   },
 
   "custom/lock": {
-    "format": " ",
-    "on-click": "quickshell --config wallpaper-picker ipc call power toggle",
+    "format": "\uf011",
+    "on-click": "~/.local/bin/toggle-power-menu",
     "tooltip": true,
     "tooltip-format": "Power Menu"
   },

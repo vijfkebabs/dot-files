@@ -40,8 +40,7 @@ Scope {
     }
 
     function close() {
-        if (!applying)
-            visible = false;
+        visible = false;
     }
 
     function chooseRandom() {
@@ -61,7 +60,7 @@ Scope {
         applying = true;
         applyProcess.command = [
             "bash", "-c",
-            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type fade\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"\nwallust run \"$wall\"\nif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl reload; fi\nswaync-client -R\nswaync-client -rs\ncode -r --command wallust-theme.updateTheme\nqutebrowser --target tab-silent ':config-source ~/.config/qutebrowser/config.py'\nqutebrowser --target tab-silent ':reload -f'\npywalfox update",
+            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type grow\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"",
             "quickshell-wallpaper-picker", path
         ];
         applyProcess.running = true;
@@ -130,10 +129,32 @@ Scope {
             if (exitCode === 0) {
                 root.currentWallpaper = root.pendingWallpaper;
                 root.visible = false;
+                refreshProcess.running = true;
             } else {
                 root.errorMessage = applyError.text.trim() || `Wallpaper update failed (exit ${exitCode}).`;
             }
         }
+    }
+
+    Process {
+        id: refreshProcess
+        command: [
+            "bash", "-c",
+            "set -e\nwall=\"$1\"\nwallust run \"$wall\"\nif [ -n \"$MANGO_INSTANCE_SIGNATURE\" ]; then mmsg dispatch reload_config; elif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl reload; fi\nswaync-client -R\nswaync-client -rs\npkill -SIGUSR2 waybar\nqutebrowser --target tab-silent ':config-source ~/.config/qutebrowser/config.py'\nqutebrowser --target tab-silent ':reload -f'\npywalfox update\ncode -r --command wallust-theme.updateTheme",
+            "quickshell-wallpaper-refresh", root.pendingWallpaper
+        ]
+        running: false
+        stderr: StdioCollector { id: refreshError }
+        onExited: (exitCode) => {
+            if (exitCode !== 0)
+                notifyProcess.running = true;
+        }
+    }
+
+    Process {
+        id: notifyProcess
+        command: ["notify-send", "Wallpaper changed", refreshError.text.trim() || "Some theme updates failed."]
+        running: false
     }
 
     PanelWindow {

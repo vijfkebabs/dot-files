@@ -356,7 +356,7 @@ ln -sfn "$PWD/mango" ~/.config/mango
 mango -p ~/.config/mango/config.conf
 ```
 
-Choose Mango from your login manager to start the session. `SUPER + W` opens the QuickShell wallpaper picker, `SUPER + SHIFT + W` chooses a random wallpaper, and `SUPER + ALT + L` locks the session. Waybar's CachyOS button opens the QuickShell power menu, which offers lock, suspend, log out, restart and shut down. `SUPER + Space` opens Rofi, and `SUPER + M` quits Mango. The last wallpaper chosen in the picker is saved in `~/.config/qutebrowser/startpage/current-wallpaper` and restored at login after awww starts. The complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
+Choose Mango from your login manager to start the session. `SUPER + W` opens the QuickShell wallpaper picker, `SUPER + SHIFT + W` chooses a random wallpaper, and `SUPER + ALT + L` locks the screen. Waybar's power button opens the QuickShell power menu, which offers lock, log out, restart and shut down. `SUPER + Space` opens Rofi, and `SUPER + M` quits Mango. The last wallpaper chosen in the picker is saved in `~/.config/qutebrowser/startpage/current-wallpaper` and restored at login after awww starts. The complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
  
 ### Wallust (dynamic theming)
  

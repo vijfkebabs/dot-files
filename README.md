@@ -24,6 +24,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
 | [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, launched alongside Waybar | Linux |
+| [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Transparent, Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
 | [`kitty/`](./kitty) | [kitty](https://sw.kovidgoyal.net/kitty/) terminal config and generated colors | Linux / macOS |
@@ -202,6 +203,9 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |   `-- waybar.template.css
 |   `-- wallust.toml
 |-- quickshell/
+|   |-- desktop-clock/
+|   |   |-- shell.qml
+|   |   `-- DesktopClock.qml
 |   `-- wallpaper-picker/
 |       |-- shell.qml
 |       `-- WallpaperPicker.qml
@@ -398,15 +402,16 @@ After wallust runs:
 - **Vencord:** enable `wallust.theme.css` under Settings → Vencord → Themes once.
 - **btop:** set `color_theme = "wallust"` in `btop.conf` and restart btop.
 - **Spicetify:** run `spicetify apply` to load the new `color.ini`.
-### Waybar and QuickShell wallpaper picker
+### Waybar and QuickShell
  
 ```bash
 ln -sfn "$PWD/waybar" ~/.config/waybar
 ln -sfn "$PWD/quickshell/wallpaper-picker" ~/.config/quickshell/wallpaper-picker
+ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the system bar. The separate QuickShell picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. The picker uses the configured wallpaper folder, previews images in a searchable three-column grid, and applies them with awww before regenerating Wallust colors.
+Waybar is the top bar , The QuickShell wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. The picker uses the configured wallpaper folder, previews images in a searchable three-column grid, and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 

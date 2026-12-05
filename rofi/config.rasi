@@ -1,177 +1,129 @@
-configuration {
-    modi: "drun,run,filebrowser,window";
-    case-sensitive: false;
-    cycle: true;
-    normalize-match: true;
-    show-icons: true;
-    matching: "normal";
-    tokenize: true;
-
-    kb-cancel: "Escape,MousePrimary";
-    kb-page-prev: "ScrollUp";
-    kb-page-next: "ScrollDown";
-    ml-row-down: "";
-    ml-row-up: "";
-
-    /*---------- Drun settings ----------*/
-    drun-match-fields: "name,exec,generic,comment";
-    drun-display-format: "{name} <span size='small'><i>({comment})</i></span>";
-    drun-url-launcher: "xdg-open";
-    drun-show-actions: false;
-    drun-use-desktop-cache: false;
-    drun-reload-desktop-cache: false;
-    drun {
-        parse-user:   true;
-        parse-system: true;
-    }
-
-    /*---------- Run settings ----------*/
-    run-command: "{cmd}";
-    run-shell-command: "{terminal} -e {cmd}";
-
-    /*---------- Fallback Icons ----------*/
-    run, drun {
-        fallback-icon: "application-default-icon";
-    }
-
-    filebrowser {
-        fallback-icon: "application-x-zerosize";
-    }
-
-    /*---------- Wayland Window Switcher settings ----------*/
-    window-match-fields: "title,class";
-    window-command: "wmctrl -i -R {window}";
-    window-format: "{w} - {c} - {t:0}";
-    window-thumbnail: true;
-
-    disable-history: false;
-    sorting-method: "normal";
-
-    /*---------- Misc setting ----------*/
-    terminal: "kitty";
-    sort: false;
-    threads: 0;
-
-    /*---------- File browser settings ----------*/
-    filebrowser {
-      show-hidden: true;
-      directories-first: true;
-      sorting-method:    "mtime";
-    }
-
-    /*---------- Other settings ----------*/
-    timeout {
-      action: "kb-cancel";
-      delay:  0;
-    }
-
-    hover-select: true;
-    me-select-entry: "";
-    me-accept-entry: [ MousePrimary ];
-}
-
-/* -------------------------------------------------------------------------
- * IMPORTS & THEME SETUP
- * ------------------------------------------------------------------------- */
 @import "colors.rasi"
 
-* {
-    font: "JetBrainsMono Nerd Font, bold 12";
+configuration {
+    modes: "drun";
+    sorting-method: "normal";
+    show-icons: true;
+    matching: "regex";
+    drun-match-fields: "name";
+    display-run: "menu:";
+    display-drun: "Launch:";
 }
 
-/* Main Rofi window */
+* {
+    font: "GohuFont 14 Nerd Font Mono";
+    background-color: transparent;
+    text-color: @text;
+
+    margin: 0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
 window {
-    transparency:      "real";
-    background-color:  @base;
-    border:             2px;
-    border-color:       @selected;
-    border-radius:      18px;
-    width:              450px;
-    padding:            18px;
+    location: center;
+    width: 500px;
+    y-offset: -20px;
+
+    border-radius: 12px;
+    border: 0px;
+
+    background-color: @base;
 }
 
 mainbox {
-    background-color:  transparent;
-    spacing:           10px;
-    children:          [ "inputbar", "listview" ];
+    padding: 8px;
+    background-color: @base;
+    children: [ "inputbar", "message", "listview" ];
 }
 
-/* Search bar */
 inputbar {
-    background-color:  @background-alt;
-    text-color:        @text;
-    border-radius:     14px;
-    padding:           10px 15px;
-    spacing:           10px;
-    children:          [ "prompt", "entry" ];
+    background-color: @background-alt;
+    border-radius: 6px;
+    border: 0px;
+
+    padding: 8px 12px;
+    spacing: 8px;
 }
 
 prompt {
-    background-color:  transparent;
-    text-color:        @subtext;
+    text-color: @subtext;
+    background-color: transparent;
 }
 
 entry {
-    background-color:  transparent;
-    text-color:        @text;
+    text-color: @text;
+    placeholder: "search";
     placeholder-color: @overlay;
-    placeholder:       "Search...";
-    cursor:            text;
+    background-color: transparent;
 }
 
-case-indicator,
-num-filtered-rows,
-num-rows {
-    background-color:  transparent;
-    text-color:        @subtext;
-}
-
-/* Result list */
 listview {
-    background-color:  transparent;
-    border-radius:     16px;
-    padding:           12px 0px 0px 0px;
-    spacing:           8px;
-    columns:           1;
-    lines:             10;
-    fixed-height:      true;
-    scrollbar:         false;
+    background-color: @base;
+    margin: 8px 0px 0px;
+
+    columns: 1;
+    lines: 6;
+    fixed-height: false;
 }
 
-/* Element rows */
 element {
-    background-color:  @background-alt;
-    text-color:        @text;
-    padding:           8px 12px;
-    border-radius:     12px;
-    spacing:           10px;
-    cursor:            pointer;
+    padding: 8px 10px;
+    spacing: 6px;
+    border-radius: 6px;
 }
 
-element normal.normal,
+element normal.normal {
+    background-color: @base;
+    text-color: @text;
+}
+
 element alternate.normal {
-    background-color:  @background-alt;
-    text-color:        @text;
+    background-color: @base;
+    text-color: @text;
+}
+
+element normal.urgent {
+    background-color: @surface0;
+    text-color: @urgent;
+}
+
+element normal.active {
+    background-color: @base;
+    text-color: @text;
 }
 
 element selected.normal,
-element selected.active,
-element selected.urgent,
-element normal.active,
-element normal.urgent,
-element alternate.active,
-element alternate.urgent {
-    background-color:  @selected;
-    text-color:        @base;
+element selected.active {
+    background-color: @background-alt;
+    text-color: @text;
+}
+
+element selected.urgent {
+    background-color: @surface0;
+    text-color: @urgent;
 }
 
 element-icon {
-    background-color:  transparent;
-    size:              32px;
+    size: 1em;
+    vertical-align: 0.5;
+    background-color: transparent;
 }
 
 element-text {
-    background-color:  transparent;
-    text-color:        inherit;
-    vertical-align:    0.5;
+    text-color: inherit;
+    background-color: transparent;
+}
+
+message {
+    margin: 8px 0px 0px;
+    border-radius: 8px;
+    border: 0px;
+
+    background-color: @base;
+}
+
+textbox {
+    padding: 8px 16px;
+    background-color: @base;
 }

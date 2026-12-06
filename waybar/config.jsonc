@@ -3,9 +3,9 @@
   "position": "top",
   "spacing": 2,
   "height": 28,
-  "margin-top": 1,
-  "margin-left": 2,
-  "margin-right": 2,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
   "reload_style_on_change": true,
 
   "modules-left": ["hyprland/workspaces", "mango/workspaces"],
@@ -104,7 +104,7 @@
   },
 
   "custom/lock": {
-    "format": "\uf011",
+    "format": "",
     "on-click": "~/.local/bin/toggle-power-menu",
     "tooltip": true,
     "tooltip-format": "Power Menu"

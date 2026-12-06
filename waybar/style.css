@@ -5,7 +5,7 @@
 * {
     all: unset;
     font-family: "GohuFont 14 Nerd Font Mono";
-    font-size: 10px;
+    font-size: 13px;
 }
 
 window#waybar {
@@ -20,7 +20,6 @@ window#waybar {
 #controls{
     background-color: @base;
     border: 1px solid @blue;
-    border-radius: 8px;
 }
 
 #mpris,
@@ -34,9 +33,23 @@ window#waybar {
 #network,
 #custom-lock {
     color: @text;
-    padding: 2px 6px;
-    margin: 1px;
-    border-radius: 4px;
+    padding: 0px 5px;
+
+}
+
+#network  {
+    font-size: 20px
+}
+#custom-lock{
+    font-size: 22px
+}
+
+#custom-notification,#custom-bluetooth{
+    font-size: 17px
+}
+
+#custom-bluetooth{
+    font-size: 16px
 }
 
 #mpris {
@@ -52,12 +65,23 @@ window#waybar {
     padding: 0 5px;
     margin: 0 1px;
     color: @overlay0;
-    border-radius: 6px;
 }
 
 #workspaces button label,
 #tags button label {
     font-size: 16px;
+}
+
+#workspaces button:first-child,
+#workspaces button:nth-child(5),
+#tags button:first-child,
+#tags button:nth-child(5) {
+    margin-left: 0;
+}
+
+#workspaces button:nth-child(5),
+#tags button:nth-child(5) {
+    margin-right: 0;
 }
 
 #workspaces button.active,
@@ -86,8 +110,11 @@ opacity: 1;
 #clock {
     color: @overlay0;
     font-weight: bold;
-    border-radius: 8px;
-    padding: 0px 8px;
+    padding: 4px 8px 0px;
+}
+
+#stats {
+    padding-top: 4px;
 }
 
 #wireplumber {
@@ -105,10 +132,18 @@ opacity: 1;
     color: @overlay0;
 }
 
-#custom-lock {
-    min-width: 16px;
-    font-size: 14px;
+#wireplumber label,
+#battery label,
+#memory label,
+#custom-cpu label,
+#custom-notification label,
+#custom-bluetooth label,
+#network label {
+    font-size: 16px;
 }
+
+
+
 
 #custom-bluetooth:hover,
 #custom-bluetooth label:hover,
@@ -122,7 +157,6 @@ opacity: 1;
 tooltip {
     background-color: @mantle;
     border: 1px solid @surface0;
-    border-radius: 8px;
     padding: 6px 10px;
 }
 

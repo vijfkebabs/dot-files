@@ -7,3 +7,9 @@ run = "git"
 group = "git"
 url = "*/"
 run = "git"
+
+[opener]
+librewolf = [{ run = "librewolf --new-tab %S1", orphan = true, desc = "LibreWolf" }]
+
+[open]
+rules = [{ mime = "application/pdf", use = "librewolf" }]

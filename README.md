@@ -682,6 +682,7 @@ The config starts [komorebi](https://github.com/LGUG2323/komorebi) with `whkd` (
 The wallpaper collection lives in a separate repository at `~/Documents/wallpapers` and is used by the QuickShell picker and Waypaper fallback. Keep it at that path for the picker, Waypaper and Home Manager wallpaper link to work. Open the picker with `SUPER + W`; use `SUPER + SHIFT + W` to choose one randomly.
 
 ## Appearance
+when you have done everything, your desktop will look like this: <br>
 <img src="Desktop.png" alt="Desktop appearance" width="800">
  
 ## Notes

@@ -37,7 +37,6 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 | [`Vencord/`](./Vencord) | [Vencord](https://vencord.dev/) settings, QuickCSS and the wallust theme | Any |
 | [`windhawk/`](./windhawk) | [Windhawk](https://windhawk.net/) mod settings (taskbar, Start menu, tray, ...) | Windows |
 | [`yasb/`](./yasb) | [YASB](https://github.com/amnweb/yasb) status bar config, styles, theme and wallpapers | Windows |
-| `~/Documents/wallpapers` | Separate wallpaper collection repo used with awww / Waypaper | Any |
 | [`flake.nix`](./flake.nix), [`modules/`](./modules) | Nix flake and [Home Manager](https://github.com/nix-community/home-manager) modules that link the Linux configs above | NixOS |
  
 ## Project tree

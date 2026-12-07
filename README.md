@@ -8,7 +8,7 @@
 
 </div>
  
-Personal dotfiles and configuration files for my setup: a Wayland desktop on Arch (CachyOS) or NixOS with [Hyprland](https://hypr.land/) and a Windows setup with Windhawk and YASB. Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
+Personal dotfiles and configuration files for my setup: a Wayland desktop on CachyOS and NixOS with [Hyprland](https://hypr.land/)/[MangoWC](https://github.com/DreamMaoMao/mangowc) and a Windows setup with Windhawk and YASB. Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
  
 <!-- Add screenshots here, e.g. ![Desktop](screenshots/desktop.png) -->
  

@@ -13,7 +13,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 <!-- Add screenshots here, e.g. ![Desktop](screenshots/desktop.png) -->
  
 > [!NOTE]
-> The Linux configs are tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**. They will not work properly without them.
+> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**. They will not work properly without them.
 > This does not apply to fastfetch, WezTerm, Windhawk and YASB.
  
 ## Contents

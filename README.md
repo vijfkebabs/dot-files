@@ -295,7 +295,7 @@ git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
 
-The wallpaper collection is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
+[The wallpaper collection](https://github.com/vijfkebabs/wallpapers.git) is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
  
 Then copy or symlink each folder to its place (back up your own configs first). Exact paths are listed per tool below. On NixOS, follow the [NixOS](#nixos) section instead, which does the linking for you.
  

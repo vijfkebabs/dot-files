@@ -19,7 +19,7 @@
 
   "group/controls": {
     "orientation": "horizontal",
-    "modules": ["custom/bluetooth", "network", "custom/notification", "custom/lock"]
+    "modules": ["custom/bluetooth", "custom/wifi", "custom/notification", "custom/lock"]
   },
 
   "custom/tab": {
@@ -88,7 +88,7 @@
     "scroll-step": 2,
     "format": "{icon} {volume}%",
     "format-muted": "󰝟 muted",
-    "on-click": "pavucontrol",
+    "on-click": "~/.local/bin/toggle-audio-menu",
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"],
       "headphones": "󰋋",
@@ -126,12 +126,13 @@
     "tooltip": true
   },
 
-  "network": {
-    "format-wifi": "󰖩",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰖪",
-    "tooltip-format": "{ifname}",
-    "on-click": "nm-connection-editor"
+  "custom/wifi": {
+    "exec": "~/.local/bin/wifi-control status",
+    "return-type": "json",
+    "format": "{text}",
+    "interval": 5,
+    "on-click": "~/.local/bin/toggle-wifi-menu",
+    "tooltip": true
   },
 
   "memory": {

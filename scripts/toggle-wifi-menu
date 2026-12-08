@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+quickshell --config wallpaper-picker --no-duplicate --daemonize
+
+for ((attempt = 0; attempt < 25; attempt++)); do
+    if quickshell --config wallpaper-picker ipc call wifi toggle >/dev/null 2>&1; then
+        exit 0
+    fi
+    sleep 0.2
+done
+
+printf 'QuickShell Wi-Fi menu did not become available.\n' >&2
+exit 1

@@ -59,4 +59,20 @@ ShellRoot {
         accentColor: root.barAccent
         surfaceColor: root.barSurface
     }
+
+    WifiMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
+
+    AudioMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
 }

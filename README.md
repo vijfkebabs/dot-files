@@ -23,7 +23,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 | [`hypr/`](./hypr) | [Hyprland](https://hypr.land/) config written in **Lua**, wallpaper script, wallust colors | Linux |
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
-| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, launched alongside Waybar | Linux |
+| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker and power, Bluetooth, Wi-Fi and audio panels | Linux |
 | [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Transparent, Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
@@ -114,6 +114,10 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 |-- scripts/
 |   |-- bluetooth-control
 |   |-- dotfile-switcher
+|   |-- audio-control
+|   |-- toggle-audio-menu
+|   |-- wifi-control
+|   |-- toggle-wifi-menu
 |   |-- toggle-bluetooth-menu
 |   `-- toggle-power-menu
 |-- nvim/
@@ -210,7 +214,9 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 |   |   `-- DesktopClock.qml
 |   `-- wallpaper-picker/
 |       |-- shell.qml
+|       |-- AudioMenu.qml
 |       |-- BluetoothMenu.qml
+|       |-- WifiMenu.qml
 |       |-- PowerMenu.qml
 |       `-- WallpaperPicker.qml
 |-- waybar/
@@ -415,7 +421,7 @@ ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the top bar. Its Bluetooth icon opens a QuickShell panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to toggle the radio, scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 

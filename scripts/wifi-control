@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+import json
+import subprocess
+import sys
+
+
+def run(*args, timeout=15):
+    result = subprocess.run(
+        ["nmcli", "--terse", "--escape", "yes", *args],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+    )
+    output = (result.stdout + result.stderr).strip()
+    if result.returncode != 0:
+        raise RuntimeError(output or f"nmcli {' '.join(args)} failed")
+    return output
+
+
+def split_terse(line):
+    fields = []
+    field = []
+    escaped = False
+    for char in line:
+        if escaped:
+            field.append(char)
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == ":":
+            fields.append("".join(field))
+            field = []
+        else:
+            field.append(char)
+    if escaped:
+        field.append("\\")
+    fields.append("".join(field))
+    return fields
+
+
+def wifi_device():
+    device = ""
+    connection = ""
+    ethernet_connection = ""
+    for line in run("-f", "DEVICE,TYPE,STATE,CONNECTION", "device", "status").splitlines():
+        fields = split_terse(line)
+        if len(fields) < 4:
+            continue
+        connected = fields[2].startswith("connected")
+        if fields[1] == "ethernet" and connected:
+            ethernet_connection = fields[3] or fields[0]
+        elif fields[1] == "wifi" and not fields[0].startswith("p2p-"):
+            if not device:
+                device = fields[0]
+            if connected:
+                device, connection = fields[0], fields[3]
+    return device, connection, ethernet_connection
+
+
+def status():
+    enabled = run("-f", "WIFI", "general") == "enabled"
+    device, active_connection, ethernet_connection = wifi_device()
+    networks = {}
+    if enabled and device:
+        output = run(
+            "-f",
+            "IN-USE,SSID,SECURITY,SIGNAL",
+            "device",
+            "wifi",
+            "list",
+        )
+        for line in output.splitlines():
+            fields = split_terse(line)
+            if len(fields) != 4:
+                continue
+            in_use, ssid, security, signal = fields
+            if not ssid:
+                continue
+            try:
+                strength = int(signal)
+            except ValueError:
+                strength = 0
+            network = {
+                "ssid": ssid,
+                "security": security,
+                "signal": strength,
+                "connected": in_use == "*" or ssid == active_connection,
+            }
+            previous = networks.get(ssid)
+            if previous is None or strength > previous["signal"]:
+                network["connected"] = network["connected"] or bool(
+                    previous and previous["connected"]
+                )
+                networks[ssid] = network
+
+    ordered = sorted(
+        networks.values(), key=lambda network: (-network["signal"], network["ssid"].casefold())
+    )
+    current = active_connection or next(
+        (network["ssid"] for network in ordered if network["connected"]), ""
+    )
+    if ethernet_connection:
+        text = "󰈀"
+        tooltip = f"Ethernet: {ethernet_connection}"
+        network_type = "ethernet"
+        state_class = "ethernet"
+    elif current:
+        text = "󰤨"
+        tooltip = f"Wi-Fi: {current}"
+        network_type = "wifi"
+        state_class = "connected"
+    else:
+        text = "󰖪"
+        tooltip = "Not connected"
+        network_type = "disconnected"
+        state_class = "disconnected"
+    return {
+        "enabled": enabled,
+        "device": device,
+        "connected": current,
+        "network_type": network_type,
+        "networks": ordered[:40],
+        "text": text,
+        "tooltip": tooltip,
+        "class": state_class,
+    }
+
+
+def main(args):
+    if args == ["status"]:
+        print(json.dumps(status()))
+        return
+    if args == ["radio", "toggle"]:
+        run("radio", "wifi", "off" if status()["enabled"] else "on")
+    elif args == ["scan"]:
+        state = status()
+        if not state["device"]:
+            raise RuntimeError("No Wi-Fi adapter was found.")
+        if not state["enabled"]:
+            run("radio", "wifi", "on")
+        run("device", "wifi", "rescan", "ifname", state["device"])
+    elif len(args) in (2, 3) and args[0] == "connect":
+        ssid = args[1]
+        state = status()
+        if not state["enabled"]:
+            run("radio", "wifi", "on")
+        if not state["device"]:
+            raise RuntimeError("No Wi-Fi adapter was found.")
+        command = ["--wait", "25", "device", "wifi", "connect", ssid, "ifname", state["device"]]
+        if len(args) == 3 and args[2]:
+            command.extend(["password", args[2]])
+        run(*command, timeout=30)
+    elif args == ["disconnect"]:
+        device, _, _ = wifi_device()
+        if not device:
+            raise RuntimeError("No Wi-Fi adapter was found.")
+        run("device", "disconnect", device)
+    else:
+        raise RuntimeError(
+            "Usage: wifi-control status | radio toggle | scan | "
+            "connect SSID [PASSWORD] | disconnect"
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (RuntimeError, subprocess.TimeoutExpired, FileNotFoundError) as error:
+        print(f"Wi-Fi: {error}", file=sys.stderr)
+        sys.exit(1)

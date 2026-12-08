@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+import json
+import subprocess
+import sys
+
+
+def run(*args):
+    result = subprocess.run(
+        ["pactl", *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    output = (result.stdout + result.stderr).strip()
+    if result.returncode != 0:
+        raise RuntimeError(output or f"pactl {' '.join(args)} failed")
+    return result.stdout.strip()
+
+
+def list_sinks():
+    try:
+        raw_sinks = json.loads(run("-f", "json", "list", "sinks"))
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"Could not parse audio output list: {error}") from error
+
+    sinks = []
+    for sink in raw_sinks:
+        try:
+            volumes = [
+                float(channel["value_percent"].rstrip("%"))
+                for channel in sink["volume"].values()
+            ]
+            volume = round(sum(volumes) / len(volumes)) if volumes else 0
+            sinks.append(
+                {
+                    "name": sink["name"],
+                    "description": sink.get("description") or sink["name"],
+                    "volume": volume,
+                    "muted": bool(sink["mute"]),
+                }
+            )
+        except (KeyError, TypeError, ValueError) as error:
+            raise RuntimeError(f"Invalid audio output data: {error}") from error
+    return sinks
+
+
+def status():
+    sinks = list_sinks()
+    if not sinks:
+        raise RuntimeError("No audio outputs are available.")
+
+    default_sink = run("get-default-sink")
+    if not any(sink["name"] == default_sink for sink in sinks):
+        raise RuntimeError("The default audio output is not available.")
+
+    return {"defaultSink": default_sink, "sinks": sinks}
+
+
+def main(args):
+    if args == ["status"]:
+        print(json.dumps(status()))
+    elif args == ["mute"]:
+        run("set-sink-mute", run("get-default-sink"), "toggle")
+    elif len(args) == 2 and args[0] == "volume":
+        try:
+            volume = int(args[1])
+        except ValueError as error:
+            raise RuntimeError("Volume must be a whole number.") from error
+        if not 0 <= volume <= 150:
+            raise RuntimeError("Volume must be between 0 and 150.")
+        run("set-sink-volume", run("get-default-sink"), f"{volume}%")
+    elif len(args) == 2 and args[0] == "sink":
+        name = args[1]
+        if not any(sink["name"] == name for sink in list_sinks()):
+            raise RuntimeError("That audio output is not available.")
+        run("set-default-sink", name)
+    else:
+        raise RuntimeError(
+            "Usage: audio-control status | mute | volume PERCENT | sink NAME"
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (RuntimeError, FileNotFoundError) as error:
+        print(f"Audio: {error}", file=sys.stderr)
+        sys.exit(1)

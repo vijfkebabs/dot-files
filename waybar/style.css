@@ -30,6 +30,7 @@ window#waybar {
 #custom-cpu,
 #custom-notification,
 #custom-bluetooth,
+#custom-wifi,
 #network,
 #custom-lock {
     color: @text;
@@ -159,6 +160,8 @@ opacity: 1;
 
 #custom-bluetooth:hover,
 #custom-bluetooth label:hover,
+#custom-wifi:hover,
+#custom-wifi label:hover,
 #network:hover,
 #custom-lock:hover,
 #workspaces button:hover,
@@ -172,6 +175,22 @@ opacity: 1;
 
 #custom-bluetooth.connected {
     color: @blue;
+}
+
+#custom-wifi.connected {
+    color: @blue;
+}
+
+#custom-wifi.ethernet {
+    color: @green;
+}
+
+#custom-wifi.disconnected {
+    color: @overlay0;
+}
+
+#custom-wifi.disabled {
+    color: @overlay0;
 }
 
 tooltip {

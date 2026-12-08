@@ -52,6 +52,18 @@ window#waybar {
     font-size: 16px
 }
 
+#custom-bluetooth.connected {
+    color: @blue;
+}
+
+#custom-bluetooth.powered {
+    color: @text;
+}
+
+#custom-bluetooth.disabled {
+    color: @overlay0;
+}
+
 #mpris {
     color: @overlay0;
     min-width: 100px;
@@ -152,6 +164,14 @@ opacity: 1;
 #workspaces button:hover,
 #tags button:hover {
     background-color: @surface0;
+}
+
+#custom-bluetooth.disabled {
+    color: @overlay0;
+}
+
+#custom-bluetooth.connected {
+    color: @blue;
 }
 
 tooltip {

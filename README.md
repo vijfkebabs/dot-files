@@ -113,7 +113,10 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |-- waybar.nix
 |   `-- waypaper.nix
 |-- scripts/
-|   `-- dotfile-switcher
+|   |-- bluetooth-control
+|   |-- dotfile-switcher
+|   |-- toggle-bluetooth-menu
+|   `-- toggle-power-menu
 |-- nvim/
 |   |-- .gitignore
 |   |-- .neoconf.json
@@ -208,6 +211,8 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 |   |   `-- DesktopClock.qml
 |   `-- wallpaper-picker/
 |       |-- shell.qml
+|       |-- BluetoothMenu.qml
+|       |-- PowerMenu.qml
 |       `-- WallpaperPicker.qml
 |-- waybar/
 |   |-- cachyos-yellow.svg
@@ -291,7 +296,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowc awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowc awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
@@ -304,7 +309,7 @@ Then copy or symlink each folder to its place (back up your own configs first). 
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
 The fonts are JetBrainsMono Nerd Font.
 
@@ -411,7 +416,7 @@ ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the top bar , The QuickShell wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. The picker uses the configured wallpaper folder, previews images in a searchable three-column grid, and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+Waybar is the top bar. Its Bluetooth icon opens a QuickShell panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 

@@ -69,6 +69,14 @@ in
     source = link "${repo}/scripts/toggle-power-menu";
     executable = true;
   };
+  home.file.".local/bin/bluetooth-control" = {
+    source = link "${repo}/scripts/bluetooth-control";
+    executable = true;
+  };
+  home.file.".local/bin/toggle-bluetooth-menu" = {
+    source = link "${repo}/scripts/toggle-bluetooth-menu";
+    executable = true;
+  };
 
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \

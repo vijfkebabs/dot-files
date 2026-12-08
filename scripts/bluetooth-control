@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def run(*args):
+    result = subprocess.run(
+        ["bluetoothctl", *args],
+        capture_output=True,
+        text=True,
+        timeout=8,
+        check=False,
+    )
+    output = (result.stdout + result.stderr).strip()
+    if result.returncode != 0:
+        raise RuntimeError(output or f"bluetoothctl {' '.join(args)} failed")
+    if re.search(r"\b(Failed|not available|not powered)\b", output, re.IGNORECASE):
+        raise RuntimeError(output)
+    return output
+
+
+def status():
+    controller = run("show")
+    powered = bool(re.search(r"^\s*Powered:\s*yes\s*$", controller, re.MULTILINE))
+    discovering = bool(
+        re.search(r"^\s*Discovering:\s*yes\s*$", controller, re.MULTILINE)
+    )
+    paired = {
+        address
+        for address, _ in re.findall(
+            r"^\s*Device\s+([0-9A-F:]+)\s+(.+)$",
+            run("devices", "Paired"),
+            re.MULTILINE,
+        )
+    }
+    connected = {
+        address
+        for address, _ in re.findall(
+            r"^\s*Device\s+([0-9A-F:]+)\s+(.+)$",
+            run("devices", "Connected"),
+            re.MULTILINE,
+        )
+    }
+    known = re.findall(r"^\s*Device\s+([0-9A-F:]+)\s+(.+)$", run("devices"), re.MULTILINE)
+
+    devices = []
+    for address, name in known[:40]:
+        is_paired = address in paired
+        devices.append(
+            {
+                "address": address,
+                "name": name.strip(),
+                "paired": is_paired,
+                "connected": address in connected,
+            }
+        )
+
+    connected_names = [device["name"] for device in devices if device["connected"]]
+    return {
+        "powered": powered,
+        "discovering": discovering,
+        "devices": devices,
+        "text": "󰂱" if connected_names else ("󰂯" if powered else "󰂲"),
+        "tooltip": (
+            "Bluetooth: off"
+            if not powered
+            else (
+                "Connected: " + ", ".join(connected_names)
+                if connected_names
+                else ("Scanning for devices" if discovering else "Bluetooth: on")
+            )
+        ),
+        "class": "connected" if connected_names else ("powered" if powered else "disabled"),
+    }
+
+
+def scan_pid_file():
+    cache_dir = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    return cache_dir / "dotfiles-bluetooth-scan.pid"
+
+
+def is_scan_process(pid):
+    try:
+        command = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except FileNotFoundError:
+        return False
+    return (
+        b"bluetoothctl" in command
+        and b"--timeout\x00600" in command
+        and b"scan\x00on" in command
+    )
+
+
+def stop_scan():
+    pid_file = scan_pid_file()
+    pid = None
+    try:
+        pid = int(pid_file.read_text().strip())
+    except (FileNotFoundError, ValueError):
+        pass
+
+    if pid is not None:
+        if is_scan_process(pid):
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            for _ in range(20):
+                try:
+                    os.kill(pid, 0)
+                except ProcessLookupError:
+                    break
+                time.sleep(0.05)
+    pid_file.unlink(missing_ok=True)
+
+    try:
+        run("scan", "off")
+    except RuntimeError as error:
+        if "Failed to stop discovery" not in str(error):
+            raise
+
+
+def start_scan():
+    if not status()["powered"]:
+        run("power", "on")
+
+    pid_file = scan_pid_file()
+    old_pid = None
+    try:
+        old_pid = int(pid_file.read_text().strip())
+    except (FileNotFoundError, ValueError):
+        pass
+    if old_pid is not None:
+        if is_scan_process(old_pid):
+            return
+        pid_file.unlink(missing_ok=True)
+
+    process = subprocess.Popen(
+        ["bluetoothctl", "--timeout", "600", "scan", "on"],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+    pid_file.write_text(f"{process.pid}\n")
+    for _ in range(20):
+        if process.poll() is not None:
+            pid_file.unlink(missing_ok=True)
+            raise RuntimeError("Bluetooth discovery did not start.")
+        if status()["discovering"]:
+            return
+        time.sleep(0.1)
+    raise RuntimeError("Timed out waiting for Bluetooth discovery to start.")
+
+
+def main(args):
+    if args == ["status"]:
+        print(json.dumps(status()))
+        return
+    if args == ["power", "toggle"]:
+        state = status()
+        if state["powered"]:
+            if state["discovering"]:
+                stop_scan()
+            run("power", "off")
+        else:
+            run("power", "on")
+    elif args == ["scan", "toggle"]:
+        state = status()
+        if state["discovering"]:
+            stop_scan()
+        else:
+            start_scan()
+    elif len(args) == 2 and args[0] in {"connect", "disconnect"}:
+        action, address = args
+        if action == "disconnect":
+            run("disconnect", address)
+        else:
+            paired_output = run("info", address)
+            if not re.search(r"^\s*Paired:\s*yes\s*$", paired_output, re.MULTILINE):
+                run("pair", address)
+                run("trust", address)
+            run("connect", address)
+    else:
+        raise RuntimeError(
+            "Usage: bluetooth-control status | power toggle | scan toggle | "
+            "connect ADDRESS | disconnect ADDRESS"
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (RuntimeError, subprocess.TimeoutExpired, FileNotFoundError) as error:
+        print(f"Bluetooth: {error}", file=sys.stderr)
+        sys.exit(1)

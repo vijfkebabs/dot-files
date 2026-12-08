@@ -118,10 +118,12 @@
   },
 
   "custom/bluetooth": {
-    "format": "󰂯",
-    "tooltip": true,
-    "tooltip-format": "Open Bluetooth settings",
-    "on-click": "blueman-manager"
+    "exec": "~/.local/bin/bluetooth-control status",
+    "return-type": "json",
+    "format": "{text}",
+    "interval": 5,
+    "on-click": "~/.local/bin/toggle-bluetooth-menu",
+    "tooltip": true
   },
 
   "network": {

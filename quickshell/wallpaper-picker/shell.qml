@@ -51,4 +51,12 @@ ShellRoot {
         accentColor: root.barAccent
         surfaceColor: root.barSurface
     }
+
+    BluetoothMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
 }

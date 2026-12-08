@@ -60,7 +60,7 @@ Scope {
         applying = true;
         applyProcess.command = [
             "bash", "-c",
-            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type grow\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"",
+            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type grow\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"\nfish -c 'set -Ux WALLPAPER \"$argv[1]\"' -- \"$wall\"",
             "quickshell-wallpaper-picker", path
         ];
         applyProcess.running = true;
@@ -140,7 +140,7 @@ Scope {
         id: refreshProcess
         command: [
             "bash", "-c",
-            "set -e\nwall=\"$1\"\nwallust run \"$wall\"\nif [ -n \"$MANGO_INSTANCE_SIGNATURE\" ]; then mmsg dispatch reload_config; elif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl reload; fi\nswaync-client -R\nswaync-client -rs\npkill -SIGUSR2 waybar\nqutebrowser --target tab-silent ':config-source ~/.config/qutebrowser/config.py'\nqutebrowser --target tab-silent ':reload -f'\npywalfox update\ncode -r --command wallust-theme.updateTheme",
+            "set -e\nwall=\"$1\"\nwallust run \"$wall\"\nif [ -n \"$MANGO_INSTANCE_SIGNATURE\" ]; then mmsg dispatch reload_config; elif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl reload; fi\nswaync-client -R\nswaync-client -rs\npkill -SIGUSR2 waybar\nif pgrep -f '(^|/)qutebrowser([[:space:]]|$)' | grep -qv \"^$$ \"; then qutebrowser --target tab-silent ':config-source ~/.config/qutebrowser/config.py ;; reload -f'; fi\npywalfox update\nif pgrep -x code >/dev/null; then code -r --command wallust-theme.updateTheme; fi",
             "quickshell-wallpaper-refresh", root.pendingWallpaper
         ]
         running: false

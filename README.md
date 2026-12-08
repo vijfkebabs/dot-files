@@ -8,12 +8,12 @@
 
 </div>
  
-Personal dotfiles and configuration files for my setup: a Wayland desktop on Arch (CachyOS) or NixOS with [Hyprland](https://hypr.land/) and a Windows setup with Windhawk and YASB. Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
+Personal dotfiles and configuration files for my setup: a Wayland desktop on CachyOS and NixOS with [Hyprland](https://hypr.land/)/[MangoWC](https://github.com/DreamMaoMao/mangowc) and a Windows setup with Windhawk and YASB. Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
  
 <!-- Add screenshots here, e.g. ![Desktop](screenshots/desktop.png) -->
  
 > [!NOTE]
-> The Linux configs are tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**. They will not work properly without them.
+> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**. They will not work properly without them.
 > This does not apply to fastfetch, WezTerm, Windhawk and YASB.
  
 ## Contents
@@ -37,7 +37,6 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Arc
 | [`Vencord/`](./Vencord) | [Vencord](https://vencord.dev/) settings, QuickCSS and the wallust theme | Any |
 | [`windhawk/`](./windhawk) | [Windhawk](https://windhawk.net/) mod settings (taskbar, Start menu, tray, ...) | Windows |
 | [`yasb/`](./yasb) | [YASB](https://github.com/amnweb/yasb) status bar config, styles, theme and wallpapers | Windows |
-| `~/Documents/wallpapers` | Separate wallpaper collection repo used with awww / Waypaper | Any |
 | [`flake.nix`](./flake.nix), [`modules/`](./modules) | Nix flake and [Home Manager](https://github.com/nix-community/home-manager) modules that link the Linux configs above | NixOS |
  
 ## Project tree
@@ -301,7 +300,7 @@ git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
 
-The wallpaper collection is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
+[The wallpaper collection](https://github.com/vijfkebabs/wallpapers.git) is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
  
 Then copy or symlink each folder to its place (back up your own configs first). Exact paths are listed per tool below. On NixOS, follow the [NixOS](#nixos) section instead, which does the linking for you.
  

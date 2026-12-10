@@ -1,14 +1,15 @@
 { config, lib, pkgs, ... }:
 let
-  repo = "${config.home.homeDirectory}/Documents/dot-files";
+  repo = "${config.home.homeDirectory}/dot-files";
   link = config.lib.file.mkOutOfStoreSymlink;
 
   xdgLinks = {
     btop = "btop";
     fastfetch = "fastfetch";
     fish = "fish";
+    "gtk-3.0" = "gtk-3.0";
+    "gtk-4.0" = "gtk-4.0";
     hypr = "hypr";
-    mango = "mango";
     kitty = "kitty";
     nvim = "nvim";
     qutebrowser = "qutebrowser";
@@ -17,7 +18,6 @@ let
     swaync = "swaync";
     wallust = "wallust";
     waybar = "waybar";
-    "quickshell/wallpaper-picker" = "quickshell/wallpaper-picker";
     waypaper = "waypaper";
     wezterm = "WezTerm";
     windhawk = "windhawk";

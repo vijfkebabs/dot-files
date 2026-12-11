@@ -1,7 +1,7 @@
 return {
-  background = "252628",
-  foreground = "F7F5FC",
-  accent     = "68C4D5",
-  accent2    = "CAC29C",
-  inactive   = "A5A3A9",
+  background = "1D1D22",
+  foreground = "F2E3C8",
+  accent     = "A06744",
+  accent2    = "7396A1",
+  inactive   = "A09076",
 }

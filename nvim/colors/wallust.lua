@@ -9,18 +9,18 @@ vim.g.colors_name = "wallust"
 local transparent = false
 
 local c = {
-  bg      = "#252628",
-  bg_alt  = "#4B4C4E",
-  bg_sel  = "#666769",
-  fg      = "#F7F5FC",
-  fg_dim  = "#ECE9F2",
-  muted   = "#A5A3A9",
-  red     = "#717B90",
-  green   = "#A1724B",
-  yellow  = "#D75D82",
-  blue    = "#68C4D5",
-  magenta = "#CAC29C",
-  cyan    = "#E9E3F5",
+  bg      = "#1D1D22",
+  bg_alt  = "#444349",
+  bg_sel  = "#605F64",
+  fg      = "#F2E3C8",
+  fg_dim  = "#E4CEA8",
+  muted   = "#A09076",
+  red     = "#723F45",
+  green   = "#486280",
+  yellow  = "#6C6B56",
+  blue    = "#A06744",
+  magenta = "#7396A1",
+  cyan    = "#DAAE62",
 }
 
 local bg = transparent and "NONE" or c.bg

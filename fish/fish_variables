@@ -1,6 +1,7 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
 SETUVAR --export EDITOR:nvim
+SETUVAR --export WALLPAPER:/home/vijfkebabs/Pictures/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z\x2egif
 SETUVAR __fish_initialized:4300
 SETUVAR _fisher_upgraded_to_4_4:\x1d
 SETUVAR fish_user_paths:/home/bruinhol/\x2ecargo/bin

@@ -63,7 +63,7 @@ if status is-interactive
     abbr gbd 'git branch -d'
     abbr gco 'git checkout'r
     abbr gsh 'git show'
-    abbr wb-reload 'killall -SIGUSR2 waybar'
+    abbr wb-reload 'pkill waybar; waybar & disown'
     abbr l ls
     abbr ll 'ls -l'
     abbr la 'ls -a'

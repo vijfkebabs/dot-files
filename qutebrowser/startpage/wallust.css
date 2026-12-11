@@ -1,10 +1,10 @@
 :root {
-  --base: #252628;
-  --surface: #4B4C4E;
-  --rose: #717B90;
-  --iris: #68C4D5;
-  --text: #F7F5FC;
-  --muted: #A5A3A9;
-  --wallpaper: url("/home/vijfkebabs/dot-files/yasb/Wallpapers/TN9.png");
+  --base: #1D1D22;
+  --surface: #444349;
+  --rose: #723F45;
+  --iris: #A06744;
+  --text: #F2E3C8;
+  --muted: #A09076;
+  --wallpaper: url("/home/vijfkebabs/Pictures/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z.gif");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

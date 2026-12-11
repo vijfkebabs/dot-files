@@ -41,7 +41,7 @@ window#waybar {
 #network  {
     font-size: 20px
 }
-#custom-lock{
+#custom-lock,#custom-wifi{
     font-size: 22px
 }
 
@@ -49,7 +49,7 @@ window#waybar {
     font-size: 17px
 }
 
-#custom-bluetoothqwawdwwdsawdsawdwwwwwww vhvhbvhvh                                                           {
+#custom-bluetooth{
     font-size: 16px
 }
 
@@ -82,7 +82,7 @@ window#waybar {
 
 #workspaces button label,
 #tags button label {
-    font-size: 16px;
+    font-size: 10px;
 }
 
 #workspaces button:first-child,

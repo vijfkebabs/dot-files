@@ -116,7 +116,6 @@
   programs.hyprland.enable = true;
   programs.fish.enable = true;
   programs.mango.enable = true;
-  programs.swaync.enable = true;
   users.users.vijfkebabs.shell = pkgs.fish;
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
   # Allow unfree packages

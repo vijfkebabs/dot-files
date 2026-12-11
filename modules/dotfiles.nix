@@ -30,6 +30,7 @@ in
   home.packages = with pkgs; [
     awww
     btop
+    nerd-fonts.gohufont
     fastfetch
     fish
     git
@@ -63,35 +64,27 @@ in
     link "${repo}/.vscode/settings.json";
   home.file.".local/bin/dotfile-switcher" = {
     source = link "${repo}/scripts/dotfile-switcher";
-    executable = true;
   };
   home.file.".local/bin/toggle-power-menu" = {
     source = link "${repo}/scripts/toggle-power-menu";
-    executable = true;
   };
   home.file.".local/bin/bluetooth-control" = {
     source = link "${repo}/scripts/bluetooth-control";
-    executable = true;
   };
   home.file.".local/bin/toggle-bluetooth-menu" = {
     source = link "${repo}/scripts/toggle-bluetooth-menu";
-    executable = true;
   };
   home.file.".local/bin/wifi-control" = {
     source = link "${repo}/scripts/wifi-control";
-    executable = true;
   };
   home.file.".local/bin/toggle-wifi-menu" = {
     source = link "${repo}/scripts/toggle-wifi-menu";
-    executable = true;
   };
   home.file.".local/bin/audio-control" = {
     source = link "${repo}/scripts/audio-control";
-    executable = true;
   };
   home.file.".local/bin/toggle-audio-menu" = {
     source = link "${repo}/scripts/toggle-audio-menu";
-    executable = true;
   };
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \

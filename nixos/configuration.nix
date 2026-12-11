@@ -33,6 +33,12 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  #enable bluetooth
+  hardware.bluetooth = {
+  enable = true;
+  powerOnBoot = true;
+  };
+
   # Set your time zone.
   time.timeZone = "Europe/Brussels";
 
@@ -57,7 +63,7 @@
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  services.desktopManager.plasma6.enable = false;
 
   # Configure keymap in X11
   services.xserver.xkb = {

@@ -30,6 +30,10 @@ in
   home.packages = with pkgs; [
     awww
     btop
+    ripgrep
+    python3
+    lm_sensors
+    playerctl
     nerd-fonts.gohufont
     fastfetch
     fish

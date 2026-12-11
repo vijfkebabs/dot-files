@@ -112,5 +112,6 @@
     },
     "window.menuBarVisibility": "compact",
     "github.copilot.chat.localIndex.enabled": true,
-    "chat.sessionSync.enabled": true
+    "chat.sessionSync.enabled": true,
+    "terminal.integrated.initialHint": false
 }

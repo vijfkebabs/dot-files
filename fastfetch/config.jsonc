@@ -31,7 +31,7 @@
         {
             "type": "command",
             "key": "{$2}│   uptime",
-            "text": "uptime -p | cut -d ' ' -f 2-",
+            "text": "awk '{d=int($1/86400); h=int($1%86400/3600); m=int($1%3600/60); if (d>0) printf \"%d days, \", d; printf \"%d hours, %d mins\", h, m}' /proc/uptime",
             "format": "{$2} {>30} │{$1}"
         },
         {

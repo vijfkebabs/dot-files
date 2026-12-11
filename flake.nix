@@ -3,14 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-system.url = "github:NixOS/nixpkgs/nixos-26.05";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs-system";
+    };
     areofyl-fetch.url = "github:areofyl/fetch";
   };
 
-  outputs = { self, nixpkgs, home-manager, areofyl-fetch, ... }:
+  outputs = { self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -18,9 +23,18 @@
         config.allowUnfree = true;   # vscode, discord, spotify
       };
     in {
+      nixosConfigurations.nixowo = nixpkgs-system.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./nixos/configuration.nix
+          mangowm.nixosModules.mango
+        ];
+      };
+
       homeManagerModules = {
         dotfiles = import ./modules/dotfiles.nix;
         hypr = import ./modules/hypr.nix;
+        mango = import ./modules/mango.nix;
         kitty = import ./modules/kitty.nix;
         rofi = import ./modules/rofi.nix;
         quickshell = import ./modules/quickshell.nix;
@@ -32,6 +46,7 @@
           imports = [
             self.homeManagerModules.dotfiles
             self.homeManagerModules.hypr
+            self.homeManagerModules.mango
             self.homeManagerModules.kitty
             self.homeManagerModules.rofi
             self.homeManagerModules.quickshell
@@ -43,15 +58,15 @@
         };
       };
 
-      homeConfigurations.itlab = home-manager.lib.homeManagerConfiguration {
+      homeConfigurations.vijfkebabs = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
           self.homeManagerModules.default
           areofyl-fetch.homeManagerModules.default
           {
-            home.username = "itlab";
-            home.homeDirectory = "/home/itlab";
-            home.stateVersion = "25.11"; # set to your NixOS release
+            home.username = "vijfkebabs";
+            home.homeDirectory = "/home/vijfkebabs";
+            home.stateVersion = "25.11";
             programs.home-manager.enable = true;
             programs.fetch.enable = true;
           }

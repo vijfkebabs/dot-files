@@ -1,10 +1,10 @@
 :root {
-  --base: #12121A;
-  --surface: #150D1D;
-  --rose: #546A7A;
-  --iris: #527074;
-  --text: #9CB8DA;
-  --muted: #536E8D;
-  --wallpaper: url("current-wallpaper");
+  --base: #252628;
+  --surface: #4B4C4E;
+  --rose: #717B90;
+  --iris: #68C4D5;
+  --text: #F7F5FC;
+  --muted: #A5A3A9;
+  --wallpaper: url("/home/vijfkebabs/dot-files/yasb/Wallpapers/TN9.png");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

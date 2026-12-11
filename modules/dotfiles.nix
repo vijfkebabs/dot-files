@@ -51,6 +51,10 @@ in
     wallust
     wezterm
     yazi
+    grim
+    slurp
+    wl-clipboard
+    satty
   ];
 
   fonts.fontconfig.enable = true;

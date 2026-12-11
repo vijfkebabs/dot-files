@@ -12,7 +12,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
-    readonly property string controller: `${Quickshell.env("HOME")}/Documents/dot-files/scripts/bluetooth-control`
+    readonly property string controller: `${Quickshell.env("HOME")}/dot-files/scripts/bluetooth-control`
     property bool visible: false
     property bool powered: false
     property bool discovering: false

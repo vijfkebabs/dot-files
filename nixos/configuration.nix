@@ -63,7 +63,7 @@
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = false;
+  services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -110,12 +110,13 @@
    package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.git.enable = true;
   programs.firefox.enable = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.hyprland.enable = true;
   programs.fish.enable = true;
   programs.mango.enable = true;
+  programs.swaync.enable = true;
   users.users.vijfkebabs.shell = pkgs.fish;
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
   # Allow unfree packages

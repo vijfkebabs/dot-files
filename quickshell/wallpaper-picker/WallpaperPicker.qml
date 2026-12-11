@@ -13,7 +13,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
-    readonly property string wallpaperDirectory: `${Quickshell.env("HOME")}/Documents/wallpapers`
+    readonly property string wallpaperDirectory: `${Quickshell.env("HOME")}/Pictures/wallpapers`
     property bool visible: false
     property bool applying: false
     property string searchText: ""

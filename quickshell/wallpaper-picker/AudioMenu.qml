@@ -12,7 +12,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
-    readonly property string controller: `${Quickshell.env("HOME")}/Documents/dot-files/scripts/audio-control`
+    readonly property string controller: `${Quickshell.env("HOME")}/dot-files/scripts/audio-control`
     property bool visible: false
     property int volume: 0
     property bool muted: false

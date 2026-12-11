@@ -3,14 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-system.url = "github:NixOS/nixpkgs/nixos-26.05";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs-system";
+    };
     areofyl-fetch.url = "github:areofyl/fetch";
   };
 
-  outputs = { self, nixpkgs, home-manager, areofyl-fetch, ... }:
+  outputs = { self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -18,6 +23,14 @@
         config.allowUnfree = true;   # vscode, discord, spotify
       };
     in {
+      nixosConfigurations.nixowo = nixpkgs-system.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./nixos/configuration.nix
+          mangowm.nixosModules.mango
+        ];
+      };
+
       homeManagerModules = {
         dotfiles = import ./modules/dotfiles.nix;
         hypr = import ./modules/hypr.nix;
@@ -53,7 +66,7 @@
           {
             home.username = "vijfkebabs";
             home.homeDirectory = "/home/vijfkebabs";
-            home.stateVersion = "25.11"; # set to your NixOS release
+            home.stateVersion = "25.11";
             programs.home-manager.enable = true;
             programs.fetch.enable = true;
           }

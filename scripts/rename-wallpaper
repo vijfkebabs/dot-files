@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+import json
+import os
+import sys
+from pathlib import Path
+
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif"}
+
+
+def rename_wallpaper(source_arg, name_arg):
+    wallpaper_dir = Path.home() / "Documents" / "wallpapers"
+    source = Path(source_arg)
+    if source.parent.resolve() != wallpaper_dir.resolve():
+        raise ValueError("Choose a wallpaper from the wallpaper folder.")
+    if not source.is_file() or source.suffix.lower() not in IMAGE_EXTENSIONS:
+        raise ValueError("The selected wallpaper is not available.")
+
+    name = name_arg.strip()
+    if (
+        not name
+        or name in {".", ".."}
+        or name.startswith(".")
+        or "/" in name
+        or "\\" in name
+        or "\0" in name
+    ):
+        raise ValueError("Enter a valid filename without an extension.")
+
+    target = wallpaper_dir / f"{name}{source.suffix}"
+    if target == source:
+        return {"old": str(source), "new": str(source), "unchanged": True}
+
+    current_link = (
+        Path.home()
+        / ".config"
+        / "qutebrowser"
+        / "startpage"
+        / "current-wallpaper"
+    )
+    link_points_to_source = False
+    if current_link.is_symlink():
+        link_target = Path(os.readlink(current_link))
+        if not link_target.is_absolute():
+            link_target = current_link.parent / link_target
+        link_points_to_source = link_target.absolute() == source.absolute()
+
+    os.link(source, target, follow_symlinks=False)
+    try:
+        source.unlink()
+    except OSError:
+        target.unlink(missing_ok=True)
+        raise
+
+    if link_points_to_source:
+        temporary_link = current_link.with_name(
+            f".{current_link.name}.{os.getpid()}.tmp"
+        )
+        try:
+            os.symlink(target, temporary_link)
+            os.replace(temporary_link, current_link)
+        except OSError:
+            temporary_link.unlink(missing_ok=True)
+            try:
+                os.link(target, source, follow_symlinks=False)
+                target.unlink()
+            except OSError as rollback_error:
+                raise RuntimeError(
+                    f"Renamed the wallpaper, but could not update its current link; "
+                    f"rollback failed: {rollback_error}"
+                )
+            raise
+
+    return {"old": str(source), "new": str(target), "unchanged": False}
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 3:
+            raise ValueError("Usage: rename-wallpaper PATH NEW_NAME")
+        print(json.dumps(rename_wallpaper(sys.argv[1], sys.argv[2])))
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"Wallpaper rename failed: {error}", file=sys.stderr)
+        sys.exit(1)

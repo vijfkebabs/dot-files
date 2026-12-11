@@ -118,6 +118,7 @@ Personal dotfiles and configuration files for my setup: a Wayland desktop on Cac
 |   |-- toggle-audio-menu
 |   |-- wifi-control
 |   |-- toggle-wifi-menu
+|   |-- rename-wallpaper
 |   |-- toggle-bluetooth-menu
 |   `-- toggle-power-menu
 |-- nvim/
@@ -421,7 +422,7 @@ ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to toggle the radio, scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid and applies them with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to toggle the radio, scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid, supports arrow-key navigation, Enter to apply, and F2 to rename while preserving the image extension, and applies wallpapers with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 

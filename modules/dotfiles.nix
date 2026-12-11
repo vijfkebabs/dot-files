@@ -93,6 +93,10 @@ in
     source = link "${repo}/scripts/toggle-audio-menu";
     executable = true;
   };
+  home.file.".local/bin/rename-wallpaper" = {
+    source = link "${repo}/scripts/rename-wallpaper";
+    executable = true;
+  };
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \
              ~/.config/waybar/wallust \

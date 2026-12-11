@@ -20,6 +20,8 @@ Scope {
     property string errorMessage: ""
     property string currentWallpaper: ""
     property string pendingWallpaper: ""
+    property string renameTarget: ""
+    property string renameText: ""
     property var wallpapers: []
     readonly property var filteredWallpapers: {
         const query = searchText.trim().toLowerCase();
@@ -32,6 +34,7 @@ Scope {
         visible = true;
         errorMessage = "";
         searchText = "";
+        wallpaperGrid.currentIndex = Math.max(0, wallpapers.indexOf(currentWallpaper));
         searchInput.forceActiveFocus();
         if (!wallpaperList.running)
             wallpaperList.running = true;
@@ -72,8 +75,75 @@ Scope {
             if (!Array.isArray(paths))
                 throw new Error("Wallpaper listing is not an array");
             wallpapers = paths;
+            wallpaperGrid.currentIndex = Math.max(0, paths.indexOf(currentWallpaper));
         } catch (error) {
             errorMessage = `Could not load wallpapers: ${error}`;
+        }
+    }
+
+    function applySelectedWallpaper() {
+        const path = filteredWallpapers[wallpaperGrid.currentIndex];
+        if (path)
+            applyWallpaper(path);
+    }
+
+    function renameSelectedWallpaper() {
+        const path = filteredWallpapers[wallpaperGrid.currentIndex];
+        if (path && !applying)
+            beginRename(path);
+    }
+
+    function beginRename(path) {
+        if (renameProcess.running)
+            return;
+        renameTarget = path;
+        const filename = path.substring(path.lastIndexOf("/") + 1);
+        const extensionIndex = filename.lastIndexOf(".");
+        renameText = extensionIndex > 0 ? filename.substring(0, extensionIndex) : filename;
+        errorMessage = "";
+        renameInput.forceActiveFocus();
+        renameInput.selectAll();
+    }
+
+    function cancelRename() {
+        if (!renameProcess.running) {
+            renameTarget = "";
+            errorMessage = "";
+            wallpaperGrid.forceActiveFocus();
+        }
+    }
+
+    function submitRename() {
+        if (renameProcess.running || !renameTarget)
+            return;
+        errorMessage = "";
+        renameProcess.command = [
+            "python3",
+            `${Quickshell.env("HOME")}/Documents/dot-files/scripts/rename-wallpaper`,
+            renameTarget,
+            renameText
+        ];
+        renameProcess.running = true;
+    }
+
+    function finishRename(output) {
+        try {
+            const result = JSON.parse(output);
+            if (!result.unchanged) {
+                wallpapers = wallpapers
+                    .map(path => path === result.old ? result.new : path)
+                    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+                if (currentWallpaper === result.old)
+                    currentWallpaper = result.new;
+                searchInput.text = "";
+                searchText = "";
+            }
+            renameTarget = "";
+            errorMessage = "";
+            wallpaperGrid.currentIndex = Math.max(0, wallpapers.indexOf(result.new));
+            wallpaperGrid.forceActiveFocus();
+        } catch (error) {
+            errorMessage = `Could not read rename result: ${error}`;
         }
     }
 
@@ -133,6 +203,22 @@ Scope {
             } else {
                 root.errorMessage = applyError.text.trim() || `Wallpaper update failed (exit ${exitCode}).`;
             }
+        }
+    }
+
+    Process {
+        id: renameProcess
+        command: []
+        running: false
+        stdout: StdioCollector {
+            onStreamFinished: root.finishRename(text)
+        }
+        stderr: StdioCollector {
+            id: renameError
+        }
+        onExited: (exitCode) => {
+            if (exitCode !== 0)
+                root.errorMessage = renameError.text.trim() || `Wallpaper rename failed (exit ${exitCode}).`;
         }
     }
 
@@ -282,8 +368,27 @@ Scope {
                             selectedTextColor: root.backgroundColor
                             font.family: "GohuFont 14 Nerd Font Mono"
                             font.pixelSize: 12
-                            onTextChanged: root.searchText = text
+                            onTextChanged: {
+                                root.searchText = text;
+                                wallpaperGrid.currentIndex = 0;
+                            }
                             Keys.onEscapePressed: root.close()
+                            Keys.onDownPressed: {
+                                if (root.filteredWallpapers.length > 0) {
+                                    if (wallpaperGrid.currentIndex < 0)
+                                        wallpaperGrid.currentIndex = 0;
+                                    wallpaperGrid.forceActiveFocus();
+                                }
+                            }
+                            Keys.onReturnPressed: root.applySelectedWallpaper()
+                            Keys.onEnterPressed: root.applySelectedWallpaper()
+                            Keys.onPressed: (event) => {
+                                if (event.key === Qt.Key_F2) {
+                                    root.renameSelectedWallpaper();
+                                    event.accepted = true;
+                                }
+                            }
+                            activeFocusOnTab: true
                         }
 
                         Text {
@@ -317,6 +422,19 @@ Scope {
                         cellHeight: 205
                         model: root.filteredWallpapers
                         boundsBehavior: Flickable.StopAtBounds
+                        keyNavigationEnabled: true
+                        keyNavigationWraps: false
+                        activeFocusOnTab: true
+
+                        Keys.onEscapePressed: root.close()
+                        Keys.onReturnPressed: root.applySelectedWallpaper()
+                        Keys.onEnterPressed: root.applySelectedWallpaper()
+                        Keys.onPressed: (event) => {
+                            if (event.key === Qt.Key_F2) {
+                                root.renameSelectedWallpaper();
+                                event.accepted = true;
+                            }
+                        }
 
                         ScrollBar.vertical: ScrollBar {
                             policy: ScrollBar.AsNeeded
@@ -324,6 +442,7 @@ Scope {
 
                         delegate: Item {
                             required property string modelData
+                            required property int index
                             width: wallpaperGrid.cellWidth
                             height: wallpaperGrid.cellHeight
 
@@ -332,9 +451,9 @@ Scope {
                                 anchors.fill: parent
                                 anchors.margins: 6
                                 radius: 9
-                                color: tileMouse.containsMouse ? root.surfaceColor : "transparent"
-                                border.color: root.currentWallpaper === modelData ? root.accentColor : root.surfaceColor
-                                border.width: root.currentWallpaper === modelData ? 2 : 1
+                                color: tileMouse.containsMouse || (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index) ? root.surfaceColor : "transparent"
+                                border.color: wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index ? root.textColor : (root.currentWallpaper === modelData ? root.accentColor : root.surfaceColor)
+                                border.width: (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index) || root.currentWallpaper === modelData ? 2 : 1
                                 clip: true
 
                                 Column {
@@ -374,17 +493,170 @@ Scope {
                                     enabled: !root.applying
                                     onClicked: root.applyWallpaper(modelData)
                                 }
+
+                                Rectangle {
+                                    anchors.top: parent.top
+                                    anchors.right: parent.right
+                                    anchors.margins: 10
+                                    width: 30
+                                    height: 30
+                                    radius: 7
+                                    visible: tileMouse.containsMouse || (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index)
+                                    color: renameMouse.containsMouse ? root.accentColor : root.backgroundColor
+                                    border.color: root.mutedColor
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: "󰏫"
+                                        color: root.textColor
+                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.pixelSize: 16
+                                    }
+                                    MouseArea {
+                                        id: renameMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        enabled: !root.applying && !renameProcess.running
+                                        onClicked: root.beginRename(modelData)
+                                    }
+                                }
                             }
                         }
                     }
 
                     Text {
-                        visible: root.applying
-                        text: `Applying ${root.pendingWallpaper.substring(root.pendingWallpaper.lastIndexOf("/") + 1)}…`
-                        color: root.mutedColor
+                        text: root.errorMessage
+                            ? root.errorMessage
+                            : (root.applying
+                                ? `Applying ${root.pendingWallpaper.substring(root.pendingWallpaper.lastIndexOf("/") + 1)}…`
+                                : "Arrows: navigate · Enter: apply · F2: rename · Esc: close")
+                        color: root.errorMessage ? "#ff6b6b" : root.mutedColor
                         font.family: "GohuFont 14 Nerd Font Mono"
                         font.pixelSize: 11
                         width: parent.width
+                        elide: Text.ElideRight
+                    }
+                }
+
+                Item {
+                    anchors.fill: parent
+                    z: 10
+                    visible: root.renameTarget !== ""
+                    focus: visible
+                    Keys.onEscapePressed: root.cancelRename()
+
+                    Rectangle {
+                        anchors.fill: parent
+                        color: "#b8000000"
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.cancelRename()
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width - 40, 440)
+                        height: 188
+                        radius: 12
+                        color: root.backgroundColor
+                        border.color: root.accentColor
+                        border.width: 1
+
+                        Column {
+                            anchors.fill: parent
+                            anchors.margins: 18
+                            spacing: 12
+
+                            Text {
+                                text: "Rename wallpaper"
+                                color: root.textColor
+                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.pixelSize: 17
+                                font.bold: true
+                            }
+
+                            Rectangle {
+                                width: parent.width
+                                height: 38
+                                radius: 7
+                                color: root.surfaceColor
+
+                                TextInput {
+                                    id: renameInput
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 10
+                                    anchors.rightMargin: 10
+                                    verticalAlignment: TextInput.AlignVCenter
+                                    color: root.textColor
+                                    selectionColor: root.accentColor
+                                    selectedTextColor: root.backgroundColor
+                                    font.family: "GohuFont 14 Nerd Font Mono"
+                                    font.pixelSize: 12
+                                    text: root.renameText
+                                    onTextChanged: root.renameText = text
+                                    Keys.onEscapePressed: root.cancelRename()
+                                    Keys.onReturnPressed: root.submitRename()
+                                    Keys.onEnterPressed: root.submitRename()
+                                    activeFocusOnTab: true
+                                }
+                            }
+
+                            Text {
+                                width: parent.width
+                                text: root.errorMessage || `Extension is kept: ${root.renameTarget.substring(root.renameTarget.lastIndexOf(".") + 1)}`
+                                color: root.errorMessage ? "#ff6b6b" : root.mutedColor
+                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.pixelSize: 10
+                                elide: Text.ElideRight
+                            }
+
+                            Row {
+                                anchors.right: parent.right
+                                spacing: 8
+
+                                Rectangle {
+                                    width: 84
+                                    height: 32
+                                    radius: 7
+                                    color: cancelMouse.containsMouse ? root.surfaceColor : "transparent"
+                                    border.color: root.mutedColor
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: "Cancel"
+                                        color: root.textColor
+                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.pixelSize: 11
+                                    }
+                                    MouseArea {
+                                        id: cancelMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        onClicked: root.cancelRename()
+                                    }
+                                }
+
+                                Rectangle {
+                                    width: 84
+                                    height: 32
+                                    radius: 7
+                                    color: renameSubmitMouse.containsMouse ? root.surfaceColor : root.accentColor
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: "Rename"
+                                        color: root.textColor
+                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.pixelSize: 11
+                                    }
+                                    MouseArea {
+                                        id: renameSubmitMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        enabled: !renameProcess.running
+                                        onClicked: root.submitRename()
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

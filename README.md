@@ -643,14 +643,7 @@ home-manager switch --flake ~/Documents/dot-files#itlab
  
 ### fastfetch
  
-Three variants. Pick one and copy its files to `~/.config/fastfetch/`:
- 
-| Folder | Contents |
-| --- | --- |
-| `fastfetch/basic/` | `config.jsonc` |
-| `fastfetch/advanced/` | `config.jsonc` + `ascii.txt` |
-| `fastfetch/cachy specific/` | `config.jsonc` + `logo.txt` |
- 
+copy or symlink its files to `~/.config/fastfetch/`: 
 The config references its logo file by path, so keep the logo next to `config.jsonc` (or fix the path inside it).
  
 ### WezTerm

@@ -118,6 +118,8 @@
   programs.mango.enable = true;
   users.users.vijfkebabs.shell = pkgs.fish;
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
+  services.flatpak.enable = true;
+  services.omen-space.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

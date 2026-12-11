@@ -14,9 +14,13 @@
     };
     areofyl-fetch.url = "github:areofyl/fetch";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    omen-space = {
+      url = "github:yunusemreyl/omen-space";
+      inputs.nixpkgs.follows = "nixpkgs-system";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, ... }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, omen-space, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -29,6 +33,7 @@
         modules = [
           ./nixos/configuration.nix
           mangowm.nixosModules.mango
+          omen-space.nixosModules.default
         ];
       };
 

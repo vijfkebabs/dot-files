@@ -16,7 +16,6 @@ if status is-interactive
     command -v bat &>/dev/null && alias cat='bat'
 
     # Better grep 
-    command -v grep &>/dev/null && alias grep='rg'
 
     # Better find 
     command -v find &>/dev/null && alias find='fd'

@@ -14,7 +14,6 @@ let
     nvim = "nvim";
     qutebrowser = "qutebrowser";
     rofi = "rofi";
-    spicetify = "spicetify";
     swaync = "swaync";
     wallust = "wallust";
     waybar = "waybar";
@@ -30,6 +29,9 @@ in
   home.packages = with pkgs; [
     awww
     btop
+    librewolf
+    librewolf
+    librewolf
     ripgrep
     python3
     lm_sensors
@@ -43,8 +45,6 @@ in
     pywalfox-native
     qutebrowser
     rofi
-    spotify
-    spicetify-cli
     swaynotificationcenter
     vscode
     waypaper
@@ -92,7 +92,6 @@ in
   };
   home.file.".local/bin/rename-wallpaper" = {
     source = link "${repo}/scripts/rename-wallpaper";
-    executable = true;
   };
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.cache/wallust ~/.cache/wal \

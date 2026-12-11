@@ -5,8 +5,6 @@
     fastfetch
     vscode
     (discord.override { withVencord = true; })
-    spotify
-    spicetify-cli
     pywalfox-native
     nerd-fonts.jetbrains-mono
   ];

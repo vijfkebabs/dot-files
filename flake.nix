@@ -13,9 +13,10 @@
       inputs.nixpkgs.follows = "nixpkgs-system";
     };
     areofyl-fetch.url = "github:areofyl/fetch";
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, ... }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -41,6 +42,7 @@
         waybar = import ./modules/waybar.nix;
         waypaper = import ./modules/waypaper.nix;
         wallust = import ./modules/wallust.nix;
+        spicetify = import ./modules/spicetify.nix;
         apps = import ./modules/apps.nix;
         default = {
           imports = [
@@ -53,6 +55,7 @@
             self.homeManagerModules.waybar
             self.homeManagerModules.waypaper
             self.homeManagerModules.wallust
+            self.homeManagerModules.spicetify
             self.homeManagerModules.apps
           ];
         };
@@ -60,6 +63,7 @@
 
       homeConfigurations.vijfkebabs = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
+        extraSpecialArgs = { inherit inputs; };
         modules = [
           self.homeManagerModules.default
           areofyl-fetch.homeManagerModules.default

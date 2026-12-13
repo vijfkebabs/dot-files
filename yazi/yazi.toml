@@ -10,6 +10,10 @@ run = "git"
 
 [opener]
 librewolf = [{ run = "librewolf --new-tab %S1", orphan = true, desc = "LibreWolf" }]
+vlc = [{ run = "vlc %s", orphan = true, desc = "VLC" }]
 
 [open]
-rules = [{ mime = "application/pdf", use = "librewolf" }]
+rules = [
+  { mime = "application/pdf", use = "librewolf" },
+  { mime = "video/*", use = "vlc" },
+]

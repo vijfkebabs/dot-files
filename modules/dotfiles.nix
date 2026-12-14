@@ -55,6 +55,7 @@ in
     slurp
     wl-clipboard
     satty
+    gcc
   ];
 
   fonts.fontconfig.enable = true;

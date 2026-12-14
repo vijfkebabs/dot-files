@@ -202,3 +202,8 @@ tooltip {
 tooltip label {
     color: @text;
 }
+
+/* Optional: dim empty (hidden) tags so they look distinct from occupied ones */
+#workspaces button.hidden {
+  opacity: 0.4;
+}

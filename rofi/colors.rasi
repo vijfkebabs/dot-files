@@ -1,21 +1,21 @@
 /* ~/.config/wallust/templates/colors.rasi */
 * {
     /* Main palette mapping */
-    base:      #1D1D22;
-    mantle:    #444349;
-    crust:     #A09076;
-    text:      #F2E3C8;
-    subtext:   #E4CEA8;
-    overlay:   #A09076;
-    surface0:  #444349;
-    surface1:  #A09076;
+    base:      #010000;
+    mantle:    #010000;
+    crust:     #A59F92;
+    text:      #F8F1E4;
+    subtext:   #ECE3D0;
+    overlay:   #A59F92;
+    surface0:  #010000;
+    surface1:  #A59F92;
     
     /* Accent colors */
-    blue:      #A06744;
-    lavender:  #7396A1;
-    red:       #723F45;
-    green:     #486280;
-    peach:     #6C6B56;
+    blue:      #968B78;
+    lavender:  #FF9534;
+    red:       #3C3836;
+    green:     #76624D;
+    peach:     #C36733;
 
     /* Theme roles */
     background:      @base;

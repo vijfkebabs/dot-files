@@ -1,10 +1,10 @@
 :root {
-  --base: #1D1D22;
-  --surface: #444349;
-  --rose: #723F45;
-  --iris: #A06744;
-  --text: #F2E3C8;
-  --muted: #A09076;
-  --wallpaper: url("/home/vijfkebabs/Pictures/wallpapers/coffee_in_rain_by_kirokaze_d98qb8z.gif");
+  --base: #010000;
+  --surface: #010000;
+  --rose: #3C3836;
+  --iris: #968B78;
+  --text: #F8F1E4;
+  --muted: #A59F92;
+  --wallpaper: url("/home/vijfkebabs/Documents/wallpapers/gruvbox_wallpaper_not_found.png");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

@@ -43,7 +43,7 @@
 
   "ext/workspaces": {
     "format": "{icon}",
-    "ignore-hidden": true,
+    "ignore-hidden": false,
     "on-click": "activate",
     "on-click-right": "deactivate",
     "sort-by-id": true,

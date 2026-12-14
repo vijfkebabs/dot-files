@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports =
@@ -100,15 +100,22 @@
     ];
   };
 
-  hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
 
   hardware.nvidia = {
-   modesetting.enable = true;
-   open = true;
-   nvidiaSettings = true;
-   package = config.boot.kernelPackages.nvidiaPackages.stable;
+    modesetting.enable = true;
+    open = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
+
+  boot.extraModulePackages = lib.mkForce [ config.hardware.nvidia.package.open ];
+  boot.kernelModules = lib.mkForce [
+    "hp-wmi"
+    "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"
+  ];
+
+  programs.omen-space.enable = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.git.enable = true;
@@ -119,7 +126,6 @@
   users.users.vijfkebabs.shell = pkgs.fish;
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
   services.flatpak.enable = true;
-  services.omen-space.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

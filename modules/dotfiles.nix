@@ -58,6 +58,14 @@ in
   ];
 
   fonts.fontconfig.enable = true;
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = false;
+    x11.enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24;
+  };
 
   xdg.configFile = lib.mapAttrs (_name: source:
     {

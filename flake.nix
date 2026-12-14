@@ -30,6 +30,7 @@
     in {
       nixosConfigurations.nixowo = nixpkgs-system.lib.nixosSystem {
         inherit system;
+        specialArgs = { inherit inputs; };
         modules = [
           ./nixos/configuration.nix
           mangowm.nixosModules.mango

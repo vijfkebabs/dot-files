@@ -63,6 +63,8 @@
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
+  services.displayManager.sddm.wayland.enable = true;
+
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
@@ -106,6 +108,8 @@
   hardware.nvidia = {
     modesetting.enable = true;
     open = true;
+    powerManagement.enable = true;
+  # powerManagement.finegrained = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 

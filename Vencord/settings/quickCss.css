@@ -1,0 +1,13 @@
+@import url("https://minidiscordthemes.github.io/Squared/sq.min.css");
+
+:root {
+    --squared-radius: 0;
+    --font-primary: "GohuFont 14 Nerd Font Mono", monospace;
+    --font-display: "GohuFont 14 Nerd Font Mono", monospace;
+    --font-headline: "GohuFont 14 Nerd Font Mono", monospace;
+    --font-code: "GohuFont 14 Nerd Font Mono", monospace;
+}
+
+body, button, input, textarea, select {
+    font-family: "GohuFont 14 Nerd Font Mono", monospace !important;
+}

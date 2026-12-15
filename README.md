@@ -8,12 +8,12 @@
 
 </div>
  
-Personal dotfiles and configuration files for my setup: a desktop on CachyOS and NixOS with [Hyprland](https://hypr.land/)/[MangoWC](https://github.com/DreamMaoMao/mangowc) and a Windows setup with Windhawk and YASB. Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
+Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](https://cachyos.org/) and [NixOS](https://nixos.org/) with [Hyprland](https://hypr.land/)/[MangoWC](https://github.com/DreamMaoMao/mangowc) and a Windows setup with [Windhawk](https://windhawk.net/) and [YASB](https://yasb.dev/). Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
  
 <!-- Add screenshots here, e.g. ![Desktop](screenshots/desktop.png) -->
  
 > [!NOTE]
-> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**. They will not work properly without them.
+> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**, They will not work properly without them.
 > This does not apply to fastfetch, WezTerm, Windhawk and YASB.
  
 ## Contents
@@ -24,7 +24,7 @@ Personal dotfiles and configuration files for my setup: a desktop on CachyOS and
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
 | [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker and power, Bluetooth, Wi-Fi and audio panels | Linux |
-| [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Transparent, Wallust-themed desktop clock and date | Linux |
+| [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
 | [`kitty/`](./kitty) | [kitty](https://sw.kovidgoyal.net/kitty/) terminal config and generated colors | Linux / macOS |
@@ -302,7 +302,7 @@ Personal dotfiles and configuration files for my setup: a desktop on CachyOS and
 install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowc awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
@@ -315,9 +315,9 @@ Then copy or symlink each folder to its place (back up your own configs first). 
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper` (restore), `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `udiskie`, `syncthing` and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
-The fonts are JetBrainsMono Nerd Font.
+The font is GohuFont 14 Mono.
 
 For the terminal tools ([Neovim](#neovim) and [Yazi](#yazi)): `neovim` (0.11+), `yazi`, `git`, a C compiler (`base-devel`), `tree-sitter-cli`, `ripgrep`, `fd`, `lazygit`, `fzf`, `zoxide`, `ffmpeg`, `7zip`, `jq`, `poppler`, `imagemagick` and `udisks2` (for the Yazi mount plugin).
  
@@ -339,7 +339,7 @@ hyprctl reload
 | `utils/` | Helper modules (`functions.lua`, `json.lua`) |
 | `scripts/wall.sh` | Sets the wallpaper with awww, runs wallust, then reloads Hyprland |
  
-Some keybinds (`SUPER` is the main modifier):
+Basic keybinds (`SUPER` is the main mod):
  
 | Keys | Action |
 | --- | --- |
@@ -349,7 +349,7 @@ Some keybinds (`SUPER` is the main modifier):
 | `SUPER + ALT + O` | Dotfile profile switcher |
 | `SUPER + P` / `SUPER + SHIFT + P` | Region screenshot / color picker |
 | `SUPER + N` | Toggle notification center |
-| `SUPER + K` | Switch keyboard layout |
+| `SUPER + K` | Switch keyboard layout (be,us) |
 | `SUPER + 1-0` (number row) | Switch workspace (`SHIFT` moves the window) |
 | `ALT + Tab` | Cycle windows |
  
@@ -364,32 +364,17 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 
 ### MangoWC
 
-`mango/` is an alternative compositor configuration converted from the Hyprland setup. It starts Waybar and the QuickShell wallpaper picker with the same wallpaper shortcuts, and uses Mango's built-in overview instead of the Hyprland tasking plugin. Install MangoWC and the shared tools you use from the [dependencies](#dependencies) list, then link and validate the config:
+`mango/` is an alternative compositor configuration converted from the Hyprland setup, uses Mango's built-in overview instead of the Hyprland tasking plugin. Install MangoWM and the shared tools you use from the [dependencies](#dependencies) list, then link and validate the config:
 
 ```bash
 ln -sfn "$PWD/mango" ~/.config/mango
 mango -p ~/.config/mango/config.conf
 ```
-
-Choose Mango from your login manager to start the session. `SUPER + W` opens the QuickShell wallpaper picker, `SUPER + SHIFT + W` chooses a random wallpaper, and `SUPER + ALT + L` locks the screen. Waybar's power button opens the QuickShell power menu, which offers lock, log out, restart and shut down. `SUPER + Space` opens Rofi, and `SUPER + M` quits Mango. The last wallpaper chosen in the picker is saved in `~/.config/qutebrowser/startpage/current-wallpaper` and restored at login after awww starts. The complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
+complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
  
 ### Wallust (dynamic theming)
  
-`wallust/wallust.toml` registers one template per app. Running wallust on an image renders each template and writes it to the target below:
- 
-| Template | Output |
-| --- | --- |
-| `colors.lua` | `~/.config/hypr/colors.lua` |
-| `waybar.template.css` | `~/.config/waybar/wallust/colors-waybar.css` |
-| `colors.rasi` | `~/.config/rofi/colors.rasi` |
-| `colors-kitty.conf` | `~/.config/kitty/colors-kitty.conf` |
-| `nvim.lua` | `~/.config/nvim/colors/wallust.lua` |
-| `colors-swaync.css` | `~/.config/swaync/style.css` |
-| `colors.json`, `colors` | `~/.cache/wallust/` (for editor tooling) |
-| `colors-pywalfox.json` | `~/.cache/wal/colors.json` (Pywalfox) |
-| `btop.theme` | `~/.config/btop/themes/wallust.theme` |
-| `vencord.theme.css` | `~/.config/Vencord/themes/wallust.theme.css` |
-| `spicetify.ini` | `~/.config/spicetify/Themes/wallust/color.ini` |
+`wallust/wallust.toml` registers one template per app. Running wallust on an image renders each template and writes it to the target.
  
 Setup:
  
@@ -410,7 +395,7 @@ After wallust runs:
  
 - **Kitty, QuickShell, Rofi, Hyprland:** pick up the new colors on reload or next launch. QuickShell watches the generated Wallust palette.
 - **Neovim:** run `:colorscheme wallust` (or restart Neovim) to load the new colors.
-- **Vencord:** enable `wallust.theme.css` under Settings → Vencord → Themes once.
+- **Vencord:** enable `wallust.theme.css` under Settings => Vencord => Themes.
 - **btop:** set `color_theme = "wallust"` in `btop.conf` and restart btop.
 - **Spicetify:** run `spicetify apply` to load the new `color.ini`.
 ### Waybar and QuickShell
@@ -422,7 +407,7 @@ ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to toggle the radio, scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid, supports arrow-key navigation, Enter to apply, and F2 to rename while preserving the image extension, and applies wallpapers with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid, supports arrow-key navigation, Enter to apply, and F2 to rename, and applies wallpapers with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 
@@ -461,7 +446,7 @@ ln -sfn "$PWD/kitty" ~/.config/kitty
 ln -sfn "$PWD/qutebrowser" ~/.config/qutebrowser
 ```
 
-Credit for the qutebrowser config template: [nathanWorkout](https://github.com/nathanWorkout/Qutebrowser-config).
+Credit for the qutebrowser config i used as template: [nathanWorkout](https://github.com/nathanWorkout/Qutebrowser-config).
 
 ### Neovim
 
@@ -521,13 +506,14 @@ ya pkg install
 | `package.toml` | Plugin list with pinned revisions |
 | `plugins/` | `chmod`, `full-border`, `git`, `mount`, `smart-enter`, `toggle-pane` |
 
-Custom keybinds:
+keybinds (vim):
 
 | Key | Action |
 | --- | --- |
 | `l` | `smart-enter`: open files and enter folders with one key |
 | `T` | `toggle-pane`: maximize the preview pane |
 | `c` | `chmod`: change permissions |
+| `r` | `rename`: rename files |
 
 The `mount` plugin has no keybind yet. To mount and unmount drives from Yazi, add this to `keymap.toml`:
 
@@ -570,22 +556,10 @@ Vesktop and Flatpak installs use different folders, so use the **Open Themes Fol
  
 On NixOS the Linux configs are linked by a flake using [Home Manager](https://github.com/nix-community/home-manager). Each program has its own module in `modules/`, and `flake.nix` exposes them together as `homeManagerModules.default`.
  
-| Module | Installs | Links |
-| --- | --- | --- |
-| `modules/dotfiles.nix` | The desktop, terminal, theme and cross-platform tools | Maps the repository directories (including Mango) into `~/.config`, with wallpapers in `~/Pictures/wallpapers` and VS Code settings in `~/.config/Code/User/settings.json` |
-| `modules/hypr.nix` | `hyprland` | Package module only; `dotfiles.nix` links `~/.config/hypr` |
-| `modules/kitty.nix` | `kitty` | Package module only; `dotfiles.nix` links `~/.config/kitty` |
-| `modules/rofi.nix` | `rofi` | Package module only; `dotfiles.nix` links `~/.config/rofi` |
-| `modules/quickshell.nix` | `quickshell` | Package module; `dotfiles.nix` links `~/.config/quickshell/wallpaper-picker` |
-| `modules/waybar.nix` | `waybar` | Package module; `dotfiles.nix` links `~/.config/waybar` |
-| `modules/waypaper.nix` | `waypaper`, `awww` | Package module only; `dotfiles.nix` links `~/.config/waypaper` |
-| `modules/wallust.nix` | `wallust` | Package module only; `dotfiles.nix` links `~/.config/wallust` |
-| `modules/apps.nix` | btop, fastfetch, SwayNC, VS Code, Discord/Vencord, Spotify, Spicetify and Pywalfox | App packages and shell initialization |
- 
 The modules use `mkOutOfStoreSymlink`, so `~/.config/<name>` points straight at the cloned repo instead of a read-only copy in the Nix store. This is needed because wallust and waypaper write into those folders. Edits to the config files apply immediately, and `home-manager switch` is only needed after changing a `.nix` file.
  
 > [!IMPORTANT]
-> The modules expect the repo at `~/Documents/dot-files` and the user `itlab`. If yours differs, change the path in each `modules/*.nix` and the `homeConfigurations.itlab` name, `home.username` and `home.homeDirectory` in `flake.nix`.
+> The modules expect the repo at `~/dot-files` and the user `vijfkebabs`. If yours differs, change the path in each `modules/*.nix` and the `homeConfigurations.vijfkebabs` name, `home.username` and `home.homeDirectory` in `flake.nix`.
  
 ### 1. System config
  
@@ -598,7 +572,7 @@ Add this to `/etc/nixos/configuration.nix` and run `sudo nixos-rebuild switch`:
   programs.git.enable = true;
   programs.firefox.enable = true;
  
-  # Needed for `nix run` and flakes, and for VS Code
+  # Needed for `nix run`, flakes, discord, vscode, ...
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
  

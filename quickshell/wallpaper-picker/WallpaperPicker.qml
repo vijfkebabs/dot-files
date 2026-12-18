@@ -23,9 +23,36 @@ Scope {
     property string renameTarget: ""
     property string renameText: ""
     property var wallpapers: []
+    property var wallpaperMetadata: ({})
+    property string sortMode: "Name (A-Z)"
+    readonly property var sortedWallpapers: {
+        const paths = wallpapers.slice();
+        paths.sort((left, right) => {
+            const leftInfo = wallpaperMetadata[left] || {};
+            const rightInfo = wallpaperMetadata[right] || {};
+            const byName = left.localeCompare(right, undefined, { sensitivity: "base" });
+            switch (sortMode) {
+            case "Name (Z-A)":
+                return -byName;
+            case "Date added (newest)":
+                return (rightInfo.dateAdded || 0) - (leftInfo.dateAdded || 0) || byName;
+            case "Date added (oldest)":
+                return (leftInfo.dateAdded || 0) - (rightInfo.dateAdded || 0) || byName;
+            case "File type":
+                return (leftInfo.fileType || "").localeCompare(rightInfo.fileType || "")
+                    || byName;
+            case "Largest":
+                return (rightInfo.size || 0) - (leftInfo.size || 0) || byName;
+            default:
+                return byName;
+            }
+        });
+        return paths;
+    }
     readonly property var filteredWallpapers: {
         const query = searchText.trim().toLowerCase();
-        return query ? wallpapers.filter(path => path.toLowerCase().includes(query)) : wallpapers;
+        const paths = sortedWallpapers;
+        return query ? paths.filter(path => path.toLowerCase().includes(query)) : paths;
     }
 
     Component.onCompleted: wallpaperList.running = true
@@ -34,7 +61,7 @@ Scope {
         visible = true;
         errorMessage = "";
         searchText = "";
-        wallpaperGrid.currentIndex = Math.max(0, wallpapers.indexOf(currentWallpaper));
+        wallpaperGrid.currentIndex = Math.max(0, filteredWallpapers.indexOf(currentWallpaper));
         searchInput.forceActiveFocus();
         if (!wallpaperList.running)
             wallpaperList.running = true;
@@ -71,11 +98,18 @@ Scope {
 
     function loadWallpapers(output) {
         try {
-            const paths = JSON.parse(output);
-            if (!Array.isArray(paths))
+            const entries = JSON.parse(output);
+            if (!Array.isArray(entries))
                 throw new Error("Wallpaper listing is not an array");
-            wallpapers = paths;
-            wallpaperGrid.currentIndex = Math.max(0, paths.indexOf(currentWallpaper));
+            const metadata = {};
+            wallpapers = entries.map(entry => {
+                if (!entry.path || !Number.isFinite(entry.dateAdded) || !entry.fileType)
+                    throw new Error("Wallpaper listing contains invalid metadata");
+                metadata[entry.path] = entry;
+                return entry.path;
+            });
+            wallpaperMetadata = metadata;
+            wallpaperGrid.currentIndex = Math.max(0, filteredWallpapers.indexOf(currentWallpaper));
         } catch (error) {
             errorMessage = `Could not load wallpapers: ${error}`;
         }
@@ -131,8 +165,13 @@ Scope {
             const result = JSON.parse(output);
             if (!result.unchanged) {
                 wallpapers = wallpapers
-                    .map(path => path === result.old ? result.new : path)
-                    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+                    .map(path => path === result.old ? result.new : path);
+                const metadata = Object.assign({}, wallpaperMetadata);
+                if (metadata[result.old]) {
+                    metadata[result.new] = metadata[result.old];
+                    delete metadata[result.old];
+                }
+                wallpaperMetadata = metadata;
                 if (currentWallpaper === result.old)
                     currentWallpaper = result.new;
                 searchInput.text = "";
@@ -165,8 +204,8 @@ Scope {
     Process {
         id: wallpaperList
         command: [
-            "python3", "-c",
-            "import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); e={'.png','.jpg','.jpeg','.webp','.gif','.bmp','.avif'}; print(json.dumps(sorted((str(f) for f in p.iterdir() if f.is_file() and not f.name.startswith('.') and f.suffix.lower() in e), key=str.casefold)))",
+            "python3",
+            `${Quickshell.env("HOME")}/Documents/dot-files/scripts/list-wallpapers`,
             root.wallpaperDirectory
         ]
         stdout: StdioCollector {
@@ -312,7 +351,58 @@ Scope {
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
-                        Item { width: Math.max(0, parent.width - 400); height: 1 }
+                        Item { width: Math.max(0, parent.width - 560); height: 1 }
+
+                        ComboBox {
+                            id: sortSelector
+                            width: 172
+                            height: 34
+                            anchors.verticalCenter: parent.verticalCenter
+                            model: [
+                                "Name (A-Z)",
+                                "Name (Z-A)",
+                                "Date added (newest)",
+                                "Date added (oldest)",
+                                "File type",
+                                "Largest"
+                            ]
+                            currentIndex: model.indexOf(root.sortMode)
+                            onActivated: root.sortMode = currentText
+                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.pixelSize: 10
+
+                            contentItem: Text {
+                                leftPadding: 9
+                                rightPadding: sortSelector.indicator.width + 5
+                                text: sortSelector.displayText
+                                color: root.textColor
+                                font: sortSelector.font
+                                verticalAlignment: Text.AlignVCenter
+                                elide: Text.ElideRight
+                            }
+                            background: Rectangle {
+                                radius: 7
+                                color: root.surfaceColor
+                                border.color: sortSelector.activeFocus ? root.textColor : root.mutedColor
+                            }
+                            popup.background: Rectangle {
+                                color: root.backgroundColor
+                                border.color: root.accentColor
+                                radius: 7
+                            }
+                            delegate: ItemDelegate {
+                                width: sortSelector.width
+                                contentItem: Text {
+                                    text: modelData
+                                    color: root.textColor
+                                    font: sortSelector.font
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    color: highlighted ? root.surfaceColor : "transparent"
+                                }
+                            }
+                        }
 
                         Rectangle {
                             width: 110

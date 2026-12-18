@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+import json
+import sys
+from pathlib import Path
+
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif"}
+
+
+def list_wallpapers(directory):
+    root = Path(directory)
+    if not root.is_dir():
+        raise RuntimeError(f"Wallpaper directory is unavailable: {root}")
+
+    wallpapers = []
+    for path in root.iterdir():
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        if path.suffix.lower() not in IMAGE_EXTENSIONS:
+            continue
+        try:
+            info = path.stat()
+        except OSError as error:
+            raise RuntimeError(f"Could not read wallpaper metadata for {path}: {error}") from error
+        wallpapers.append(
+            {
+                "path": str(path),
+                "dateAdded": getattr(info, "st_birthtime", info.st_ctime),
+                "fileType": path.suffix[1:].lower(),
+                "size": info.st_size,
+            }
+        )
+    return wallpapers
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 2:
+            raise RuntimeError("Usage: list-wallpapers DIRECTORY")
+        print(json.dumps(list_wallpapers(sys.argv[1])))
+    except (OSError, RuntimeError) as error:
+        print(f"Wallpaper listing failed: {error}", file=sys.stderr)
+        sys.exit(1)

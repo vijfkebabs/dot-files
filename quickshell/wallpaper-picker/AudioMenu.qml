@@ -183,32 +183,36 @@ Scope {
                         }
                     }
 
-                    Row {
+                    // Volume / mute row: status on the left, button pinned to the right
+                    Item {
                         width: parent.width
-                        spacing: 10
+                        height: 34
 
-                        Text {
-                            text: root.muted ? "󰝟" : "󰕾"
-                            color: root.accentColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
-                            font.pixelSize: 25
+                        Row {
+                            anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
-                        }
+                            spacing: 10
 
-                        Text {
-                            text: `${root.volume}%${root.muted ? " · muted" : ""}`
-                            color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
-                            font.pixelSize: 16
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
+                            Text {
+                                text: root.muted ? "󰝟" : "󰕾"
+                                color: root.accentColor
+                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.pixelSize: 25
+                                anchors.verticalCenter: parent.verticalCenter
+                            }
 
-                        Item {
-                            width: Math.max(0, parent.width - 184)
-                            height: 1
+                            Text {
+                                text: `${root.volume}%${root.muted ? " · muted" : ""}`
+                                color: root.textColor
+                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                            }
                         }
 
                         Rectangle {
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
                             width: 92
                             height: 34
                             radius: 8

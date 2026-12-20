@@ -61,6 +61,8 @@ in
     steam
     (discord.override { withVencord = true; })
     brotli
+    bat
+    fd
   ];
 
   fonts.fontconfig.enable = true;

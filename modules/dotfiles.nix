@@ -112,6 +112,8 @@ in
     link "${repo}/scripts/toggle-audio-menu";
   home.file.".local/bin/rename-wallpaper".source =
     link "${repo}/scripts/rename-wallpaper";
+  home.file.".local/bin/list-wallpapers".source = 
+    link "${repo}/scripts/list-wallpapers";
 
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ${config.home.homeDirectory}/.cache/wallust ${config.home.homeDirectory}/.cache/wal \

@@ -14,18 +14,20 @@
     };
     areofyl-fetch.url = "github:areofyl/fetch";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    discord-phoenix.url = "github:Deathedit/discord-phoenix-flake";
     omen-space = {
       url = "github:yunusemreyl/omen-space";
       inputs.nixpkgs.follows = "nixpkgs-system";
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, omen-space, ... }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, discord-phoenix, omen-space, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;   # vscode, discord, spotify
+        overlays = [ discord-phoenix.overlays.default ];
       };
     in {
       nixosConfigurations.nixowo = nixpkgs-system.lib.nixosSystem {
@@ -49,7 +51,6 @@
         waypaper = import ./modules/waypaper.nix;
         wallust = import ./modules/wallust.nix;
         spicetify = import ./modules/spicetify.nix;
-        apps = import ./modules/apps.nix;
         default = {
           imports = [
             self.homeManagerModules.dotfiles
@@ -62,7 +63,6 @@
             self.homeManagerModules.waypaper
             self.homeManagerModules.wallust
             self.homeManagerModules.spicetify
-            self.homeManagerModules.apps
           ];
         };
       };

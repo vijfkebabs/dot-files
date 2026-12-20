@@ -119,6 +119,7 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |-- wifi-control
 |   |-- toggle-wifi-menu
 |   |-- rename-wallpaper
+|   |-- list-wallpapers
 |   |-- toggle-bluetooth-menu
 |   `-- toggle-power-menu
 |-- nvim/
@@ -309,7 +310,13 @@ cd dot-files
 
 [The wallpaper collection](https://github.com/vijfkebabs/wallpapers.git) is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
  
-Then copy or symlink each folder to its place (back up your own configs first). Exact paths are listed per tool below. On NixOS, follow the [NixOS](#nixos) section instead, which does the linking for you.
+Install the configs with:
+
+```bash
+./install.sh
+```
+
+By default, this symlinks supported configs into `~/.config` and backs up existing targets as `.bak.<timestamp>`. Use `./install.sh --dry-run` to preview, `--copy` to copy instead, or `--move` to move files out of the repo. On NixOS, follow the [NixOS](#nixos) section instead.
  
 ## Linux desktop
  
@@ -323,12 +330,7 @@ For the terminal tools ([Neovim](#neovim) and [Yazi](#yazi)): `neovim` (0.11+), 
  
 ### Hyprland
  
-`hypr/` is a Lua config. It needs a Hyprland version with Lua config support.
- 
-```bash
-ln -sfn "$PWD/hypr" ~/.config/hypr
-hyprctl reload
-```
+The installer deploys `hypr/`; use a Hyprland version with Lua config support, then reload with `hyprctl reload`.
  
 | Path | Purpose |
 | --- | --- |
@@ -338,8 +340,8 @@ hyprctl reload
 | `hyprland/` | Modular split of the config: `animations`, `decoration`, `env`, `execs`, `general`, `gestures`, `group`, `input`, `keybinds`, `misc`, `rules` |
 | `utils/` | Helper modules (`functions.lua`, `json.lua`) |
 | `scripts/wall.sh` | Sets the wallpaper with awww, runs wallust, then reloads Hyprland |
- 
-Basic keybinds (`SUPER` is the main mod):
+
+Main keybinds use `SUPER` as the modifier:
  
 | Keys | Action |
 | --- | --- |
@@ -364,26 +366,18 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 
 ### MangoWC
 
-`mango/` is an alternative compositor configuration converted from the Hyprland setup, uses Mango's built-in overview instead of the Hyprland tasking plugin. Install MangoWM and the shared tools you use from the [dependencies](#dependencies) list, then link and validate the config:
+`mango/` is an alternative compositor configuration based on the Hyprland setup. It uses Mango's built-in overview instead of the Hyprland tasking plugin and shares the Waybar and QuickShell setup. Install MangoWC and the tools you use from the [dependencies](#dependencies) list; the installer deploys the config. Validate it with:
 
 ```bash
-ln -sfn "$PWD/mango" ~/.config/mango
 mango -p ~/.config/mango/config.conf
 ```
-complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
+Choose Mango from your login manager to start the session. Complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
  
 ### Wallust (dynamic theming)
  
 `wallust/wallust.toml` registers one template per app. Running wallust on an image renders each template and writes it to the target.
  
-Setup:
- 
-```bash
-mkdir -p ~/.config/wallust
-cp -r wallust/. ~/.config/wallust/
-```
- 
-Change the wallpaper and re-theme everything with the included script:
+The installer deploys `wallust/`. Change the wallpaper and regenerate colors with:
  
 ```bash
 ~/.config/hypr/scripts/wall.sh /path/to/wallpaper.png
@@ -401,17 +395,14 @@ After wallust runs:
 ### Waybar and QuickShell
  
 ```bash
-ln -sfn "$PWD/waybar" ~/.config/waybar
-ln -sfn "$PWD/quickshell/wallpaper-picker" ~/.config/quickshell/wallpaper-picker
-ln -sfn "$PWD/quickshell/desktop-clock" ~/.config/quickshell/desktop-clock
 quickshell --config wallpaper-picker
 ```
  
-Waybar is the top bar. Its audio icon opens a QuickShell panel to adjust volume, mute audio, and select an output device. The Bluetooth icon opens a panel to toggle the adapter, scan for nearby devices, and pair/connect or disconnect them. Its Wi-Fi icon opens a panel to scan nearby networks, and connect or disconnect; secured networks prompt for a password. The power icon opens the QuickShell power menu. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable three-column grid, supports arrow-key navigation, Enter to apply, and F2 to rename, and applies wallpapers with awww before regenerating Wallust colors. Start the optional transparent desktop clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+The installer deploys Waybar and QuickShell configs. Waybar provides audio, Bluetooth, Wi-Fi and power controls. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
 
 ### Dotfile profile switcher
 
-Install the launcher and open it with `SUPER + ALT + O`:
+The installer places the script in `~/.config/scripts`. Link and launch it with `SUPER + ALT + O`:
 
 ```bash
 mkdir -p ~/.local/bin
@@ -423,39 +414,23 @@ Add an HTTPS or SSH Git repository, choose only the supported app configs you wa
  
 ### Rofi
  
-```bash
-ln -sfn "$PWD/rofi" ~/.config/rofi
-rofi -show drun
-```
- 
-`config.rasi` holds the launcher behavior and styling, and imports the generated `colors.rasi`.
+The installer deploys the Rofi config. Open the launcher with `rofi -show drun`.
  
 ### kitty
  
-```bash
-ln -sfn "$PWD/kitty" ~/.config/kitty
-```
- 
-`kitty.conf` includes the generated `colors-kitty.conf`, so run wallust once before the first launch.
+The installer deploys the kitty config. Run wallust once to generate `colors-kitty.conf` before the first launch.
 
 ### qutebrowser
 
-`qutebrowser/` contains the [qutebrowser](https://qutebrowser.org/) config, custom stylesheet, startpage, bookmarks and userscripts.
-
-```bash
-ln -sfn "$PWD/qutebrowser" ~/.config/qutebrowser
-```
+The installer deploys the [qutebrowser](https://qutebrowser.org/) config, stylesheet, startpage, bookmarks and userscripts.
 
 Credit for the qutebrowser config i used as template: [nathanWorkout](https://github.com/nathanWorkout/Qutebrowser-config).
 
 ### Neovim
 
-`nvim/` is a [LazyVim](https://www.lazyvim.org/) setup. Plugins are installed by lazy.nvim on first launch and pinned by `lazy-lock.json`. You need Neovim 0.11 or newer, plus the tools from the [dependencies](#dependencies) list.
+The installer deploys `nvim/`, a [LazyVim](https://www.lazyvim.org/) setup. Plugins install on first launch. You need Neovim 0.11 or newer and the tools from the [dependencies](#dependencies) list.
 
 ```bash
-# back up an existing config first
-mv ~/.config/nvim ~/.config/nvim.bak
-ln -sfn "$PWD/nvim" ~/.config/nvim
 nvim
 ```
 
@@ -486,11 +461,7 @@ Handy keys (`<leader>` is `Space`):
 
 ### Yazi
 
-`yazi/` configures the [Yazi](https://yazi-rs.github.io/) file manager.
-
-```bash
-ln -sfn "$PWD/yazi" ~/.config/yazi
-```
+The installer deploys `yazi/`, the [Yazi](https://yazi-rs.github.io/) file manager config.
 
 Install the plugins listed in `package.toml` (they are also bundled in `yazi/plugins/`):
 
@@ -530,12 +501,9 @@ Start Yazi with `y` instead of `yazi` to have your shell change into the folder 
 
 ### Spicetify
  
-Follow the [Spicetify install instructions](https://spicetify.app/docs/getting-started), then:
+Follow the [Spicetify install instructions](https://spicetify.app/docs/getting-started). The installer deploys this repo's Spicetify config; then apply the theme:
  
 ```bash
-mkdir -p ~/.config/spicetify
-cp -r spicetify/Themes spicetify/CustomApps ~/.config/spicetify/
- 
 spicetify config current_theme wallust color_scheme wallust
 spicetify apply
 ```
@@ -546,11 +514,8 @@ Themes: `Ziro`, `caelestia`, `marketplace` and the wallust-driven `wallust` them
 > `config-xpui.ini` contains absolute paths from my machine (for example `prefs_path` and `spotify_path`). Don't copy it over your own config. Compare it and keep your paths.
  
 ### Vencord
- 
-- `Vencord/themes/wallust.theme.css`: copy to your Vencord themes folder (Settings → Vencord → Themes → Open Themes Folder) and enable it.
-- `Vencord/settings/quickCss.css`: paste into QuickCSS, or copy to `~/.config/Vencord/settings/`.
-- `Vencord/settings/settings.json`: copy to `~/.config/Vencord/settings/` while Discord is closed.
-Vesktop and Flatpak installs use different folders, so use the **Open Themes Folder** button to find yours.
+
+The installer deploys the Vencord config. Enable `wallust.theme.css` under Settings → Vencord → Themes. Vesktop and Flatpak installs may use different config folders.
  
 ## NixOS
  

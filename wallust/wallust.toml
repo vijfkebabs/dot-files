@@ -1,4 +1,8 @@
+[hooks]
+pywalfox = '/home/bruinhol/.local/bin/pywalfox update'
+
 [templates]
+cava = { template = 'cava.conf', target = '~/.config/cava/themes/wallust' }
 hypr = { template = 'colors.lua',               target = '~/.config/hypr/colors.lua' }
 mango = { template = 'mango.conf',              target = '~/.config/mango/colors.conf' }
 waybar = { template = 'waybar.template.css',    target = '~/.config/waybar/wallust/colors-waybar.css' }
@@ -11,6 +15,7 @@ vscode_raw    = { template = "colors",          target = "~/.cache/wallust/color
 pywalfox = { template = "colors-pywalfox.json", target = "~/.cache/wal/colors.json" }
 btop = { template = "btop.theme",               target = "~/.config/btop/themes/wallust.theme" }
 vencord = { template = "vencord.theme.css",     target = "~/.config/Vencord/themes/wallust.theme.css" }
+sunbird = { template = "sunbird.theme.css",     target = "~//.local/share/discord-phoenix/sunbird/themes/wallust.theme.css" }
 spicetify = { template = "spicetify.ini",       target = "~/.config/spicetify/Themes/wallust/color.ini" }
 nvim = { template = "nvim.lua",                 target = "~/.config/nvim/colors/wallust.lua" }
 yazi = { template = "yazi-theme.toml",          target = "~/.config/yazi/theme.toml" }

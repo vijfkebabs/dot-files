@@ -64,8 +64,10 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
-
   services.desktopManager.plasma6.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  # Optional but recommended so it unlocks automatically when you log in via your display manager
+  security.pam.services.sddm.enableGnomeKeyring = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -135,10 +137,9 @@
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-  # ];
+  environment.systemPackages = with pkgs; [
+    steam-run
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

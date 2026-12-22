@@ -19,8 +19,6 @@ let
     waybar = "waybar";
     waypaper = "waypaper";
     wezterm = "WezTerm";
-    windhawk = "windhawk";
-    yasb = "yasb";
     yazi = "yazi";
     "Vencord" = "Vencord";
   };
@@ -30,15 +28,19 @@ in
     awww
     btop
     librewolf
-    librewolf
-    librewolf
     ripgrep
     python3
     lm_sensors
     playerctl
     nerd-fonts.gohufont
+    nerd-fonts.jetbrains-mono
     fastfetch
-    fish
+    pfetch
+    cpufetch
+    (gpufetch.override {
+      cudaSupport = true;
+      cudaPackages = cudaPackages_12;
+    })
     git
     kitty
     neovim
@@ -49,16 +51,29 @@ in
     vscode
     waypaper
     wallust
-    wezterm
     yazi
     grim
     slurp
     wl-clipboard
     satty
     gcc
+    pulseaudio
+    steam
+    (discord.override { withVencord = true; })
+    brotli
+    bat
+    fd
   ];
 
   fonts.fontconfig.enable = true;
+
+  programs.bash = {
+    enable = true;
+    initExtra = ''
+      fastfetch
+    '';
+  };
+
   home.pointerCursor = {
     enable = true;
     gtk.enable = false;
@@ -79,41 +94,32 @@ in
     link "${config.home.homeDirectory}/Documents/wallpapers";
   home.file.".config/Code/User/settings.json".source =
     link "${repo}/.vscode/settings.json";
-  home.file.".local/bin/dotfile-switcher" = {
-    source = link "${repo}/scripts/dotfile-switcher";
-  };
-  home.file.".local/bin/toggle-power-menu" = {
-    source = link "${repo}/scripts/toggle-power-menu";
-  };
-  home.file.".local/bin/bluetooth-control" = {
-    source = link "${repo}/scripts/bluetooth-control";
-  };
-  home.file.".local/bin/toggle-bluetooth-menu" = {
-    source = link "${repo}/scripts/toggle-bluetooth-menu";
-  };
-  home.file.".local/bin/wifi-control" = {
-    source = link "${repo}/scripts/wifi-control";
-  };
-  home.file.".local/bin/toggle-wifi-menu" = {
-    source = link "${repo}/scripts/toggle-wifi-menu";
-  };
-  home.file.".local/bin/audio-control" = {
-    source = link "${repo}/scripts/audio-control";
-  };
-  home.file.".local/bin/toggle-audio-menu" = {
-    source = link "${repo}/scripts/toggle-audio-menu";
-  };
-  home.file.".local/bin/rename-wallpaper" = {
-    source = link "${repo}/scripts/rename-wallpaper";
-  };
-  home.file.".local/bin/list-wallpapers" = {
-    source = link "${repo}/scripts/list-wallpapers";
-  };
+  home.file.".local/bin/dotfile-switcher".source =
+    link "${repo}/scripts/dotfile-switcher";
+  home.file.".local/bin/toggle-power-menu".source =
+    link "${repo}/scripts/toggle-power-menu";
+  home.file.".local/bin/bluetooth-control".source =
+    link "${repo}/scripts/bluetooth-control";
+  home.file.".local/bin/toggle-bluetooth-menu".source =
+    link "${repo}/scripts/toggle-bluetooth-menu";
+  home.file.".local/bin/wifi-control".source =
+    link "${repo}/scripts/wifi-control";
+  home.file.".local/bin/toggle-wifi-menu".source =
+    link "${repo}/scripts/toggle-wifi-menu";
+  home.file.".local/bin/audio-control".source =
+    link "${repo}/scripts/audio-control";
+  home.file.".local/bin/toggle-audio-menu".source =
+    link "${repo}/scripts/toggle-audio-menu";
+  home.file.".local/bin/rename-wallpaper".source =
+    link "${repo}/scripts/rename-wallpaper";
+  home.file.".local/bin/list-wallpapers".source = 
+    link "${repo}/scripts/list-wallpapers";
+
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p ~/.cache/wallust ~/.cache/wal \
-             ~/.config/waybar/wallust \
-             ~/.config/btop/themes \
-             ~/.config/Vencord/themes \
-             ~/.config/spicetify/Themes/wallust
+    mkdir -p ${config.home.homeDirectory}/.cache/wallust ${config.home.homeDirectory}/.cache/wal \
+             ${config.home.homeDirectory}/.config/waybar/wallust \
+             ${config.home.homeDirectory}/.config/btop/themes \
+             ${config.home.homeDirectory}/.config/Vencord/themes \
+             ${config.home.homeDirectory}/.config/spicetify/Themes/wallust
   '';
 }

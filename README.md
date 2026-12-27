@@ -625,3 +625,7 @@ The wallpaper collection lives in a separate repository at `~/Documents/wallpape
 - There is no guarantee they will work for everyone since they are only tested on Arch Linux and NixOS, and they may break your setup.
 - Use these dotfiles at your own risk.
  
+
+## License
+
+This repository is available under the terms of the [MIT License](LICENSE).

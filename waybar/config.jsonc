@@ -8,7 +8,7 @@
   "margin-right": 0,
   "reload_style_on_change": true,
 
-  "modules-left": ["hyprland/workspaces", "ext/workspaces"],
+  "modules-left": ["hyprland/workspaces", "mango/workspaces"],
   "modules-center": ["clock"],
   "modules-right": ["group/stats", "group/controls"],
 
@@ -41,17 +41,11 @@
     }
   },
 
-  "ext/workspaces": {
+  "mango/workspaces": {
     "format": "{icon}",
-    "ignore-hidden": false,
     "on-click": "activate",
-    "on-click-right": "deactivate",
-    "sort-by-id": true,
-    "format-icons": {
-      "default": "○",
-      "active": "●",
-      "urgent": "●"
-    }
+    "tag-filter": [1, 2, 3, 4, 5],
+    "format-icons": { "default": "○", "active": "●", "urgent": "●" }
   },
 
   "battery": {
@@ -87,6 +81,7 @@
     "format-paused": "󰐊 {title} - {artist} ",
     "max-length": 40,
     "tooltip": true,
+    "tooltip-format": "{player} ({status}): {title} - {artist}\n[{position}/{length}]",
     "player": "playerctld"
   },
 
@@ -106,11 +101,12 @@
     "locale": "en_GB.UTF-8",
     "format": "{:%a %d %b %H:%M:%S}",
     "format-alt": "{:%d/%m/%Y %H:%M:%S}",
-    "interval": 1
+    "interval": 1,
+    "tooltip-format": "{:%A %e %B %H:%M}"
   },
 
   "custom/lock": {
-    "format": "",
+    "format": "",
     "on-click": "~/.local/bin/toggle-power-menu",
     "tooltip": true,
     "tooltip-format": "Power Menu"
@@ -143,6 +139,8 @@
 
   "memory": {
     "format": "󰍛 {used:0.1f}G",
+    "format-alt": "󰍛 {percentage}%",
+    "format-alt-click": "click-right",
     "tooltip": true,
     "tooltip-format": "RAM: Used {used:0.01f}G / Total {total:0.01f}G",
     "interval": 4,

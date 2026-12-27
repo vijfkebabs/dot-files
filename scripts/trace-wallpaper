@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""usage: trace-wallpaper IMAGE WIDTH HEIGHT OUTDIR SCREEN SERIAL"""
+import glob
+import math
+import os
+import sys
+
+import cv2
+import numpy as np
+
+src, w, h, outdir, screen, serial = sys.argv[1:]
+w, h = int(w), int(h)
+
+img = cv2.imread(src, cv2.IMREAD_COLOR)
+if img is None:
+    sys.exit(f"cannot read {src}")
+
+# same centre crop that awww uses by default
+scale = max(w / img.shape[1], h / img.shape[0])
+size = (math.ceil(img.shape[1] * scale), math.ceil(img.shape[0] * scale))
+img = cv2.resize(img, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+x, y = (size[0] - w) // 2, (size[1] - h) // 2
+img = img[y:y + h, x:x + w]
+
+gray = cv2.bilateralFilter(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 9, 60, 60)
+edges = cv2.Canny(gray, 50, 130)  # raise both numbers for fewer lines
+contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+contours = sorted((c for c in contours if len(c) >= 40), key=len, reverse=True)
+
+# every pixel stores the moment (0-255) at which the "pen" reaches it
+order = np.full((h, w), 256, np.uint16)
+for i, c in enumerate(contours):
+    dur = 0.15 + 0.55 * len(c) / len(contours[0])
+    start = (1 - dur) * i / max(len(contours) - 1, 1)
+    p = c[:, 0]
+    t = ((start + dur * np.linspace(0, 1, len(p))) * 255).astype(np.uint16)
+    np.minimum.at(order, (p[:, 1], p[:, 0]), t)
+
+order = cv2.erode(order, np.ones((2, 2), np.uint8))  # 2px lines
+value = np.minimum(order, 255).astype(np.uint8)
+alpha = np.where(order < 256, 255, 0).astype(np.uint8)
+
+for old in glob.glob(f"{outdir}/walltrace-{screen}-*"):
+    os.remove(old)
+prefix = f"{outdir}/walltrace-{screen}-{serial}"
+cv2.imwrite(f"{prefix}-order.png", cv2.merge([value, value, value, alpha]))
+cv2.imwrite(f"{prefix}-base.png", img, [cv2.IMWRITE_PNG_COMPRESSION, 1])

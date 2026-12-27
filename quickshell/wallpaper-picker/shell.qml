@@ -75,4 +75,18 @@ ShellRoot {
         accentColor: root.barAccent
         surfaceColor: root.barSurface
     }
+    BatteryMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
+    StatsMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
 }

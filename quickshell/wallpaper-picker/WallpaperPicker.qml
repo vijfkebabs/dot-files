@@ -90,10 +90,11 @@ Scope {
         applying = true;
         applyProcess.command = [
             "bash", "-c",
-            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type grow\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"\nfish -c 'set -Ux WALLPAPER \"$argv[1]\"' -- \"$wall\"",
+            "set -e\nwall=\"$1\"\nawww img \"$wall\" --transition-type none\nln -sfn -- \"$wall\" \"$HOME/.config/qutebrowser/startpage/current-wallpaper\"\nfish -c 'set -Ux WALLPAPER \"$argv[1]\"' -- \"$wall\"",
             "quickshell-wallpaper-picker", path
         ];
-        applyProcess.running = true;
+        visible = false;
+        transition.play(path);
     }
 
     function loadWallpapers(output) {
@@ -186,6 +187,12 @@ Scope {
         }
     }
 
+    WallpaperTransition {
+        id: transition
+        lineColor: root.accentColor
+        onCovered: applyProcess.running = true
+    }
+
     IpcHandler {
         target: "wallpaper"
 
@@ -235,11 +242,12 @@ Scope {
         }
         onExited: (exitCode) => {
             root.applying = false;
+            transition.clear();
             if (exitCode === 0) {
                 root.currentWallpaper = root.pendingWallpaper;
-                root.visible = false;
                 refreshProcess.running = true;
             } else {
+                root.visible = true;
                 root.errorMessage = applyError.text.trim() || `Wallpaper update failed (exit ${exitCode}).`;
             }
         }
@@ -283,6 +291,7 @@ Scope {
     }
 
     PanelWindow {
+        WlrLayershell.namespace: "wallpaper-picker"
         id: pickerWindow
 
         visible: root.visible
@@ -316,7 +325,7 @@ Scope {
                 anchors.centerIn: parent
                 width: Math.min(parent.width - 64, 1320)
                 height: Math.min(parent.height - 64, 900)
-                radius: 16
+                radius: 0
                 color: root.backgroundColor
                 border.color: root.accentColor
                 border.width: 1
@@ -381,14 +390,14 @@ Scope {
                                 elide: Text.ElideRight
                             }
                             background: Rectangle {
-                                radius: 7
+                                radius: 0
                                 color: root.surfaceColor
                                 border.color: sortSelector.activeFocus ? root.textColor : root.mutedColor
                             }
                             popup.background: Rectangle {
                                 color: root.backgroundColor
                                 border.color: root.accentColor
-                                radius: 7
+                                radius: 0
                             }
                             delegate: ItemDelegate {
                                 width: sortSelector.width
@@ -407,7 +416,7 @@ Scope {
                         Rectangle {
                             width: 110
                             height: 34
-                            radius: 7
+                            radius: 0
                             color: randomMouse.containsMouse ? root.surfaceColor : "transparent"
                             border.color: root.accentColor
                             anchors.verticalCenter: parent.verticalCenter
@@ -444,7 +453,7 @@ Scope {
                     Rectangle {
                         width: parent.width
                         height: 40
-                        radius: 7
+                        radius: 0
                         color: root.surfaceColor
 
                         TextInput {
@@ -540,7 +549,7 @@ Scope {
                                 id: tile
                                 anchors.fill: parent
                                 anchors.margins: 6
-                                radius: 9
+                                radius: 0
                                 color: tileMouse.containsMouse || (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index) ? root.surfaceColor : "transparent"
                                 border.color: wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index ? root.textColor : (root.currentWallpaper === modelData ? root.accentColor : root.surfaceColor)
                                 border.width: (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index) || root.currentWallpaper === modelData ? 2 : 1
@@ -590,7 +599,7 @@ Scope {
                                     anchors.margins: 10
                                     width: 30
                                     height: 30
-                                    radius: 7
+                                    radius: 0
                                     visible: tileMouse.containsMouse || (wallpaperGrid.activeFocus && wallpaperGrid.currentIndex === index)
                                     color: renameMouse.containsMouse ? root.accentColor : root.backgroundColor
                                     border.color: root.mutedColor
@@ -647,7 +656,7 @@ Scope {
                         anchors.centerIn: parent
                         width: Math.min(parent.width - 40, 440)
                         height: 188
-                        radius: 12
+                        radius: 0
                         color: root.backgroundColor
                         border.color: root.accentColor
                         border.width: 1
@@ -668,7 +677,7 @@ Scope {
                             Rectangle {
                                 width: parent.width
                                 height: 38
-                                radius: 7
+                                radius: 0
                                 color: root.surfaceColor
 
                                 TextInput {
@@ -707,7 +716,7 @@ Scope {
                                 Rectangle {
                                     width: 84
                                     height: 32
-                                    radius: 7
+                                    radius: 0
                                     color: cancelMouse.containsMouse ? root.surfaceColor : "transparent"
                                     border.color: root.mutedColor
                                     Text {
@@ -728,7 +737,7 @@ Scope {
                                 Rectangle {
                                     width: 84
                                     height: 32
-                                    radius: 7
+                                    radius: 0
                                     color: renameSubmitMouse.containsMouse ? root.surfaceColor : root.accentColor
                                     Text {
                                         anchors.centerIn: parent

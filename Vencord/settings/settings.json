@@ -119,7 +119,18 @@
             "enabled": false
         },
         "ConsoleJanitor": {
-            "enabled": false
+            "enabled": false,
+            "disableLoggers": false,
+            "disableSpotifyLogger": true,
+            "whitelistedLoggers": "GatewaySocket; Routing/Utils",
+            "allowLevel": {
+                "error": true,
+                "warn": false,
+                "trace": false,
+                "log": false,
+                "info": false,
+                "debug": false
+            }
         },
         "ConsoleShortcuts": {
             "enabled": false
@@ -137,9 +148,7 @@
             "enabled": false
         },
         "CrashHandler": {
-            "enabled": true,
-            "attemptToPreventCrashes": true,
-            "attemptToNavigateToHome": false
+            "enabled": true
         },
         "CustomCommands": {
             "enabled": false
@@ -283,7 +292,7 @@
             "enabled": false
         },
         "NewGuildSettings": {
-            "enabled": false
+            "enabled": true
         },
         "NoBlockedMessages": {
             "enabled": false
@@ -385,13 +394,18 @@
             "enabled": true
         },
         "RelationshipNotifier": {
-            "enabled": false
+            "enabled": true,
+            "offlineRemovals": true,
+            "groups": true,
+            "servers": true,
+            "friends": true,
+            "friendRequestCancels": true
         },
         "ReplaceGoogleSearch": {
             "enabled": false
         },
         "ReplyTimestamp": {
-            "enabled": false
+            "enabled": true
         },
         "RevealAllSpoilers": {
             "enabled": false
@@ -409,7 +423,8 @@
             "enabled": false
         },
         "SendTimestamps": {
-            "enabled": false
+            "enabled": true,
+            "replaceMessageContents": true
         },
         "ServerInfo": {
             "enabled": false
@@ -604,7 +619,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1797244773010
+        "settingsSyncVersion": 1797438305403
     },
     "disableBackgroundOptimization": true
 }

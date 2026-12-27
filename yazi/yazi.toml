@@ -2,18 +2,32 @@
 group = "git"
 url = "*"
 run = "git"
-
+ 
 [[plugin.prepend_fetchers]]
 group = "git"
 url = "*/"
 run = "git"
-
+ 
 [opener]
 librewolf = [{ run = "librewolf --new-tab %S1", orphan = true, desc = "LibreWolf" }]
 vlc = [{ run = "vlc %s", orphan = true, desc = "VLC" }]
-
+writer = [{ run = "libreoffice --writer %s", orphan = true, desc = "LibreOffice Writer" }]
+calc = [{ run = "libreoffice --calc %s", orphan = true, desc = "LibreOffice Calc" }]
+impress = [{ run = "libreoffice --impress %s", orphan = true, desc = "LibreOffice Impress" }]
+draw = [{ run = "libreoffice --draw %s", orphan = true, desc = "LibreOffice Draw" }]
+base = [{ run = "libreoffice --base %s", orphan = true, desc = "LibreOffice Base" }]
+ark = [{ run = "ark %s", orphan = true, desc = "Ark" }]
+ 
 [open]
 rules = [
+  { url = "*.{doc,docx,docm,dot,dotx,dotm,rtf}", use = "writer" },
+  { url = "*.{xls,xlsx,xlsm,xlsb,xlt,xltx,xltm}", use = "calc" },
+  { url = "*.{ppt,pptx,pptm,pps,ppsx,ppsm,pot,potx,potm}", use = "impress" },
+  { url = "*.{vsd,vsdx,pub}", use = "draw" },
+  { url = "*.{mdb,accdb}", use = "base" },
+  { url = "*.{zip,rar,7z,tar,gz,tgz,bz2,tbz,tbz2,xz,txz,zst,tzst,lz,lz4,lzma,cab,iso}", use = "ark" },
+  { mime = "text/html", use = "librewolf" },
   { mime = "application/pdf", use = "librewolf" },
   { mime = "video/*", use = "vlc" },
 ]
+ 

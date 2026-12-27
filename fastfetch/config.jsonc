@@ -7,10 +7,13 @@
             "1": "bright_white"
         }
     },
-    "display": {
+   "display": {
         "separator": "  ",
         "color": "white",
-        "constants": ["\u001b[39m", "\u001b[37m", "\u001b[90m"]
+        "constants": ["\u001b[39m", "\u001b[37m", "\u001b[90m"],
+        "percent": {
+        "type": ["num"]
+        }
     },
     "modules": [
         "break",
@@ -60,7 +63,7 @@
             "type": "disk",
             "key": "{$3}│ 󰋊  disk  ",
             "folders": ["/"],
-            "format": "{$3}{size-used>12} / {size-total} ({size-percentage>3}) │{$1}"
+           "format": "{$3}{size-used>12} / {size-total} ({$2}{size-percentage>3}{$3}) │{$1}"
         },
         {
             "type": "packages",

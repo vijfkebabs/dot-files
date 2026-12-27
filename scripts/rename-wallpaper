@@ -9,7 +9,7 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif"}
 
 
 def rename_wallpaper(source_arg, name_arg):
-    wallpaper_dir = Path.home() / "Documents" / "wallpapers"
+    wallpaper_dir = Path.home() / "Pictures" / "wallpapers"
     source = Path(source_arg)
     if source.parent.resolve() != wallpaper_dir.resolve():
         raise ValueError("Choose a wallpaper from the wallpaper folder.")

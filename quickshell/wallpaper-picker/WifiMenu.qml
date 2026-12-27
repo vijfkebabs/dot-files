@@ -112,45 +112,14 @@ Scope {
         }
     }
 
-    PanelWindow {
-        visible: root.visible
-        anchors {
-            top: true
-            bottom: true
-            left: true
-            right: true
-        }
-        color: "transparent"
-        exclusiveZone: 0
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-        Item {
-            anchors.fill: parent
-            focus: root.visible
-            Keys.onEscapePressed: root.visible = false
-
-            Rectangle {
-                anchors.fill: parent
-                color: "#b8000000"
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: root.visible = false
-                }
-            }
-
-            Rectangle {
-                id: card
-                anchors.centerIn: parent
-                width: Math.min(parent.width - 40, 480)
-                height: Math.min(parent.height - 40, 540)
-                radius: 16
-                color: root.backgroundColor
-                border.color: root.accentColor
-                border.width: 1
-
-                Column {
+    HoverPopup {
+        menu: root
+        hotRight: 42
+        hotWidth: 20
+        popupWidth: 420
+        popupHeight: 480
+        hold: root.pendingSsid !== ""
+        content: Column {
                     anchors.fill: parent
                     anchors.margins: 20
                     spacing: 14
@@ -199,7 +168,7 @@ Scope {
                             id: radioButton
                             width: 76
                             height: 30
-                            radius: 7
+                            radius: 0
                             color: radioMouse.containsMouse ? root.surfaceColor : "transparent"
                             border.color: root.accentColor
                             anchors.verticalCenter: parent.verticalCenter
@@ -222,7 +191,7 @@ Scope {
                             id: closeButton
                             width: 30
                             height: 30
-                            radius: 7
+                            radius: 0
                             color: closeMouse.containsMouse ? root.surfaceColor : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
@@ -243,7 +212,7 @@ Scope {
                     Rectangle {
                         width: parent.width
                         height: 40
-                        radius: 8
+                        radius: 0
                         color: scanMouse.containsMouse ? root.surfaceColor : "transparent"
                         border.color: root.mutedColor
                         opacity: root.enabled ? 1 : 0.5
@@ -267,7 +236,7 @@ Scope {
                         visible: root.pendingSsid !== ""
                         width: parent.width
                         height: 40
-                        radius: 8
+                        radius: 0
                         color: root.surfaceColor
 
                         TextInput {
@@ -299,7 +268,7 @@ Scope {
                         Rectangle {
                             width: 78
                             height: 30
-                            radius: 6
+                            radius: 0
                             anchors.right: parent.right
                             anchors.rightMargin: 5
                             anchors.verticalCenter: parent.verticalCenter
@@ -351,7 +320,7 @@ Scope {
                             required property var modelData
                             width: networkList.width
                             height: 58
-                            radius: 8
+                            radius: 0
                             color: root.surfaceColor
 
                             Row {
@@ -385,7 +354,7 @@ Scope {
                                 Rectangle {
                                     width: 82
                                     height: 32
-                                    radius: 6
+                                    radius: 0
                                     color: networkMouse.containsMouse ? root.backgroundColor : "transparent"
                                     border.color: root.accentColor
                                     anchors.verticalCenter: parent.verticalCenter
@@ -413,7 +382,5 @@ Scope {
                         }
                     }
                 }
-            }
-        }
     }
 }

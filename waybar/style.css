@@ -4,7 +4,7 @@
 
 * {
     all: unset;
-    font-family: "GohuFont 14 Nerd Font Mono";
+    font-family: "DepartureMono Nerd Font 13";
     font-size: 13px;
 }
 
@@ -34,35 +34,23 @@ window#waybar {
 #network,
 #custom-lock {
     color: @text;
-    padding: 0px 5px;
-
+    padding: 0px 4px;
+    
 }
 
-#network  {
-    font-size: 20px
+#network, #custom-wifi{
+    font-size: 23px
 }
-#custom-lock,#custom-wifi{
-    font-size: 22px
+#custom-lock{
+    font-size: 23px
 }
 
-#custom-notification,#custom-bluetooth{
+#custom-notification{
     font-size: 17px
 }
 
 #custom-bluetooth{
-    font-size: 16px
-}
-
-#custom-bluetooth.connected {
-    color: @blue;
-}
-
-#custom-bluetooth.powered {
-    color: @text;
-}
-
-#custom-bluetooth.disabled {
-    color: @overlay0;
+    font-size: 19px
 }
 
 #mpris {
@@ -82,7 +70,7 @@ window#waybar {
 
 #workspaces button label,
 #tags button label {
-    font-size: 10px;
+    font-size: 16px;
 }
 
 #workspaces button:first-child,
@@ -104,11 +92,11 @@ window#waybar {
 }
 
 #workspaces button.empty {
-opacity: 0.4;
+opacity: 0.4; 
 }
 
 #workspaces button.active {
-opacity: 1;
+opacity: 1; 
 }
 
 #tags button.occupied {
@@ -130,9 +118,6 @@ opacity: 1;
     padding-top: 4px;
 }
 
-#wireplumber {
-    color: @teal;
-}
 
 #wireplumber.muted {
     color: @overlay0;
@@ -140,6 +125,7 @@ opacity: 1;
 
 #custom-notification,
 #custom-bluetooth,
+#custom-wifi,
 #network,
 #custom-lock {
     color: @overlay0;
@@ -169,28 +155,14 @@ opacity: 1;
     background-color: @surface0;
 }
 
-#custom-bluetooth.disabled {
-    color: @overlay0;
-}
-
-#custom-bluetooth.connected {
-    color: @blue;
-}
-
-#custom-wifi.connected {
-    color: @blue;
-}
-
+#custom-wifi.connected,
 #custom-wifi.ethernet {
-    color: @green;
-}
-
-#custom-wifi.disconnected {
     color: @overlay0;
 }
 
+#custom-wifi.disconnected,
 #custom-wifi.disabled {
-    color: @overlay0;
+    color: @blue;
 }
 
 tooltip {
@@ -201,9 +173,4 @@ tooltip {
 
 tooltip label {
     color: @text;
-}
-
-/* Optional: dim empty (hidden) tags so they look distinct from occupied ones */
-#workspaces button.hidden {
-  opacity: 0.4;
 }

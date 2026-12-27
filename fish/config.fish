@@ -68,6 +68,7 @@ if status is-interactive
     abbr ll 'ls -l'
     abbr la 'ls -a'
     abbr lla 'ls -la'
+    abbr tempest 'tempest -s 10'
 
 end
 

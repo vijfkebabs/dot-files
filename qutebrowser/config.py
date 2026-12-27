@@ -17,6 +17,7 @@ c.fileselect.multiple_files.command = ["kitty", "yazi", "--chooser-file={}"]
 c.fileselect.folder.command = ["kitty", "yazi", "--cwd-file={}"]
 c.downloads.location.directory = "~"
 c.downloads.location.prompt = True
+c.content.cookies.store = True
 config.set("colors.webpage.darkmode.enabled", True, "*://youtube.com/*")
 config.set("colors.webpage.darkmode.enabled", True, "*://*.youtube.com/*")
 config.set("colors.webpage.darkmode.enabled", True, "*://orion.hogent.be/*")

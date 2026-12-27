@@ -1,10 +1,10 @@
 :root {
-  --base: #010000;
-  --surface: #010000;
-  --rose: #3C3836;
-  --iris: #968B78;
-  --text: #F8F1E4;
-  --muted: #A59F92;
-  --wallpaper: url("/home/vijfkebabs/Documents/wallpapers/gruvbox_wallpaper_not_found.png");
+  --base: #0E131A;
+  --surface: #101522;
+  --rose: #C3EBED;
+  --iris: #717599;
+  --text: #DEB0DC;
+  --muted: #8D658D;
+  --wallpaper: url("/home/bruinhol/Pictures/wallpapers/01. Lucid Aurora Tux.png");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

@@ -94,45 +94,14 @@ Scope {
         }
     }
 
-    PanelWindow {
-        visible: root.visible
-        anchors {
-            top: true
-            bottom: true
-            left: true
-            right: true
-        }
-        color: "transparent"
-        exclusiveZone: 0
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-        Item {
-            anchors.fill: parent
-            focus: root.visible
-            Keys.onEscapePressed: root.visible = false
-
-            Rectangle {
-                anchors.fill: parent
-                color: "#b8000000"
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: root.visible = false
-                }
-            }
-
-            Rectangle {
-                id: card
-                anchors.centerIn: parent
-                width: Math.min(parent.width - 40, 480)
-                height: Math.min(parent.height - 40, 500)
-                radius: 16
-                color: root.backgroundColor
-                border.color: root.accentColor
-                border.width: 1
-
-                Column {
+    HoverPopup {
+        menu: root
+        hotRight: 62
+        hotWidth: 22
+        popupWidth: 420
+        popupHeight: 440
+        hold: false
+        content: Column {
                     anchors.fill: parent
                     anchors.margins: 20
                     spacing: 14
@@ -178,7 +147,7 @@ Scope {
                             id: powerButton
                             width: 76
                             height: 30
-                            radius: 7
+                            radius: 0
                             color: powerMouse.containsMouse ? root.surfaceColor : "transparent"
                             border.color: root.accentColor
                             anchors.verticalCenter: parent.verticalCenter
@@ -201,7 +170,7 @@ Scope {
                             id: closeButton
                             width: 30
                             height: 30
-                            radius: 7
+                            radius: 0
                             color: closeMouse.containsMouse ? root.surfaceColor : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
@@ -222,7 +191,7 @@ Scope {
                     Rectangle {
                         width: parent.width
                         height: 40
-                        radius: 8
+                        radius: 0
                         color: scanMouse.containsMouse ? root.surfaceColor : "transparent"
                         border.color: root.mutedColor
                         Text {
@@ -271,7 +240,7 @@ Scope {
                             required property var modelData
                             width: deviceList.width
                             height: 58
-                            radius: 8
+                            radius: 0
                             color: root.surfaceColor
 
                             Row {
@@ -303,7 +272,7 @@ Scope {
                                 Rectangle {
                                     width: 82
                                     height: 32
-                                    radius: 6
+                                    radius: 0
                                     color: deviceMouse.containsMouse ? root.backgroundColor : "transparent"
                                     border.color: root.accentColor
                                     anchors.verticalCenter: parent.verticalCenter
@@ -328,7 +297,5 @@ Scope {
                         }
                     }
                 }
-            }
-        }
     }
 }

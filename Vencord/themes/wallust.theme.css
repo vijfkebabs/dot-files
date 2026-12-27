@@ -7,11 +7,11 @@
 :root,
 .theme-dark,
 .theme-light {
-    --wl-bg:     #010000;
-    --wl-bg-alt: #010000;
-    --wl-fg:     #F8F1E4;
-    --wl-accent: #968B78;
-    --wl-muted:  #A59F92;
+    --wl-bg:     #0E131A;
+    --wl-bg-alt: #101522;
+    --wl-fg:     #DEB0DC;
+    --wl-accent: #717599;
+    --wl-muted:  #8D658D;
 
     /* Older Discord variable names */
     --background-primary:       var(--wl-bg);

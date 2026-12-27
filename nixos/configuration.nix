@@ -129,6 +129,7 @@
   programs.hyprland.enable = true;
   programs.fish.enable = true;
   programs.mango.enable = true;
+  programs.starship.enable = true;
   users.users.vijfkebabs.shell = pkgs.fish;
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
   services.flatpak.enable = true;

@@ -4,7 +4,7 @@
 
 * {
     all: unset;
-    font-family: "DepartureMono Nerd Font 13";
+    font-family: "DepartureMono Nerd Font";
     font-size: 13px;
 }
 
@@ -38,19 +38,27 @@ window#waybar {
     
 }
 
-#network, #custom-wifi{
-    font-size: 23px
-}
-#custom-lock{
-    font-size: 23px
+
+#custom-wifi,
+#custom-lock {
+    color: @text;
+    padding: 0px 10px 0px 4px;
+    
 }
 
-#custom-notification{
+#network, #custom-wifi{
+    font-size: 18px
+}
+#custom-lock{
     font-size: 17px
 }
 
+#custom-notification{
+    font-size: 15px
+}
+
 #custom-bluetooth{
-    font-size: 19px
+    font-size: 18px
 }
 
 #mpris {
@@ -70,7 +78,7 @@ window#waybar {
 
 #workspaces button label,
 #tags button label {
-    font-size: 16px;
+    font-size: 10px;
 }
 
 #workspaces button:first-child,

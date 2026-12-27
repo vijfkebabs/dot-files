@@ -29,11 +29,13 @@ in
     btop
     librewolf
     ripgrep
-    python3
+    (python3.withPackages (ps: [ ps.opencv4 ]))
+    qt6.qtshadertools
     lm_sensors
     playerctl
     nerd-fonts.gohufont
     nerd-fonts.jetbrains-mono
+    nerd-fonts.departure-mono
     fastfetch
     pfetch
     cpufetch
@@ -48,6 +50,7 @@ in
     qutebrowser
     rofi
     swaynotificationcenter
+    libnotify
     vscode
     waypaper
     wallust

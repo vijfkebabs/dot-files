@@ -1,19 +1,19 @@
 # dot-files
-
+ 
 <div align="center">
-
+ 
 ![Commits](https://img.shields.io/github/commit-activity/t/vijfkebabs/dot-files?style=for-the-badge&labelColor=101418&color=1793D1)
 ![GitHub last commit](https://img.shields.io/github/last-commit/vijfkebabs/dot-files?style=for-the-badge&labelColor=101418&color=1793D1)
 ![GitHub repo size](https://img.shields.io/github/repo-size/vijfkebabs/dot-files?style=for-the-badge&labelColor=101418&color=1793D1)
-
+ 
 </div>
  
 Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](https://cachyos.org/) and [NixOS](https://nixos.org/) with [Hyprland](https://hypr.land/)/[MangoWC](https://github.com/DreamMaoMao/mangowc) and a Windows setup with [Windhawk](https://windhawk.net/) and [YASB](https://yasb.dev/). Almost everything on the Linux side is themed from the current wallpaper with [wallust](https://codeberg.org/explosion-mental/wallust).
  
-<!-- Add screenshots here, e.g. ![Desktop](screenshots/desktop.png) -->
+<img src="Desktop.png" alt="Desktop appearance" width="800">
  
 > [!NOTE]
-> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, **awww** and **waypaper**, They will not work properly without them.
+> The Linux configs are only tested on Arch Linux and NixOS and are built around **wallust**, They will not work in their full potential without it.
 > This does not apply to fastfetch, WezTerm, Windhawk and YASB.
  
 ## Contents
@@ -23,49 +23,54 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 | [`hypr/`](./hypr) | [Hyprland](https://hypr.land/) config written in **Lua**, wallpaper script, wallust colors | Linux |
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
-| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker and power, Bluetooth, Wi-Fi and audio panels | Linux |
+| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker and hover popups for power, Bluetooth, Wi-Fi, audio, CPU/RAM and battery | Linux |
+| [`quickshell/music-popup/`](./quickshell/music-popup) | Vinyl-style music widget that opens when hovering Waybar's media module | Linux |
 | [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
+| [`scripts/`](./scripts) | Helper scripts for the widgets, wallpaper picker, dotfile switcher and config sync | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
+| [`swaync/`](./swaync) | Notification center style | Linux |
 | [`kitty/`](./kitty) | [kitty](https://sw.kovidgoyal.net/kitty/) terminal config and generated colors | Linux / macOS |
+| [`fish/`](./fish), [`starship.toml`](./starship.toml) | fish shell config and functions, Starship prompt | Linux |
+| [`btop/`](./btop) | btop config and themes | Linux |
+| [`gtk-3.0/`](./gtk-3.0), [`gtk-4.0/`](./gtk-4.0) | GTK theme, colors and window decorations | Linux |
 | [`qutebrowser/`](./qutebrowser) | [qutebrowser](https://qutebrowser.org/) browser config, startpage, bookmarks and userscripts | Linux |
+| [`librewolf/`](./librewolf) | LibreWolf `userChrome.css` | Any |
 | [`nvim/`](./nvim) | [Neovim](https://neovim.io/) config based on [LazyVim](https://www.lazyvim.org/), with a generated `wallust` colorscheme | Linux / macOS |
 | [`yazi/`](./yazi) | [Yazi](https://yazi-rs.github.io/) terminal file manager config with plugins (git, full-border, smart-enter, chmod, toggle-pane, mount) | Linux / macOS |
 | [`WezTerm/`](./WezTerm) | [WezTerm](https://wezterm.org/) terminal config | Windows / Linux / macOS |
 | [`fastfetch/`](./fastfetch) | [fastfetch](https://github.com/fastfetch-cli/fastfetch) configs (basic, advanced, CachyOS-specific) | Any |
-| [`spicetify/`](./spicetify) | [Spicetify](https://spicetify.app/) themes (Ziro, caelestia, marketplace, wallust), the Marketplace custom app and `config-xpui.ini` | Any |
-| [`Vencord/`](./Vencord) | [Vencord](https://vencord.dev/) settings, QuickCSS and the wallust theme | Any |
+| [`spicetify/`](./spicetify) | [Spicetify](https://spicetify.app/) themes (Ziro, caelestia, marketplace, Sleek, wallust), the Marketplace custom app and `config-xpui.ini` | Any |
+| [`Vencord/`](./Vencord) | [Vencord](https://vencord.dev/) settings, QuickCSS and themes | Any |
 | [`windhawk/`](./windhawk) | [Windhawk](https://windhawk.net/) mod settings (taskbar, Start menu, tray, ...) | Windows |
 | [`yasb/`](./yasb) | [YASB](https://github.com/amnweb/yasb) status bar config, styles, theme and wallpapers | Windows |
+| [`nixos/`](./nixos) | NixOS system and hardware configuration | NixOS |
 | [`flake.nix`](./flake.nix), [`modules/`](./modules) | Nix flake and [Home Manager](https://github.com/nix-community/home-manager) modules that link the Linux configs above | NixOS |
  
 ## Project tree
-
+ 
 ```text
 .
 |-- .vscode/
 |   `-- settings.json
 |-- btop/
 |   |-- btop.conf
-|   `-- themes/
-|       |-- osaka-jade.theme
-|       `-- wallust.theme
+|   `-- themes/            matugen, osaka-jade, wallust
 |-- fastfetch/
 |   |-- config.jsonc
 |   `-- logo.txt
 |-- fish/
 |   |-- config.fish
 |   |-- fish_variables
-|   |-- functions/
-|   |   |-- fish_greeting.fish
-|   |   `-- fix_konsole_colors.fish
+|   |-- functions/         copilot, fish_greeting, fix_konsole_colors
 |   `-- wallust-colors.fish
-|-- flake.lock
-|-- flake.nix
+|-- gtk-3.0/               CSS, settings.ini, bookmarks and assets/
+|-- gtk-4.0/               CSS, settings.ini and assets/
 |-- hypr/
 |   |-- colors.lua
 |   |-- hyprland/
 |   |   |-- animations.lua
+|   |   |-- autoexecs.lua
 |   |   |-- decoration.lua
 |   |   |-- env.lua
 |   |   |-- execs.lua
@@ -77,15 +82,17 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |   |-- misc.lua
 |   |   `-- rules.lua
 |   |-- hyprland.lua
-|   |-- scheme/
-|   |   |-- current.lua
-|   |   `-- default.lua
-|   |-- scripts/
-|   |   `-- wall.sh
-|   |-- utils/
-|   |   |-- functions.lua
-|   |   `-- json.lua
+|   |-- hyprviz
+|   |-- scheme/            current.lua, default.lua
+|   |-- scripts/wall.sh
+|   |-- utils/             functions.lua, json.lua
 |   `-- variables.lua
+|-- kitty/
+|   |-- colors-kitty.conf
+|   |-- kitty.conf
+|   `-- themes/Matugen.conf
+|-- librewolf/
+|   `-- userChrome.css
 |-- mango/
 |   |-- animations.conf
 |   |-- autostart.conf
@@ -95,108 +102,97 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |-- general.conf
 |   |-- input.conf
 |   |-- keybinds.conf
+|   |-- monitors.conf
 |   |-- rules.conf
-|   `-- scripts/
-|       `-- wall.sh
-|-- kitty/
-|   |-- colors-kitty.conf
-|   `-- kitty.conf
+|   `-- scripts/           restore-wallpaper.sh, wall.sh
 |-- modules/
-|   |-- apps.nix
 |   |-- dotfiles.nix
 |   |-- hypr.nix
 |   |-- kitty.nix
-|   |-- rofi.nix
-|   |-- wallust.nix
+|   |-- mango.nix
 |   |-- quickshell.nix
+|   |-- rofi.nix
+|   |-- spicetify.nix
+|   |-- wallust.nix
 |   |-- waybar.nix
 |   `-- waypaper.nix
-|-- scripts/
-|   |-- bluetooth-control
-|   |-- dotfile-switcher
-|   |-- audio-control
-|   |-- toggle-audio-menu
-|   |-- wifi-control
-|   |-- toggle-wifi-menu
-|   |-- rename-wallpaper
-|   |-- list-wallpapers
-|   |-- toggle-bluetooth-menu
-|   `-- toggle-power-menu
+|-- nixos/
+|   |-- configuration.nix
+|   `-- hardware-configuration.nix
 |-- nvim/
-|   |-- .gitignore
-|   |-- .neoconf.json
-|   |-- colors/
-|   |   `-- wallust.lua
+|   |-- colors/wallust.lua
 |   |-- init.lua
 |   |-- lazy-lock.json
 |   |-- lazyvim.json
 |   |-- LICENSE
 |   |-- lua/
-|   |   |-- config/
-|   |   |   |-- autocmds.lua
-|   |   |   |-- keymaps.lua
-|   |   |   |-- lazy.lua
-|   |   |   `-- options.lua
-|   |   `-- plugins/
-|   |       |-- colorscheme.lua
-|   |       `-- example.lua
+|   |   |-- config/        autocmds, keymaps, lazy, options
+|   |   `-- plugins/       colorscheme, example, surround
 |   |-- README.md
 |   `-- stylua.toml
+|-- quickshell/
+|   |-- desktop-clock/
+|   |   |-- DesktopClock.qml
+|   |   `-- shell.qml
+|   |-- music-popup/
+|   |   `-- shell.qml
+|   `-- wallpaper-picker/
+|       |-- shell.qml
+|       |-- AudioMenu.qml
+|       |-- BatteryMenu.qml
+|       |-- BluetoothMenu.qml
+|       |-- HoverPopup.qml
+|       |-- MenuButton.qml
+|       |-- PowerMenu.qml
+|       |-- StatsMenu.qml
+|       |-- WallpaperPicker.qml
+|       |-- WallpaperTransition.qml
+|       |-- walltrace.frag
+|       `-- WifiMenu.qml
 |-- qutebrowser/
 |   |-- autoconfig.yml
-|   |-- bookmarks/
-|   |   `-- urls
+|   |-- bookmarks/urls
 |   |-- config.py
 |   |-- custom.css
-|   |-- qsettings/
-|   |   `-- QtProject.conf
+|   |-- greasemonkey/
+|   |-- qsettings/QtProject.conf
 |   |-- quickmarks
 |   |-- startpage/
-|   |   |-- anime-nord.png
-|   |   |-- current-wallpaper
-|   |   |-- index.html
-|   |   |-- script.js
-|   |   |-- style.css
-|   |   `-- wallust.css
 |   `-- wallust.py
-|-- README.md
 |-- rofi/
 |   |-- colors.rasi
-|   `-- config.rasi
+|   |-- config.rasi
+|   `-- saturn.png
+|-- scripts/
+|   |-- audio-control
+|   |-- bluetooth-control
+|   |-- dotfile-switcher
+|   |-- list-wallpapers
+|   |-- rename-wallpaper
+|   |-- sync-dots.fish
+|   |-- toggle-audio-menu
+|   |-- toggle-bluetooth-menu
+|   |-- toggle-power-menu
+|   |-- toggle-wifi-menu
+|   |-- trace-wallpaper
+|   `-- wifi-control
 |-- spicetify/
 |   |-- config-xpui.ini
-|   |-- CustomApps/
-|   |   `-- marketplace/
-|   |       |-- extension.js
-|   |       |-- index.js
-|   |       |-- manifest.json
-|   |       |-- README.md
-|   |       `-- style.css
-|   `-- Themes/
-|       |-- caelestia/
-|       |   |-- color.ini
-|       |   `-- user.css
-|       |-- marketplace/
-|       |   `-- color.ini
-|       |-- wallust/
-|       |   |-- color.ini
-|       |   `-- user.css
-|       `-- Ziro/
-|           |-- color.ini
-|           `-- user.css
+|   |-- CustomApps/marketplace/
+|   |-- Extensions/
+|   `-- Themes/            caelestia, marketplace, Sleek, wallust, Ziro
 |-- swaync/
 |   `-- style.css
 |-- Vencord/
-|   |-- settings/
-|   |   |-- quickCss.css
-|   |   `-- settings.json
-|   `-- themes/
-|       `-- wallust.theme.css
+|   |-- settings/          quickCss.css, settings.json
+|   `-- themes/            caelestia, wallust
 |-- wallust/
 |   |-- templates/
 |   |   |-- btop.theme
 |   |   |-- cachyos.svg.template
+|   |   |-- cava.conf
 |   |   |-- colors
+|   |   |-- colors-dripfetch.yaml
 |   |   |-- colors-kitty.conf
 |   |   |-- colors-pywalfox.json
 |   |   |-- colors-swaync.css
@@ -204,128 +200,74 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |   |-- colors.lua
 |   |   |-- colors.rasi
 |   |   |-- fish-colors.fish
+|   |   |-- mango.conf
+|   |   |-- music-widget.json
 |   |   |-- nvim.lua
 |   |   |-- qutebrowser-startpage.css
 |   |   |-- spicetify.ini
+|   |   |-- sunbird.theme.css
 |   |   |-- vencord.theme.css
-|   |   `-- waybar.template.css
+|   |   |-- waybar.template.css
+|   |   `-- yazi-theme.toml
 |   `-- wallust.toml
-|-- quickshell/
-|   |-- desktop-clock/
-|   |   |-- shell.qml
-|   |   `-- DesktopClock.qml
-|   `-- wallpaper-picker/
-|       |-- shell.qml
-|       |-- AudioMenu.qml
-|       |-- BluetoothMenu.qml
-|       |-- WifiMenu.qml
-|       |-- PowerMenu.qml
-|       `-- WallpaperPicker.qml
 |-- waybar/
 |   |-- cachyos-yellow.svg
 |   |-- config.jsonc
 |   |-- style.css
-|   `-- wallust/
-|       `-- colors-waybar.css
+|   `-- wallust/colors-waybar.css
 |-- waypaper/
 |   `-- config.ini
 |-- WezTerm/
 |   `-- wezterm.lua
-|-- windhawk/
-|   |-- Win11_clock_taskbar_customizer.json
-|   |-- Win11_fluent_taskbar_mediaplayer.json
-|   |-- Win11_notification_center_styler.json
-|   |-- Win11_settings_styler.json
-|   |-- Win11_Start_Menu_Styler.json
-|   |-- Win11_system_tray_tweaks.json
-|   `-- Win11_taskbar_styler.json
+|-- windhawk/              one JSON file per mod
 |-- yasb/
 |   |-- config.yaml
 |   |-- styles.css
 |   |-- theme.json
 |   `-- Wallpapers/
-|       |-- bsod.png
-|       |-- cat-bg-black2-fg-flamingo.png
-|       |-- cat-bg-black2-fg-lavender.png
-|       |-- cat-bg-black2-fg-maroon.png
-|       |-- cat-bg-black2-fg-peach.png
-|       |-- cat-bg-black2-fg-pink.png
-|       |-- cat-bg-black2-fg-white.png
-|       |-- cat-bg-black3-fg-lavender.png
-|       |-- cat-bg-black3-fg-rosewater.png
-|       |-- TN1.png
-|       |-- TN10.png
-|       |-- TN2.png
-|       |-- TN3.png
-|       |-- TN4.png
-|       |-- TN5.png
-|       |-- TN6.jpg
-|       |-- TN7.png
-|       |-- TN8.png
-|       `-- TN9.png
-`-- yazi/
-    |-- init.lua
-    |-- keymap.toml
-    |-- package.toml
-    |-- plugins/
-    |   |-- chmod.yazi/
-    |   |   |-- LICENSE
-    |   |   |-- main.lua
-    |   |   `-- README.md
-    |   |-- full-border.yazi/
-    |   |   |-- LICENSE
-    |   |   |-- main.lua
-    |   |   `-- README.md
-    |   |-- git.yazi/
-    |   |   |-- LICENSE
-    |   |   |-- main.lua
-    |   |   |-- README.md
-    |   |   `-- types.lua
-    |   |-- mount.yazi/
-    |   |   |-- cross.lua
-    |   |   |-- LICENSE
-    |   |   |-- main.lua
-    |   |   |-- README.md
-    |   |   `-- sudo.lua
-    |   |-- smart-enter.yazi/
-    |   |   |-- LICENSE
-    |   |   |-- main.lua
-    |   |   `-- README.md
-    |   `-- toggle-pane.yazi/
-    |       |-- LICENSE
-    |       |-- main.lua
-    |       `-- README.md
-    `-- yazi.toml
+|-- yazi/
+|   |-- init.lua
+|   |-- keymap.toml
+|   |-- package.toml
+|   |-- plugins/           chmod, full-border, git, mount, smart-enter, toggle-pane
+|   |-- theme.toml
+|   `-- yazi.toml
+|-- Desktop.png
+|-- flake.lock
+|-- flake.nix
+|-- install.sh
+|-- README.md
+`-- starship.toml
 ```
-
+ 
 ## Usage
  
-install the required packages and clone the repo:
+Install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
-
+ 
 [The wallpaper collection](https://github.com/vijfkebabs/wallpapers.git) is a separate repository and should be available at `~/Documents/wallpapers` for the picker and Waypaper config to work.
  
 Install the configs with:
-
+ 
 ```bash
 ./install.sh
 ```
-
+ 
 By default, this symlinks supported configs into `~/.config` and backs up existing targets as `.bak.<timestamp>`. Use `./install.sh --dry-run` to preview, `--copy` to copy instead, or `--move` to move files out of the repo. On NixOS, follow the [NixOS](#nixos) section instead.
  
 ## Linux desktop
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
 The font is GohuFont 14 Mono.
-
+ 
 For the terminal tools ([Neovim](#neovim) and [Yazi](#yazi)): `neovim` (0.11+), `yazi`, `git`, a C compiler (`base-devel`), `tree-sitter-cli`, `ripgrep`, `fd`, `lazygit`, `fzf`, `zoxide`, `ffmpeg`, `7zip`, `jq`, `poppler`, `imagemagick` and `udisks2` (for the Yazi mount plugin).
  
 ### Hyprland
@@ -337,10 +279,10 @@ The installer deploys `hypr/`; use a Hyprland version with Lua config support, t
 | `hyprland.lua` | Main config: monitor, autostart, general/decoration/animations, input (Belgian + US layout), keybinds and window rules |
 | `colors.lua` | **Generated by wallust.** Provides the border colors; `hyprland.lua` falls back to default colors if it is missing |
 | `variables.lua`, `scheme/` | Caelestia-style variables and color scheme (`default.lua`, `current.lua`) |
-| `hyprland/` | Modular split of the config: `animations`, `decoration`, `env`, `execs`, `general`, `gestures`, `group`, `input`, `keybinds`, `misc`, `rules` |
+| `hyprland/` | Modular split of the config: `animations`, `autoexecs`, `decoration`, `env`, `execs`, `general`, `gestures`, `group`, `input`, `keybinds`, `misc`, `rules` |
 | `utils/` | Helper modules (`functions.lua`, `json.lua`) |
 | `scripts/wall.sh` | Sets the wallpaper with awww, runs wallust, then reloads Hyprland |
-
+ 
 Main keybinds use `SUPER` as the modifier:
  
 | Keys | Action |
@@ -363,15 +305,16 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 ```
-
+ 
 ### MangoWC
-
+ 
 `mango/` is an alternative compositor configuration based on the Hyprland setup. It uses Mango's built-in overview instead of the Hyprland tasking plugin and shares the Waybar and QuickShell setup. Install MangoWC and the tools you use from the [dependencies](#dependencies) list; the installer deploys the config. Validate it with:
-
+ 
 ```bash
 mango -p ~/.config/mango/config.conf
 ```
-Choose Mango from your login manager to start the session. Complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`.
+ 
+Choose Mango from your login manager to start the session. Complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`. A layer rule turns off the open/close animation for the QuickShell popups, while the wallpaper picker keeps its own.
  
 ### Wallust (dynamic theming)
  
@@ -392,24 +335,72 @@ After wallust runs:
 - **Vencord:** enable `wallust.theme.css` under Settings => Vencord => Themes.
 - **btop:** set `color_theme = "wallust"` in `btop.conf` and restart btop.
 - **Spicetify:** run `spicetify apply` to load the new `color.ini`.
+ 
 ### Waybar and QuickShell
  
 ```bash
-quickshell --config wallpaper-picker
+qs -c wallpaper-picker -d
+qs -c music-popup -d
 ```
  
-The installer deploys Waybar and QuickShell configs. Waybar provides audio, Bluetooth, Wi-Fi and power controls. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
-
+The installer deploys Waybar and QuickShell configs. Waybar shows the status modules, and QuickShell provides their widgets. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+ 
+### Hover popups
+ 
+Hovering a Waybar module opens its popup, and it closes when the mouse leaves.
+ 
+| Module | Popup |
+| --- | --- |
+| Media | Cover art on a spinning record, title, artist and playback controls |
+| Volume | Volume slider, mute and output device; scroll on the icon to change volume |
+| CPU / RAM | Usage and temperature; click to open btop |
+| Battery | Charge, time until full or empty, and power profile switcher |
+| Bluetooth | Adapter power, scanning and device connections |
+| Wi-Fi | Networks, scanning and password entry |
+| Power | Lock, log out, restart and shut down |
+ 
+The music widget is a separate config; the others run with the wallpaper picker. The battery widget needs the power profiles service:
+ 
+```bash
+sudo systemctl enable --now power-profiles-daemon
+```
+ 
+Waybar has no hover events, so each popup uses an invisible area placed over its module. The positions are tuned to my bar and font. If yours differ, adjust the `hotRight` and `hotWidth` values. These variables tint the areas so you can see them:
+ 
+| Variable | Popup |
+| --- | --- |
+| `MUSIC_DEBUG=1` | Music (`qs -c music-popup`) |
+| `AUDIO_DEBUG=1` | Volume |
+| `STATS_DEBUG=1` | CPU / RAM |
+| `BATTERY_DEBUG=1` | Battery |
+| `POWER_DEBUG=1` | Power |
+| `HOVER_DEBUG=1` | Bluetooth and Wi-Fi |
+ 
+The music widget reads its colors from the `music-widget.json` wallust template, registered under `[templates]` in `wallust.toml`:
+ 
+```toml
+music = { template = "music-widget.json", target = "~/.cache/wallust/music-widget.json" }
+```
+ 
+### Syncing configs back to the repo
+ 
+```bash
+fish scripts/sync-dots.fish -n   # preview
+fish scripts/sync-dots.fish      # copy
+```
+ 
+It copies new and changed files from `~/.config` into the matching repo folders. It never deletes or commits, so review `git status` before committing.
+ 
 ### Dotfile profile switcher
-
+ 
 The installer places the script in `~/.config/scripts`. Link and launch it with `SUPER + ALT + O`:
-
+ 
 ```bash
 mkdir -p ~/.local/bin
 ln -sfn "$PWD/scripts/dotfile-switcher" ~/.local/bin/dotfile-switcher
 dotfile-switcher
 ```
-
+ 
 Add an HTTPS or SSH Git repository, choose only the supported app configs you want to try, then apply them. The switcher keeps the original configs under `~/.local/share/dotfile-switcher/backups`; choose **Restore my original configs** to switch back. It imports repository files without running install scripts and limits changes to selected folders such as `hypr`, `mango`, `waybar`, `kitty`, `nvim`, `fish`, and `rofi` under `~/.config`. Reload the apps you want to try manually. Config files themselves are still untrusted code: only apply and launch configs from repositories you trust. Profiles are kept separately under `~/.local/share/dotfile-switcher/profiles`.
  
 ### Rofi
@@ -419,23 +410,23 @@ The installer deploys the Rofi config. Open the launcher with `rofi -show drun`.
 ### kitty
  
 The installer deploys the kitty config. Run wallust once to generate `colors-kitty.conf` before the first launch.
-
+ 
 ### qutebrowser
-
+ 
 The installer deploys the [qutebrowser](https://qutebrowser.org/) config, stylesheet, startpage, bookmarks and userscripts.
-
+ 
 Credit for the qutebrowser config i used as template: [nathanWorkout](https://github.com/nathanWorkout/Qutebrowser-config).
-
+ 
 ### Neovim
-
+ 
 The installer deploys `nvim/`, a [LazyVim](https://www.lazyvim.org/) setup. Plugins install on first launch. You need Neovim 0.11 or newer and the tools from the [dependencies](#dependencies) list.
-
+ 
 ```bash
 nvim
 ```
-
+ 
 Wait for lazy.nvim to finish installing, restart Neovim, then run `:LazyHealth` to check that everything is OK.
-
+ 
 | Path | Purpose |
 | --- | --- |
 | `init.lua` | Entry point, loads `config.lazy` |
@@ -444,12 +435,12 @@ Wait for lazy.nvim to finish installing, restart Neovim, then run `:LazyHealth` 
 | `colors/wallust.lua` | **Generated by wallust.** Colorscheme made from the current wallpaper |
 | `lazyvim.json`, `lazy-lock.json` | LazyVim extras and locked plugin versions |
 | `stylua.toml` | Formatting rules for the Lua files |
-
+ 
 > [!NOTE]
 > The colorscheme is set to `wallust`, so run wallust once (see [Wallust](#wallust-dynamic-theming)) before the first launch. Without `colors/wallust.lua`, LazyVim falls back to its default colorscheme. Inside `colors/wallust.lua`, set `transparent = true` to let the terminal background show through.
-
+ 
 Handy keys (`<leader>` is `Space`):
-
+ 
 | Keys | Action |
 | --- | --- |
 | `<leader><space>` | Find files |
@@ -458,17 +449,17 @@ Handy keys (`<leader>` is `Space`):
 | `<leader>gg` | lazygit |
 | `<leader>l` / `<leader>cm` | Lazy plugin manager / Mason |
 | `:LazyExtras` | Enable language packs |
-
+ 
 ### Yazi
-
+ 
 The installer deploys `yazi/`, the [Yazi](https://yazi-rs.github.io/) file manager config.
-
+ 
 Install the plugins listed in `package.toml` (they are also bundled in `yazi/plugins/`):
-
+ 
 ```bash
 ya pkg install
 ```
-
+ 
 | Path | Purpose |
 | --- | --- |
 | `yazi.toml` | Registers the `git` fetchers that show git status next to files |
@@ -476,29 +467,29 @@ ya pkg install
 | `init.lua` | Sets up the `full-border` and `git` plugins |
 | `package.toml` | Plugin list with pinned revisions |
 | `plugins/` | `chmod`, `full-border`, `git`, `mount`, `smart-enter`, `toggle-pane` |
-
-keybinds (vim):
-
+ 
+Keybinds (vim):
+ 
 | Key | Action |
 | --- | --- |
 | `l` | `smart-enter`: open files and enter folders with one key |
 | `T` | `toggle-pane`: maximize the preview pane |
 | `c` | `chmod`: change permissions |
 | `r` | `rename`: rename files |
-
+ 
 The `mount` plugin has no keybind yet. To mount and unmount drives from Yazi, add this to `keymap.toml`:
-
+ 
 ```toml
 [[mgr.prepend_keymap]]
 on  = "M"
 run = "plugin mount"
 ```
-
+ 
 Start Yazi with `y` instead of `yazi` to have your shell change into the folder you were in when you quit. The wrapper is defined in `fish/config.fish`. Use `Q` to quit without changing directory.
-
+ 
 > [!NOTE]
 > Image, video and PDF previews need a terminal with an image protocol (kitty and WezTerm work) and the preview tools from the [dependencies](#dependencies) list.
-
+ 
 ### Spicetify
  
 Follow the [Spicetify install instructions](https://spicetify.app/docs/getting-started). The installer deploys this repo's Spicetify config; then apply the theme:
@@ -508,13 +499,13 @@ spicetify config current_theme wallust color_scheme wallust
 spicetify apply
 ```
  
-Themes: `Ziro`, `caelestia`, `marketplace` and the wallust-driven `wallust` theme. To use another one, change `current_theme` (and `color_scheme` if the theme has several).
+Themes: `Ziro`, `caelestia`, `marketplace`, `Sleek` and the wallust-driven `wallust` theme. To use another one, change `current_theme` (and `color_scheme` if the theme has several).
  
 > [!WARNING]
 > `config-xpui.ini` contains absolute paths from my machine (for example `prefs_path` and `spotify_path`). Don't copy it over your own config. Compare it and keep your paths.
  
 ### Vencord
-
+ 
 The installer deploys the Vencord config. Enable `wallust.theme.css` under Settings → Vencord → Themes. Vesktop and Flatpak installs may use different config folders.
  
 ## NixOS
@@ -582,7 +573,7 @@ home-manager switch --flake ~/Documents/dot-files#itlab
  
 ### fastfetch
  
-copy or symlink its files to `~/.config/fastfetch/`: 
+Copy or symlink its files to `~/.config/fastfetch/`.
 The config references its logo file by path, so keep the logo next to `config.jsonc` (or fix the path inside it).
  
 ### WezTerm
@@ -591,6 +582,7 @@ Copy or symlink `WezTerm/wezterm.lua` to:
  
 - **Windows:** `%USERPROFILE%\.config\wezterm\wezterm.lua` or `%USERPROFILE%\.wezterm.lua`
 - **macOS/Linux:** `~/.config/wezterm/wezterm.lua`
+ 
 The config sets `powershell.exe` as the default program. On Linux or macOS, remove or change `config.default_prog`. Color scheme is Catppuccin Mocha, and the leader key is `Ctrl + A`.
  
 ## Windows
@@ -606,6 +598,7 @@ Install [Windhawk](https://windhawk.net/) and the matching mods, then copy the c
 - `Win11_notification_center_styler.json`
 - `Win11_settings_styler.json`
 - `Win11_system_tray_tweaks.json`
+ 
 ### YASB
  
 ```powershell
@@ -618,18 +611,17 @@ Copy or symlink the contents of `yasb/` to `%USERPROFILE%\.config\yasb\`:
 - `styles.css`: styling
 - `theme.json`: theme configuration
 - `Wallpapers/`: wallpapers for the wallpaper widget
+ 
 The config starts [komorebi](https://github.com/LGUG2323/komorebi) with `whkd` (`komorebic start --whkd`), so install those too, or remove the `komorebi` section. You may also need to update the wallpaper path in `config.yaml`.
  
 ## Wallpapers
  
 The wallpaper collection lives in a separate repository at `~/Documents/wallpapers` and is used by the QuickShell picker and Waypaper fallback. Keep it at that path for the picker, Waypaper and Home Manager wallpaper link to work. Open the picker with `SUPER + W`; use `SUPER + SHIFT + W` to choose one randomly.
 
-## Appearance
-when you have done everything, your desktop will look like this: <br>
-<img src="Desktop.png" alt="Desktop appearance" width="800">
  
 ## Notes
  
 - These configs are tailored to my own setup and preferences. Feel free to fork and adapt them.
 - There is no guarantee they will work for everyone since they are only tested on Arch Linux and NixOS, and they may break your setup.
 - Use these dotfiles at your own risk.
+ 

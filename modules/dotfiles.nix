@@ -61,6 +61,7 @@ in
     satty
     gcc
     pulseaudio
+    adwaita-icon-theme
     steam
     (discord.override { withVencord = true; })
     brotli

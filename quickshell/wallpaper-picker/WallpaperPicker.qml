@@ -154,7 +154,7 @@ Scope {
         errorMessage = "";
         renameProcess.command = [
             "python3",
-            `${Quickshell.env("HOME")}/Documents/dot-files/scripts/rename-wallpaper`,
+            `${Quickshell.env("HOME")}/dot-files/scripts/rename-wallpaper`,
             renameTarget,
             renameText
         ];
@@ -212,7 +212,7 @@ Scope {
         id: wallpaperList
         command: [
             "python3",
-            `${Quickshell.env("HOME")}/Documents/dot-files/scripts/list-wallpapers`,
+            `${Quickshell.env("HOME")}/dot-files/scripts/list-wallpapers`,
             root.wallpaperDirectory
         ]
         stdout: StdioCollector {

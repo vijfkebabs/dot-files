@@ -114,7 +114,7 @@
 
   "custom/notification": {
     "format": "\uf0f3",
-    "on-click": "swaync-client -t",
+    "on-click": "quickshell --config wallpaper-picker ipc call notifications toggle",
     "tooltip": true,
     "tooltip-format": "Notifications"
   },
@@ -143,8 +143,7 @@
     "format-alt-click": "click-right",
     "tooltip": true,
     "tooltip-format": "RAM: Used {used:0.01f}G / Total {total:0.01f}G",
-    "interval": 4,
-    "on-click": "kitty --class btop-float -e btop"
+    "interval": 4
   },
 
   "custom/cpu": {
@@ -152,7 +151,6 @@
     "interval": 4,
     "format": "{}",
     "tooltip": true,
-    "tooltip-format": "CPU usage and temperature: {}",
-    "on-click": "kitty --class btop-float -e btop"
+    "tooltip-format": "CPU usage and temperature: {}"
   }
 }

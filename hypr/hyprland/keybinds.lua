@@ -7,7 +7,7 @@ hl.bind(mainMod .. " + Q", 		   hl.dsp.exec_cmd("qs -c ipc call themeswitch cycl
 hl.bind(mainMod .. " + B", 		   hl.dsp.exec_cmd("qutebrowser"))
 hl.bind(mainMod .. " + D", 		   hl.dsp.exec_cmd("discord"))
 hl.bind(mainMod .. " + V", 		   hl.dsp.exec_cmd("code --enable-features=UseOzonePlatform --ozone-platform=wayland"))
-hl.bind(mainMod .. " + N", 		   hl.dsp.exec_cmd("command -v swaync-client >/dev/null 2>&1 && swaync-client -t"))
+hl.bind(mainMod .. " + N", 		   hl.dsp.exec_cmd("quickshell --config wallpaper-picker ipc call notifications toggle"))
 hl.bind(mainMod .. " + W", 		   hl.dsp.exec_cmd("waypaper"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("waypaper --random"))
 hl.bind(mainMod .. " + P", 		   hl.dsp.exec_cmd("hyprshot -m region -s"))

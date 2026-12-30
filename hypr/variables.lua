@@ -7,9 +7,9 @@ return {
 
     -- Apps
     terminal                   = "kitty",
-    browser                    = "firefox",
-    editor                     = "code",
-    fileExplorer               = "thunar",
+    browser                    = "librewolf",
+    editor                     = "nvim",
+    fileExplorer               = "yazi",
     audioSettings              = "pwvucontrol",
 
     -- Touchpad

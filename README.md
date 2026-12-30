@@ -23,13 +23,12 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 | [`hypr/`](./hypr) | [Hyprland](https://hypr.land/) config written in **Lua**, wallpaper script, wallust colors | Linux |
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
-| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker and hover popups for power, Bluetooth, Wi-Fi, audio, CPU/RAM and battery | Linux |
+| [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, notification center and hover popups for power, Bluetooth, Wi-Fi, audio, CPU/RAM and battery | Linux |
 | [`quickshell/music-popup/`](./quickshell/music-popup) | Vinyl-style music widget that opens when hovering Waybar's media module | Linux |
 | [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
 | [`scripts/`](./scripts) | Helper scripts for the widgets, wallpaper picker, dotfile switcher and config sync | Linux |
 | [`rofi/`](./rofi) | [Rofi](https://github.com/davatorium/rofi) launcher config and generated colors | Linux |
-| [`swaync/`](./swaync) | Notification center style | Linux |
 | [`kitty/`](./kitty) | [kitty](https://sw.kovidgoyal.net/kitty/) terminal config and generated colors | Linux / macOS |
 | [`fish/`](./fish), [`starship.toml`](./starship.toml) | fish shell config and functions, Starship prompt | Linux |
 | [`btop/`](./btop) | btop config and themes | Linux |
@@ -143,8 +142,11 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |       |-- BluetoothMenu.qml
 |       |-- HoverPopup.qml
 |       |-- MenuButton.qml
+|       |-- NotificationCard.qml
+|       |-- NotificationMenu.qml
 |       |-- PowerMenu.qml
-|       |-- StatsMenu.qml
+|       |-- CpuMenu.qml
+|       |-- RamMenu.qml
 |       |-- WallpaperPicker.qml
 |       |-- WallpaperTransition.qml
 |       |-- walltrace.frag
@@ -181,8 +183,6 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |-- CustomApps/marketplace/
 |   |-- Extensions/
 |   `-- Themes/            caelestia, marketplace, Sleek, wallust, Ziro
-|-- swaync/
-|   `-- style.css
 |-- Vencord/
 |   |-- settings/          quickCss.css, settings.json
 |   `-- themes/            caelestia, wallust
@@ -195,7 +195,6 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |   |-- colors-dripfetch.yaml
 |   |   |-- colors-kitty.conf
 |   |   |-- colors-pywalfox.json
-|   |   |-- colors-swaync.css
 |   |   |-- colors.json
 |   |   |-- colors.lua
 |   |   |-- colors.rasi
@@ -245,7 +244,7 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 Install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi swaync kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
@@ -264,7 +263,7 @@ By default, this symlinks supported configs into `~/.config` and backs up existi
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell`, `rofi`, `swaync`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell` (wallpaper picker, hover popups and notification center), `rofi`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
 The font is GohuFont 14 Mono.
  
@@ -292,7 +291,7 @@ Main keybinds use `SUPER` as the modifier:
 | `SUPER + W` / `SUPER + SHIFT + W` | QuickShell wallpaper picker / random wallpaper |
 | `SUPER + ALT + O` | Dotfile profile switcher |
 | `SUPER + P` / `SUPER + SHIFT + P` | Region screenshot / color picker |
-| `SUPER + N` | Toggle notification center |
+| `SUPER + N` | Toggle QuickShell notification center |
 | `SUPER + K` | Switch keyboard layout (be,us) |
 | `SUPER + 1-0` (number row) | Switch workspace (`SHIFT` moves the window) |
 | `ALT + Tab` | Cycle windows |
@@ -326,7 +325,7 @@ The installer deploys `wallust/`. Change the wallpaper and regenerate colors wit
 ~/.config/hypr/scripts/wall.sh /path/to/wallpaper.png
 ```
  
-It runs `awww img`, `wallust run` and reloads Hyprland when active. The QuickShell picker also refreshes SwayNC, qutebrowser, VS Code and Pywalfox after changing wallpapers.
+It runs `awww img`, `wallust run` and reloads Hyprland when active. The QuickShell picker also refreshes qutebrowser, VS Code and Pywalfox after changing wallpapers. The QuickShell notification center follows the new colors automatically.
  
 After wallust runs:
  
@@ -345,6 +344,8 @@ qs -c music-popup -d
  
 The installer deploys Waybar and QuickShell configs. Waybar shows the status modules, and QuickShell provides their widgets. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
  
+QuickShell also runs the notification center. Hovering the Waybar bell opens it and clicking pins it; `SUPER + N` toggles it. Notifications appear as larger popups below the bar and stay in the menu list. Cards support icons, actions and individual dismissal, with Do Not Disturb suppressing non-critical popups while keeping them in the list. Critical notifications remain until dismissed.
+
 ### Hover popups
  
 Hovering a Waybar module opens its popup, and it closes when the mouse leaves.
@@ -353,11 +354,13 @@ Hovering a Waybar module opens its popup, and it closes when the mouse leaves.
 | --- | --- |
 | Media | Cover art on a spinning record, title, artist and playback controls |
 | Volume | Volume slider, mute and output device; scroll on the icon to change volume |
-| CPU / RAM | Usage and temperature; click to open btop |
+| CPU | Usage, temperature, GPU usage and temperature, each with a usage bar; click to open btop |
+| RAM | Used / total RAM and disk usage for /, each with a usage bar; click to open btop |
 | Battery | Charge, time until full or empty, and power profile switcher |
 | Bluetooth | Adapter power, scanning and device connections |
 | Wi-Fi | Networks, scanning and password entry |
 | Power | Lock, log out, restart and shut down |
+| Notifications | QuickShell notification center; hover the bell to open, click to pin, toggle Do Not Disturb or clear all |
  
 The music widget is a separate config; the others run with the wallpaper picker. The battery widget needs the power profiles service:
  

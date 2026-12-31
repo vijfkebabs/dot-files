@@ -206,4 +206,11 @@ ShellRoot {
         hotRight: root.cpuHotRight
         hotWidth: root.cpuHotWidth
     }
+    CalendarMenu {
+        backgroundColor: root.barBase
+        textColor: root.barText
+        mutedColor: root.barMuted
+        accentColor: root.barAccent
+        surfaceColor: root.barSurface
+    }
 }

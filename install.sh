@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-#
-# install.sh — Deploy dot-files from this repo to ~/.config (and ~).
-#
-# Every entry in CONFIG_MAP is linked/copied/moved from the repo to its
-# destination under $HOME. Existing targets are backed up first.
-#
+
 # Usage:
 #   ./install.sh               # symlink everything (default, recommended)
 #   ./install.sh --copy        # copy files instead of symlinking
@@ -44,9 +39,6 @@ declare -A CONFIG_MAP=(
   ["waybar"]=".config/waybar"
   ["waypaper"]=".config/waypaper"
   ["yazi"]=".config/yazi"
-
-  # Not deployed: README.md, Desktop.png, flake.nix/flake.lock, nixos/,
-  # modules/, yasb, windhawk, WezTerm, .git
 )
 
 # ---------------------------------------------------------------------------

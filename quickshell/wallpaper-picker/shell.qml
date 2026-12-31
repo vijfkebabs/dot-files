@@ -76,7 +76,7 @@ ShellRoot {
         command: ["sh", "-c",
             'LC_ALL=C top -bn1 | awk \'/Cpu\\(s\\)/ {for (i=1;i<=NF;i++) if ($i=="id,") {printf "%d\\n", 100-$(i-1); exit}}\'; '
             + 'sensors 2>/dev/null | awk \'/Package id 0:/ && !t {t=$4; sub(/^[+]/,"",t); gsub(/[^0-9.]/,"",t); print int(t+0.5); t=1}\'; '
-            + 'f=$(ls /sys/class/drm/card*/gt/gt0/rc6_residency_ms /sys/class/drm/card*/power/rc6_residency_ms 2>/dev/null | head -n1); if [ -r "$f" ]; then a=$(cat $f); t=$(date +%s%3N); sleep 0.5; b=$(cat $f); u=$(date +%s%3N); p=$((100-(b-a)*100/(u-t))); [ $p -lt 0 ] && p=0; [ $p -gt 100 ] && p=100; echo "$p%"; else echo n/a; fi; echo n/a; '
+            + 'if command -v nvidia-smi >/dev/null 2>&1; then s=$(cat /sys/bus/pci/drivers/nvidia/*/power/runtime_status 2>/dev/null | head -n1); o=""; [ "$s" != suspended ] && o=$(nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1); u=${o%%,*}; t=${o##*, }; case "$u$t" in ""|*[!0-9]*) echo n/a; echo n/a;; *) echo "$u%"; echo $((t*1000));; esac; else f=$(ls /sys/class/drm/card*/gt/gt0/rc6_residency_ms /sys/class/drm/card*/power/rc6_residency_ms 2>/dev/null | head -n1); if [ -r "$f" ]; then a=$(cat $f); t=$(date +%s%3N); sleep 0.5; b=$(cat $f); u=$(date +%s%3N); p=$((100-(b-a)*100/(u-t))); [ $p -lt 0 ] && p=0; [ $p -gt 100 ] && p=100; echo "$p%"; else echo n/a; fi; echo n/a; fi; '
             + 'awk \'/^MemTotal/ {t=$2} /^MemAvailable/ {a=$2} END {printf "%.1f\\n%.1f\\n", (t-a)/1048576, t/1048576}\' /proc/meminfo; '
             + 'df --output=used,size / 2>/dev/null | tail -n1 | awk \'{printf "%.1f\\n%.1f\\n", $1/1048576, $2/1048576}\'; '
             + 'cat /sys/class/power_supply/BAT*/capacity | head -n1; '
@@ -88,7 +88,7 @@ ShellRoot {
                 root.tempStr = v[1] ? (parseInt(v[1]) + "°C") : "n/a";
                 root.gpuStr = v[2] || "n/a";
                 root.gpuUsage = (root.gpuStr === "n/a") ? 0 : parseInt(root.gpuStr);
-                root.gpuTempStr = v[3] && v[3] !== "n/a" ? (parseInt(v[3]) / 1000).toFixed(0) + "°C" : root.tempStr;
+                root.gpuTempStr = v[3] && v[3] !== "n/a" ? (parseInt(v[3]) / 1000).toFixed(0) + "°C" : (v[2] && v[2] !== "n/a" && v[3] === "n/a" ? root.tempStr : "n/a");
                 root.memUsed = parseFloat(v[4]) || 0;
                 root.memTotal = parseFloat(v[5]) || 1;
                 root.diskUsed = parseFloat(v[6]) || 0;

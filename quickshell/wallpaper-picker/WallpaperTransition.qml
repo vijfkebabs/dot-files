@@ -73,7 +73,7 @@ Scope {
                 id: trace
                 command: [
                     "python3",
-                    `${Quickshell.env("HOME")}/Documents/dot-files/scripts/trace-wallpaper`,
+                    `${Quickshell.env("HOME")}/dot-files/scripts/trace-wallpaper`,
                     root.source,
                     String(Math.round(win.modelData.width * win.modelData.devicePixelRatio)),
                     String(Math.round(win.modelData.height * win.modelData.devicePixelRatio)),

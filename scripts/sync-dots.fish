@@ -3,7 +3,7 @@
 # Usage: fish sync-dots.fish [-n] [repo]     -n = only show what would be copied
 
 argparse n/dry-run -- $argv; or exit 1
-set repo ~/Documents/dot-files
+set repo ~/dot-files
 set -q argv[1]; and set repo $argv[1]
 
 if not test -d $repo

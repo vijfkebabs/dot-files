@@ -545,8 +545,8 @@ Add this to `/etc/nixos/configuration.nix` and run `sudo nixos-rebuild switch`:
 ### 2. Clone and apply
  
 ```bash
-git clone https://github.com/vijfkebabs/dot-files.git ~/Documents/dot-files
-cd ~/Documents/dot-files
+git clone https://github.com/vijfkebabs/dot-files.git ~/dot-files
+cd ~/dot-files
 git add -A    # flakes only see files tracked by git
 nix run home-manager/master -- switch --flake .#itlab
 ```
@@ -556,7 +556,7 @@ If Home Manager complains that an existing folder "would be clobbered", move or 
 After the first run, `programs.home-manager.enable = true` provides the command:
  
 ```bash
-home-manager switch --flake ~/Documents/dot-files#itlab
+home-manager switch --flake ~/dot-files#itlab
 ```
  
 ### 3. First login

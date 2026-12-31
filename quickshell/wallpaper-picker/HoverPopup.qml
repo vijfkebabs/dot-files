@@ -11,6 +11,8 @@ Scope {
     property int popupWidth
     property int popupHeight
     property bool hold: false    // keep open and take the keyboard (password entry)
+    property bool centered: false // hot area and popup centered horizontally (bar clock)
+    property bool hotOverlay: true // false when hover is tracked externally so clicks pass through
     property alias content: card.data
 
     property bool pinned: false
@@ -48,8 +50,14 @@ Scope {
 
     // Invisible hover area on top of the Waybar icon
     PanelWindow {
-        anchors { top: true; right: true }
-        margins.right: hover.hotRight
+        visible: hover.hotOverlay
+        anchors {
+            top: true
+            left: hover.centered
+            right: !hover.centered
+        }
+        margins.left: hover.centered ? Math.max(0, Math.round(((screen ? screen.width : 0) - hover.hotWidth) / 2)) : 0
+        margins.right: hover.centered ? 0 : hover.hotRight
         implicitWidth: hover.hotWidth
         implicitHeight: 28
         color: Quickshell.env("HOVER_DEBUG") === "1" ? "#6600ffff" : "transparent"
@@ -74,9 +82,14 @@ Scope {
 
     PanelWindow {
         visible: hover.menu.visible
-        anchors { top: true; right: true }
+        anchors {
+            top: true
+            left: hover.centered
+            right: !hover.centered
+        }
         margins.top: 28
-        margins.right: 4
+        margins.left: hover.centered ? Math.max(0, Math.round(((screen ? screen.width : 0) - hover.popupWidth) / 2)) : 0
+        margins.right: hover.centered ? 0 : 4
         implicitWidth: hover.popupWidth
         implicitHeight: hover.popupHeight
         color: "transparent"

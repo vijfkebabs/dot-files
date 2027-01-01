@@ -24,6 +24,7 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 | [`mango/`](./mango) | [MangoWC](https://github.com/DreamMaoMao/mangowc) config, keybinds and autostart; alternative to Hyprland | Linux |
 | [`wallust/`](./wallust) | `wallust.toml` and the color templates used to theme everything below | Linux |
 | [`quickshell/wallpaper-picker/`](./quickshell/wallpaper-picker) | QuickShell wallpaper picker, notification center and hover popups for power, Bluetooth, Wi-Fi, audio, CPU/RAM and battery | Linux |
+| [`quickshell/clipboard-picker/`](./quickshell/clipboard-picker) | Searchable clipboard history with image previews and persistent pins | Linux |
 | [`quickshell/music-popup/`](./quickshell/music-popup) | Vinyl-style music widget that opens when hovering Waybar's media module | Linux |
 | [`quickshell/desktop-clock/`](./quickshell/desktop-clock) | Wallust-themed desktop clock and date | Linux |
 | [`waybar/`](./waybar) | [Waybar](https://github.com/Alexays/Waybar) config, style and generated colors | Linux |
@@ -130,6 +131,9 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |   |-- README.md
 |   `-- stylua.toml
 |-- quickshell/
+|   |-- clipboard-picker/
+|   |   |-- ClipboardMenu.qml
+|   |   `-- shell.qml
 |   |-- desktop-clock/
 |   |   |-- DesktopClock.qml
 |   |   `-- shell.qml
@@ -168,6 +172,7 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 |-- scripts/
 |   |-- audio-control
 |   |-- bluetooth-control
+|   |-- clipboard-control
 |   |-- dotfile-switcher
 |   |-- list-wallpapers
 |   |-- rename-wallpaper
@@ -244,7 +249,7 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 Install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell cliphist wl-clipboard upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
@@ -263,7 +268,7 @@ By default, this symlinks supported configs into `~/.config` and backs up existi
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell` (wallpaper picker, hover popups and notification center), `rofi`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell` (wallpaper and clipboard pickers, hover popups and notification center), `cliphist`, `wl-clipboard`, `imagemagick` (clipboard image previews), `rofi`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
  
 The font is GohuFont 14 Mono.
  
@@ -289,6 +294,7 @@ Main keybinds use `SUPER` as the modifier:
 | `SUPER + Space` | Rofi app launcher |
 | `SUPER + T` | Terminal (kitty) |
 | `SUPER + W` / `SUPER + SHIFT + W` | QuickShell wallpaper picker / random wallpaper |
+| `SUPER + C` | Toggle QuickShell clipboard history |
 | `SUPER + ALT + O` | Dotfile profile switcher |
 | `SUPER + P` / `SUPER + SHIFT + P` | Region screenshot / color picker |
 | `SUPER + N` | Toggle QuickShell notification center |
@@ -313,7 +319,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 mango -p ~/.config/mango/config.conf
 ```
  
-Choose Mango from your login manager to start the session. Complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`. A layer rule turns off the open/close animation for the QuickShell popups, while the wallpaper picker keeps its own.
+Choose Mango from your login manager to start the session. Complete bindings are in `mango/keybinds.conf`; startup commands are in `mango/autostart.conf`. The wallpaper and clipboard pickers use dedicated layer namespaces, so both receive Mango's configured open/close fade.
  
 ### Wallust (dynamic theming)
  
@@ -339,11 +345,14 @@ After wallust runs:
  
 ```bash
 qs -c wallpaper-picker -d
+qs -c clipboard-picker -d
 qs -c music-popup -d
 ```
  
 The installer deploys Waybar and QuickShell configs. Waybar shows the status modules, and QuickShell provides their widgets. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
  
+On Mango, the clipboard picker opens with `SUPER + C` and starts automatically with the clipboard watchers. It searches recent text and image entries, previews images, and supports arrow-key selection, Enter to copy, Delete to remove and `Ctrl + P` to pin or unpin. Pinned entries are kept separately in `~/.local/share/clipboard-pins`, survive history clearing and the 100-item recent-history limit, and are private to your user. Entries marked sensitive by the clipboard source are skipped. Install `cliphist`, `wl-clipboard` and `imagemagick`; the Mango autostart starts the watchers.
+
 QuickShell also runs the notification center. Hovering the Waybar bell opens it and clicking pins it; `SUPER + N` toggles it. Notifications appear as larger popups below the bar and stay in the menu list. Cards support icons, actions and individual dismissal, with Do Not Disturb suppressing non-critical popups while keeping them in the list. Critical notifications remain until dismissed.
 
 ### Hover popups

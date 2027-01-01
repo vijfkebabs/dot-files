@@ -14,6 +14,7 @@ let
     nvim = "nvim";
     qutebrowser = "qutebrowser";
     rofi = "rofi";
+    scripts = "scripts";
     swaync = "swaync";
     wallust = "wallust";
     waybar = "waybar";
@@ -58,6 +59,8 @@ in
     grim
     slurp
     wl-clipboard
+    cliphist
+    imagemagick
     satty
     gcc
     pulseaudio

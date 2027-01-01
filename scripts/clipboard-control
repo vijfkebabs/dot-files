@@ -1,0 +1,478 @@
+#!/usr/bin/env python3
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+
+
+HOME = Path.home()
+PIN_DIR = HOME / ".local" / "share" / "clipboard-pins"
+HISTORY_DIR = HOME / ".local" / "share" / "clipboard-history"
+CACHE_DIR = HOME / ".cache" / "clipboard-picker"
+PREVIEW_DIR = CACHE_DIR / "previews"
+HASH_CACHE = CACHE_DIR / "history-hashes.json"
+DB_PATH = HISTORY_DIR / "cliphist.db"
+HISTORY_LIMIT = 100
+IMAGE_MIMES = {
+    "png": "image/png",
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "gif": "image/gif",
+    "webp": "image/webp",
+    "avif": "image/avif",
+    "bmp": "image/bmp",
+}
+os.umask(0o077)
+
+
+def ensure_private_dirs():
+    for path in (PIN_DIR, HISTORY_DIR, CACHE_DIR, PREVIEW_DIR):
+        if path.is_symlink():
+            raise RuntimeError(f"Refusing a symbolic-link clipboard storage directory: {path}")
+        path.mkdir(mode=0o700, parents=True, exist_ok=True)
+        path.chmod(0o700)
+        if path.stat().st_uid != os.getuid():
+            raise RuntimeError(f"Clipboard storage directory is not owned by this user: {path}")
+    if DB_PATH.is_symlink():
+        raise RuntimeError("Refusing a symbolic-link clipboard history database.")
+
+
+def cliphist(*args, input_data=None):
+    result = subprocess.run(
+        [
+            "cliphist",
+            "-db-path",
+            str(DB_PATH),
+            "-max-items",
+            str(HISTORY_LIMIT),
+            "-max-dedupe-search",
+            str(HISTORY_LIMIT),
+            *args,
+        ],
+        input=input_data,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise RuntimeError(message or f"cliphist {args[0]} failed")
+    return result.stdout
+
+
+def decode_history(item_id, preview=""):
+    if not item_id.isdecimal():
+        raise RuntimeError("Invalid history item identifier.")
+    return cliphist("decode", input_data=f"{item_id}\t{preview}\n".encode())
+
+
+def history_mime(preview):
+    match = re.match(r"\[\[\s*binary data\s+[^ ]+\s+\S+\s+([a-zA-Z0-9.+_-]+)", preview)
+    if match:
+        extension = match.group(1).lower()
+        return IMAGE_MIMES.get(extension, "application/octet-stream")
+    return "text/plain;charset=utf-8"
+
+
+def image_preview(mime, data):
+    size = len(data)
+    if size >= 1024 * 1024:
+        size_text = f"{size / (1024 * 1024):.1f} MiB"
+    elif size >= 1024:
+        size_text = f"{size / 1024:.1f} KiB"
+    else:
+        size_text = f"{size} B"
+    return f"Image · {mime.removeprefix('image/').upper()} · {size_text}"
+
+
+def image_thumbnail(item_id, data):
+    if not re.fullmatch(r"(?:[0-9a-f]{32}|[0-9]+)", item_id):
+        raise RuntimeError("Invalid image preview identifier.")
+    thumbnail = PREVIEW_DIR / f"{item_id}.png"
+    if thumbnail.is_symlink():
+        raise RuntimeError("Refusing a symbolic-link clipboard preview.")
+    if thumbnail.exists() and not thumbnail.is_file():
+        raise RuntimeError("Invalid file found in the clipboard preview cache.")
+    if not thumbnail.exists():
+        result = subprocess.run(
+            [
+                "magick",
+                "-limit",
+                "memory",
+                "64MiB",
+                "-limit",
+                "map",
+                "128MiB",
+                "-limit",
+                "disk",
+                "128MiB",
+                "-",
+                "-thumbnail",
+                "480x240",
+                "-strip",
+                "png:-",
+            ],
+            input=data,
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+        if result.returncode or not result.stdout:
+            raise RuntimeError("Could not generate an image preview.")
+        fd = os.open(thumbnail, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(result.stdout)
+    return str(thumbnail)
+
+
+def history_image_preview(mime, preview):
+    match = re.match(
+        r"\[\[\s*binary data\s+(\S+\s+\S+)\s+[a-zA-Z0-9.+_-]+\s*([^\]]*)",
+        preview,
+    )
+    details = f" · {match.group(1)}" if match else ""
+    dimensions = match.group(2).strip() if match else ""
+    if dimensions:
+        details += f" · {dimensions}"
+    return f"Image · {mime.removeprefix('image/').upper()}{details}"
+
+
+def read_pins():
+    pins = []
+    for meta_path in PIN_DIR.glob("*.json"):
+        if meta_path.is_symlink() or not meta_path.is_file():
+            raise RuntimeError("Invalid item found in the private clipboard pins folder.")
+        try:
+            metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+            item_id = metadata["id"]
+            if not re.fullmatch(r"[0-9a-f]{32}", item_id) or meta_path.stem != item_id:
+                raise ValueError("invalid pinned item identifier")
+            data_path = PIN_DIR / f"{item_id}.data"
+            if data_path.is_symlink() or not data_path.is_file():
+                raise ValueError("missing pinned content")
+            mime = metadata["mime"]
+            preview = metadata["preview"]
+            digest = metadata["digest"]
+            created = metadata.get("created", 0)
+            if (
+                not isinstance(mime, str)
+                or not isinstance(preview, str)
+                or not isinstance(digest, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)
+                or not isinstance(created, int)
+            ):
+                raise ValueError("invalid pinned item metadata")
+            pins.append(
+                {
+                    "id": item_id,
+                    "kind": "pin",
+                    "preview": preview,
+                    "mime": mime,
+                    "pinned": True,
+                    "sourceId": metadata.get("sourceId", ""),
+                    "digest": digest,
+                    "created": created,
+                }
+            )
+        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
+            raise RuntimeError(f"Could not read a pinned clipboard item: {error}") from error
+    pins.sort(key=lambda item: (-item["created"], item["id"]))
+    return pins
+
+
+def read_hash_cache():
+    if not HASH_CACHE.exists():
+        return {}
+    if HASH_CACHE.is_symlink() or not HASH_CACHE.is_file():
+        raise RuntimeError("Invalid clipboard history cache file.")
+    try:
+        cache = json.loads(HASH_CACHE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"Could not read the private clipboard cache: {error}") from error
+    if not isinstance(cache, dict) or any(
+        not isinstance(item_id, str)
+        or not item_id.isdecimal()
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", digest)
+        for item_id, digest in cache.items()
+    ):
+        raise RuntimeError("Invalid data in clipboard history cache.")
+    return cache
+
+
+def write_hash_cache(cache):
+    temporary = CACHE_DIR / f".history-hashes-{os.getpid()}.tmp"
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(cache, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, HASH_CACHE)
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def list_history(pinned_digests=None):
+    if not DB_PATH.exists():
+        return []
+    lines = cliphist("list").decode("utf-8", "replace").splitlines()
+    cache = read_hash_cache() if pinned_digests else {}
+    current_cache = {}
+    entries = []
+    for line in lines[:HISTORY_LIMIT]:
+        item_id, separator, preview = line.partition("\t")
+        if not separator or not item_id.isdecimal():
+            continue
+        raw_preview = preview
+        mime = history_mime(preview)
+        data = None
+        if pinned_digests:
+            digest = cache.get(item_id)
+            if digest is None:
+                data = decode_history(item_id, raw_preview)
+                digest = hashlib.sha256(data).hexdigest()
+            current_cache[item_id] = digest
+            if digest in pinned_digests:
+                continue
+        if mime.startswith("image/"):
+            preview = history_image_preview(mime, preview)
+            thumbnail_path = PREVIEW_DIR / f"{item_id}.png"
+            if data is None and not thumbnail_path.exists():
+                data = decode_history(item_id, raw_preview)
+            preview_path = (
+                image_thumbnail(item_id, data)
+                if data is not None
+                else str(thumbnail_path)
+            )
+        else:
+            preview_path = ""
+        entries.append(
+            {
+                "id": item_id,
+                "kind": "history",
+                "preview": preview[:800],
+                "mime": mime,
+                "pinned": False,
+                "sourceId": item_id,
+                "previewImage": preview_path,
+            }
+        )
+    if pinned_digests:
+        write_hash_cache(current_cache)
+    return entries
+
+
+def public_item(item):
+    return {key: value for key, value in item.items() if not key.startswith("_") and key != "digest"}
+
+
+def list_items():
+    pins = read_pins()
+    pinned_digests = {item["digest"] for item in pins}
+    recent = list_history(pinned_digests)
+    for pin in pins:
+        if pin["mime"].startswith("image/"):
+            thumbnail = PREVIEW_DIR / f"{pin['id']}.png"
+            pin["previewImage"] = (
+                image_thumbnail(pin["id"], read_pin_data(pin))
+                if not thumbnail.exists()
+                else str(thumbnail)
+            )
+        else:
+            pin["previewImage"] = ""
+    return [public_item(item) for item in pins + recent]
+
+
+def read_pin_data(item):
+    data_path = PIN_DIR / f"{item['id']}.data"
+    if data_path.is_symlink() or not data_path.is_file():
+        raise RuntimeError("That pinned clipboard item is no longer available.")
+    data = data_path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != item["digest"]:
+        raise RuntimeError("The saved clipboard pin failed its integrity check.")
+    return data
+
+
+def pin_history(item_id):
+    lines = cliphist("list").decode("utf-8", "replace").splitlines()
+    preview = None
+    for line in lines[:HISTORY_LIMIT]:
+        current_id, separator, current_preview = line.partition("\t")
+        if separator and current_id == item_id:
+            preview = current_preview
+            break
+    if preview is None:
+        raise RuntimeError("That clipboard history item is no longer available.")
+
+    data = decode_history(item_id, preview)
+    digest = hashlib.sha256(data).hexdigest()
+    for pin in read_pins():
+        if pin["digest"] == digest:
+            return
+
+    mime = history_mime(preview)
+    if mime.startswith("image/"):
+        preview = image_preview(mime, data)
+    else:
+        preview = data.decode("utf-8", "replace").replace("\x00", "�").strip()
+        preview = preview[:800] or "(empty text)"
+
+    source_id = item_id
+    item_id = uuid.uuid4().hex
+    metadata = {
+        "id": item_id,
+        "sourceId": source_id,
+        "mime": mime,
+        "preview": preview,
+        "digest": digest,
+        "created": int(time.time()),
+    }
+    data_path = PIN_DIR / f"{item_id}.data"
+    meta_path = PIN_DIR / f"{item_id}.json"
+    fd = os.open(data_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+        temporary = PIN_DIR / f".{item_id}.json.tmp"
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(metadata, stream, ensure_ascii=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, meta_path)
+    except Exception:
+        data_path.unlink(missing_ok=True)
+        (PIN_DIR / f".{item_id}.json.tmp").unlink(missing_ok=True)
+        raise
+
+
+def unpin(item_id):
+    if not re.fullmatch(r"[0-9a-f]{32}", item_id):
+        raise RuntimeError("Invalid pinned item identifier.")
+    meta_path = PIN_DIR / f"{item_id}.json"
+    data_path = PIN_DIR / f"{item_id}.data"
+    if not meta_path.is_file() or meta_path.is_symlink():
+        raise RuntimeError("That pinned clipboard item is no longer available.")
+    meta_path.unlink()
+    data_path.unlink(missing_ok=True)
+
+
+def copy_item(kind, item_id):
+    if kind == "pin":
+        pin = next((item for item in read_pins() if item["id"] == item_id), None)
+        if pin is None:
+            raise RuntimeError("That pinned clipboard item is no longer available.")
+        data, mime = read_pin_data(pin), pin["mime"]
+    elif kind == "history":
+        lines = cliphist("list").decode("utf-8", "replace").splitlines()
+        preview = next(
+            (
+                line.partition("\t")[2]
+                for line in lines[:HISTORY_LIMIT]
+                if line.partition("\t")[0] == item_id
+            ),
+            None,
+        )
+        if preview is None:
+            raise RuntimeError("That clipboard history item is no longer available.")
+        data, mime = decode_history(item_id, preview), history_mime(preview)
+    else:
+        raise RuntimeError("Invalid clipboard item type.")
+
+    result = subprocess.run(
+        ["wl-copy", "--type", mime],
+        input=data,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise RuntimeError(message or "Could not copy the clipboard item.")
+
+
+def delete_history(item_id):
+    if not item_id.isdecimal():
+        raise RuntimeError("Invalid history item identifier.")
+    cliphist("delete", input_data=f"{item_id}\t\n".encode())
+
+
+def clear_history():
+    if DB_PATH.exists():
+        cliphist("wipe")
+    HASH_CACHE.unlink(missing_ok=True)
+
+
+def clipboard_types():
+    result = subprocess.run(
+        ["wl-paste", "--list-types"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return [line.strip().lower() for line in result.stdout.splitlines() if line.strip()]
+
+
+def is_sensitive_type(mime):
+    return any(marker in mime.casefold() for marker in ("passwordmanagerhint", "password-manager", "sensitive", "secret"))
+
+
+def store_clipboard(mode):
+    state = os.environ.get("CLIPBOARD_STATE", "").casefold()
+    offered = clipboard_types()
+    marked_sensitive = state in {"sensitive", "nil"} or any(
+        is_sensitive_type(mime) for mime in offered
+    )
+    if marked_sensitive:
+        while sys.stdin.buffer.read(65536):
+            pass
+        return
+
+    mime = os.environ.get("CLIPBOARD_TYPE", "").strip().lower()
+    if not mime:
+        preferred = "image/" if mode == "image" else "text/"
+        mime = next((item for item in offered if item.startswith(preferred)), "")
+    if not mime:
+        while sys.stdin.buffer.read(65536):
+            pass
+        return
+
+    os.environ["CLIPBOARD_TYPE"] = mime
+    os.environ["CLIPHIST_MAX_ITEMS"] = str(HISTORY_LIMIT)
+    cliphist("store", input_data=sys.stdin.buffer.read())
+
+
+def main(args):
+    ensure_private_dirs()
+    if args == ["list"]:
+        print(json.dumps(list_items(), ensure_ascii=False))
+    elif len(args) == 3 and args[0] == "copy":
+        copy_item(args[1], args[2])
+    elif len(args) == 2 and args[0] == "pin":
+        pin_history(args[1])
+    elif len(args) == 2 and args[0] == "unpin":
+        unpin(args[1])
+    elif len(args) == 2 and args[0] == "delete":
+        delete_history(args[1])
+    elif args == ["clear"]:
+        clear_history()
+    elif args and args[0] == "store":
+        store_clipboard(args[1] if len(args) > 1 else "")
+    else:
+        raise RuntimeError(
+            "Usage: clipboard-control list | copy KIND ID | pin ID | "
+            "unpin ID | delete ID | clear | store [text|image]"
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"Clipboard action failed: {error}", file=sys.stderr)
+        sys.exit(1)

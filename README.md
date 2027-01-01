@@ -557,7 +557,7 @@ Add this to `/etc/nixos/configuration.nix` and run `sudo nixos-rebuild switch`:
 git clone https://github.com/vijfkebabs/dot-files.git ~/dot-files
 cd ~/dot-files
 git add -A    # flakes only see files tracked by git
-nix run home-manager/master -- switch --flake .#itlab
+nix run home-manager/master -- switch --flake .#vijfkebabs
 ```
  
 If Home Manager complains that an existing folder "would be clobbered", move or remove the old folder first (for example `rm -rf ~/.config/kitty` after saving anything you need), or use `-b backup` to keep a copy.
@@ -565,7 +565,7 @@ If Home Manager complains that an existing folder "would be clobbered", move or 
 After the first run, `programs.home-manager.enable = true` provides the command:
  
 ```bash
-home-manager switch --flake ~/dot-files#itlab
+home-manager switch --flake ~/dot-files#vijfkebabs
 ```
  
 ### 3. First login

@@ -16,11 +16,12 @@ if status is-interactive
     command -v bat &>/dev/null && alias cat='bat'
 
     # Better grep 
+    command -v grep &>/dev/null && alias grep='rg'
 
     # Better find 
     command -v find &>/dev/null && alias find='fd'
 
-    # fastfetch on clear
+    # reload fish on clear
     command -v clear &>/dev/null && alias clear='clear && exec fish'
 
     #ram altman
@@ -46,6 +47,10 @@ if status is-interactive
         rm -f -- "$tmp"
     end
 
+    # recorder
+    function rec
+    wf-recorder -g (slurp) --audio=(pactl get-default-sink).monitor -f ~/Videos/rec-(date +%F_%H-%M-%S).mp4
+    en
     # Abbrs
     abbr lg lazygit
     abbr gd 'git diff'
@@ -69,6 +74,15 @@ if status is-interactive
     abbr la 'ls -a'
     abbr lla 'ls -la'
     abbr tempest 'tempest -s 10'
+    abbr fetch 'fetch --frames 0 -l arch -s 2'
+    abbr c 'copilot'
+    abbr oc 'opencode'
+    abbr qs-reload 'pkill -x qs; 
+                    pkill -x quickshell;
+                    qs -c wallpaper-picker -d;
+                    qs -c music-popup -d;
+                    qs -c clipboard-picker -d;
+                    qs -c desktop-clock -d'
 
 end
 

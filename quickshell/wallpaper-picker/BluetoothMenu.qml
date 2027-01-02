@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "Theme.js" as Cfg
 
 Scope {
     id: root
@@ -12,6 +13,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
+    readonly property string fontName: Cfg.fontName
     readonly property string controller: `${Quickshell.env("HOME")}/dot-files/scripts/bluetooth-control`
     property bool visible: false
     property bool powered: false
@@ -115,7 +117,7 @@ Scope {
                             id: bluetoothTitle
                             text: "Bluetooth"
                             color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 20
                             font.bold: true
                             anchors.verticalCenter: parent.verticalCenter
@@ -138,7 +140,7 @@ Scope {
                             id: powerStatus
                             text: root.powered ? "On" : "Off"
                             color: root.powered ? root.accentColor : root.mutedColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                             anchors.verticalCenter: parent.verticalCenter
                         }
@@ -155,7 +157,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: root.powered ? "Turn off" : "Turn on"
                                 color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 10
                             }
                             MouseArea {
@@ -198,7 +200,7 @@ Scope {
                             anchors.centerIn: parent
                             text: root.discovering ? "Stop scanning" : "Scan for devices"
                             color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                         }
                         MouseArea {
@@ -215,7 +217,7 @@ Scope {
                         width: parent.width
                         text: root.errorMessage
                         color: "#ff6b6b"
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                         wrapMode: Text.Wrap
                     }
@@ -223,7 +225,7 @@ Scope {
                     Text {
                         text: root.devices.length === 0 ? "No devices found. Start a scan to discover nearby devices." : "Devices"
                         color: root.mutedColor
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                     }
 
@@ -257,14 +259,14 @@ Scope {
                                         width: parent.width
                                         text: modelData.name
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 12
                                         elide: Text.ElideRight
                                     }
                                     Text {
                                         text: modelData.connected ? "Connected" : (modelData.paired ? "Paired" : modelData.address)
                                         color: modelData.connected ? root.accentColor : root.mutedColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 10
                                     }
                                 }
@@ -280,7 +282,7 @@ Scope {
                                         anchors.centerIn: parent
                                         text: modelData.connected ? "Disconnect" : (modelData.paired ? "Connect" : "Pair")
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 10
                                     }
                                     MouseArea {

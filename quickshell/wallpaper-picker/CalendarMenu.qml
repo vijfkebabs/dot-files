@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "Theme.js" as Cfg
 
 Scope {
     id: root
@@ -11,11 +12,11 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
-    readonly property string fontName: "GohuFont 14 Nerd Font Mono"
+    readonly property string fontName: Cfg.fontName
     readonly property int cellHeight: 19
     readonly property int cardPadding: 12
     readonly property int clockHotWidth: 150
-    readonly property int clockHotHeight: 28
+    readonly property int clockHotHeight: Cfg.barHeight
 
     readonly property var weekdayShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     readonly property var monthShort: [

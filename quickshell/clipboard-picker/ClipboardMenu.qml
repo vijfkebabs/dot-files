@@ -13,7 +13,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
-    readonly property string controller: `${Quickshell.env("HOME")}/.config/scripts/clipboard-control`
+    readonly property string controller: `${Quickshell.env("HOME")}/.local/bin/clipboard-control`
     property bool visible: false
     property string searchText: ""
     property string errorMessage: ""

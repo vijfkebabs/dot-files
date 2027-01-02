@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
+import "Theme.js" as Cfg
 
 Scope {
     id: root
@@ -12,32 +12,18 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
+    readonly property string fontName: Cfg.fontName
+
     // Hover box over Waybar's power icon (the last module, so it never moves)
     readonly property int hotRight: 0
     readonly property int hotWidth: 22
-    readonly property int barHeight: 28
-    readonly property bool debug: Quickshell.env("POWER_DEBUG") === "1"
 
     property bool visible: false
     property bool pinned: false        // opened by click or IPC: stays open
     property string errorMessage: ""
     property var actionCommand: []
-    property bool overHotspot: false
-    property bool overCard: false
 
-    function updateHover() {
-        if (overHotspot || overCard) {
-            closeTimer.stop();
-            if (overHotspot)
-                visible = true;
-        } else if (!pinned) {
-            closeTimer.restart();
-        }
-    }
-    onOverHotspotChanged: updateHover()
-    onOverCardChanged: updateHover()
-    onVisibleChanged: if (!visible) { pinned = false; overCard = false; }
-    Timer { id: closeTimer; interval: 50; onTriggered: root.close() }
+    onVisibleChanged: if (!visible) pinned = false;
 
     function close() {
         visible = false;
@@ -98,106 +84,82 @@ Scope {
         }
     }
 
-    // Invisible hover area on top of the power icon
-    PanelWindow {
-        anchors { top: true; right: true }
-        margins.right: root.hotRight
-        implicitWidth: root.hotWidth
-        implicitHeight: root.barHeight
-        color: root.debug ? "#660000ff" : "transparent"
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
+    HoverPopup {
+        menu: root
+        hotRight: root.hotRight
+        hotWidth: root.hotWidth
+        popupWidth: 200
+        popupHeight: content.implicitHeight + 24
+        useToggleOnHover: false
+        defaultHotClick: false
+        externalPinned: root.pinned
+        handleClose: true
+        debugEnv: "POWER_DEBUG"
+        debugColor: "#660000ff"
+        onHotClicked: root.toggle()
+        onCloseRequested: root.close()
 
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            onContainsMouseChanged: root.overHotspot = containsMouse
-            onClicked: root.toggle()
-        }
-    }
+        content: Column {
+            id: content
+            x: 12
+            y: 12
+            width: parent.width - 24
+            spacing: 8
 
-    // The popup
-    PanelWindow {
-        visible: root.visible
-        anchors { top: true; right: true }
-        margins.top: root.barHeight
-        margins.right: 4
-        implicitWidth: 200
-        implicitHeight: content.implicitHeight + 24
-        color: "transparent"
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
+            Repeater {
+                model: [
+                    { label: "Lock", action: "lock", icon: "󰌾" },
+                    { label: "Log out", action: "logout", icon: "󰍃" },
+                    { label: "Restart", action: "reboot", icon: "󰜉" },
+                    { label: "Shut down", action: "poweroff", icon: "󰐥" }
+                ]
 
-        Rectangle {
-            anchors.fill: parent
-            color: root.backgroundColor
-            border.color: root.accentColor
-            border.width: 1
+                delegate: Rectangle {
+                    required property var modelData
+                    width: content.width
+                    height: 40
+                    color: buttonMouse.containsMouse ? root.surfaceColor : Qt.darker(root.backgroundColor, 1.12)
+                    border.color: buttonMouse.containsMouse ? root.accentColor : root.mutedColor
+                    border.width: 1
 
-            HoverHandler { onHoveredChanged: root.overCard = hovered }
+                    Row {
+                        anchors.fill: parent
+                        anchors.leftMargin: 14
+                        spacing: 12
 
-            Column {
-                id: content
-                x: 12
-                y: 12
-                width: parent.width - 24
-                spacing: 8
-
-                Repeater {
-                    model: [
-                        { label: "Lock", action: "lock", icon: "󰌾" },
-                        { label: "Log out", action: "logout", icon: "󰍃" },
-                        { label: "Restart", action: "reboot", icon: "󰜉" },
-                        { label: "Shut down", action: "poweroff", icon: "󰐥" }
-                    ]
-
-                    delegate: Rectangle {
-                        required property var modelData
-                        width: content.width
-                        height: 40
-                        color: buttonMouse.containsMouse ? root.surfaceColor : Qt.darker(root.backgroundColor, 1.12)
-                        border.color: buttonMouse.containsMouse ? root.accentColor : root.mutedColor
-                        border.width: 1
-
-                        Row {
-                            anchors.fill: parent
-                            anchors.leftMargin: 14
-                            spacing: 12
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: modelData.icon
-                                color: root.accentColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
-                                font.pixelSize: 18
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: modelData.label
-                                color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
-                                font.pixelSize: 14
-                            }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.icon
+                            color: root.accentColor
+                            font.family: root.fontName
+                            font.pixelSize: 18
                         }
-
-                        MouseArea {
-                            id: buttonMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: root.runAction(modelData.action)
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.label
+                            color: root.textColor
+                            font.family: root.fontName
+                            font.pixelSize: 14
                         }
                     }
-                }
 
-                Text {
-                    visible: root.errorMessage !== ""
-                    width: parent.width
-                    text: root.errorMessage
-                    color: "#ff6b6b"
-                    font.family: "GohuFont 14 Nerd Font Mono"
-                    font.pixelSize: 11
-                    wrapMode: Text.Wrap
+                    MouseArea {
+                        id: buttonMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: root.runAction(modelData.action)
+                    }
                 }
+            }
+
+            Text {
+                visible: root.errorMessage !== ""
+                width: parent.width
+                text: root.errorMessage
+                color: "#ff6b6b"
+                font.family: root.fontName
+                font.pixelSize: 11
+                wrapMode: Text.Wrap
             }
         }
     }

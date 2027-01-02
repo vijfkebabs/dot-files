@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "Theme.js" as Cfg
 import Quickshell.Services.Notifications
 
 Scope {
@@ -15,12 +16,11 @@ Scope {
     required property color greenColor
     required property color dangerColor
 
-    readonly property string fontName: "GohuFont 14 Nerd Font Mono"
-    readonly property int barHeight: 28
+    readonly property string fontName: Cfg.fontName
+    readonly property int barHeight: Cfg.barHeight
     readonly property int menuPadding: 14
     readonly property int maxMenuHeight: 420
     readonly property int maxListHeight: 314
-    readonly property bool debug: Quickshell.env("NOTIFICATIONS_DEBUG") === "1"
 
     property bool visible: false
     property bool dnd: false

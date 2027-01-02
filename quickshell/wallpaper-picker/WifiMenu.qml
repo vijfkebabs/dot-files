@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "Theme.js" as Cfg
 
 Scope {
     id: root
@@ -12,6 +13,7 @@ Scope {
     required property color accentColor
     required property color surfaceColor
 
+    readonly property string fontName: Cfg.fontName
     readonly property string controller: `${Quickshell.env("HOME")}/dot-files/scripts/wifi-control`
     property bool visible: false
     property bool enabled: false
@@ -133,7 +135,7 @@ Scope {
                             id: wifiTitle
                             text: "Wi-Fi"
                             color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 20
                             font.bold: true
                             anchors.verticalCenter: parent.verticalCenter
@@ -157,7 +159,7 @@ Scope {
                             width: 110
                             text: root.connectedSsid || (root.enabled ? "On" : "Off")
                             color: root.connectedSsid ? root.accentColor : root.mutedColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 11
                             elide: Text.ElideMiddle
                             horizontalAlignment: Text.AlignRight
@@ -176,7 +178,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: root.enabled ? "Turn off" : "Turn on"
                                 color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 10
                             }
                             MouseArea {
@@ -220,7 +222,7 @@ Scope {
                             anchors.centerIn: parent
                             text: "Scan for networks"
                             color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                         }
                         MouseArea {
@@ -248,7 +250,7 @@ Scope {
                             color: root.textColor
                             selectionColor: root.accentColor
                             selectedTextColor: root.backgroundColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                             echoMode: TextInput.Password
                             text: root.password
@@ -262,7 +264,7 @@ Scope {
                             visible: passwordInput.text.length === 0
                             text: `Password for ${root.pendingSsid}`
                             color: root.mutedColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 11
                         }
                         Rectangle {
@@ -278,7 +280,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: "Connect"
                                 color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 10
                             }
                             MouseArea {
@@ -295,7 +297,7 @@ Scope {
                         width: parent.width
                         text: root.errorMessage
                         color: "#ff6b6b"
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                         wrapMode: Text.Wrap
                     }
@@ -303,7 +305,7 @@ Scope {
                     Text {
                         text: root.networks.length === 0 ? "No networks found. Scan to refresh nearby networks." : "Networks"
                         color: root.mutedColor
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                     }
 
@@ -337,7 +339,7 @@ Scope {
                                         width: parent.width
                                         text: modelData.ssid
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 12
                                         elide: Text.ElideRight
                                     }
@@ -346,7 +348,7 @@ Scope {
                                             ? `Connected · ${modelData.signal}%`
                                             : `${modelData.security || "Open"} · ${modelData.signal}%`
                                         color: modelData.connected ? root.accentColor : root.mutedColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 10
                                     }
                                 }
@@ -362,7 +364,7 @@ Scope {
                                         anchors.centerIn: parent
                                         text: modelData.connected ? "Disconnect" : "Connect"
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 10
                                     }
                                     MouseArea {

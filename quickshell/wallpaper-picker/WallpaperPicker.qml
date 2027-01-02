@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick.Controls
+import "Theme.js" as Cfg
 
 Scope {
     id: root
@@ -12,6 +13,8 @@ Scope {
     required property color mutedColor
     required property color accentColor
     required property color surfaceColor
+
+    readonly property string fontName: Cfg.fontName
 
     readonly property string wallpaperDirectory: `${Quickshell.env("HOME")}/Pictures/wallpapers`
     property bool visible: false
@@ -346,7 +349,7 @@ Scope {
                         Text {
                             text: "Wallpapers"
                             color: root.textColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 20
                             font.bold: true
                             anchors.verticalCenter: parent.verticalCenter
@@ -355,7 +358,7 @@ Scope {
                         Text {
                             text: `${root.filteredWallpapers.length} images`
                             color: root.mutedColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 11
                             anchors.verticalCenter: parent.verticalCenter
                         }
@@ -377,7 +380,7 @@ Scope {
                             ]
                             currentIndex: model.indexOf(root.sortMode)
                             onActivated: root.sortMode = currentText
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 10
 
                             contentItem: Text {
@@ -425,7 +428,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: "Shuffle"
                                 color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 11
                             }
                             MouseArea {
@@ -465,7 +468,7 @@ Scope {
                             color: root.textColor
                             selectionColor: root.accentColor
                             selectedTextColor: root.backgroundColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                             onTextChanged: {
                                 root.searchText = text;
@@ -497,7 +500,7 @@ Scope {
                             visible: searchInput.text.length === 0
                             text: "Search wallpapers..."
                             color: root.mutedColor
-                            font.family: "GohuFont 14 Nerd Font Mono"
+                            font.family: root.fontName
                             font.pixelSize: 12
                         }
                     }
@@ -506,7 +509,7 @@ Scope {
                         visible: root.errorMessage !== ""
                         text: root.errorMessage
                         color: root.textColor
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                         wrapMode: Text.Wrap
                         width: parent.width
@@ -578,7 +581,7 @@ Scope {
                                         height: 22
                                         text: modelData.substring(modelData.lastIndexOf("/") + 1)
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 10
                                         elide: Text.ElideMiddle
                                         verticalAlignment: Text.AlignVCenter
@@ -607,7 +610,7 @@ Scope {
                                         anchors.centerIn: parent
                                         text: "󰏫"
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 16
                                     }
                                     MouseArea {
@@ -629,7 +632,7 @@ Scope {
                                 ? `Applying ${root.pendingWallpaper.substring(root.pendingWallpaper.lastIndexOf("/") + 1)}…`
                                 : "Arrows: navigate · Enter: apply · F2: rename · Esc: close")
                         color: root.errorMessage ? "#ff6b6b" : root.mutedColor
-                        font.family: "GohuFont 14 Nerd Font Mono"
+                        font.family: root.fontName
                         font.pixelSize: 11
                         width: parent.width
                         elide: Text.ElideRight
@@ -669,7 +672,7 @@ Scope {
                             Text {
                                 text: "Rename wallpaper"
                                 color: root.textColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 17
                                 font.bold: true
                             }
@@ -689,7 +692,7 @@ Scope {
                                     color: root.textColor
                                     selectionColor: root.accentColor
                                     selectedTextColor: root.backgroundColor
-                                    font.family: "GohuFont 14 Nerd Font Mono"
+                                    font.family: root.fontName
                                     font.pixelSize: 12
                                     text: root.renameText
                                     onTextChanged: root.renameText = text
@@ -704,7 +707,7 @@ Scope {
                                 width: parent.width
                                 text: root.errorMessage || `Extension is kept: ${root.renameTarget.substring(root.renameTarget.lastIndexOf(".") + 1)}`
                                 color: root.errorMessage ? "#ff6b6b" : root.mutedColor
-                                font.family: "GohuFont 14 Nerd Font Mono"
+                                font.family: root.fontName
                                 font.pixelSize: 10
                                 elide: Text.ElideRight
                             }
@@ -723,7 +726,7 @@ Scope {
                                         anchors.centerIn: parent
                                         text: "Cancel"
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 11
                                     }
                                     MouseArea {
@@ -743,7 +746,7 @@ Scope {
                                         anchors.centerIn: parent
                                         text: "Rename"
                                         color: root.textColor
-                                        font.family: "GohuFont 14 Nerd Font Mono"
+                                        font.family: root.fontName
                                         font.pixelSize: 11
                                     }
                                     MouseArea {

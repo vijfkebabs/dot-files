@@ -249,7 +249,9 @@ Personal dotfiles and configuration files for my setup: a desktop on [CachyOS](h
 Install the required packages and clone the repo:
  
 ```bash
-paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell cliphist wl-clipboard upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python-pywalfox
+paru -S --needed hyprland mangowm awww waypaper wallust waybar rofi kitty hyprshot hyprpicker hyprpolkitagent brightnessctl playerctl wireplumber networkmanager network-manager-applet bluez bluez-utils udiskie quickshell cliphist wl-clipboard upower power-profiles-daemon lm_sensors libnotify rsync ttf-jetbrains-mono-nerd neovim yazi git base-devel tree-sitter-cli ripgrep fd lazygit fzf zoxide ffmpeg 7zip jq poppler imagemagick udisks2 fastfetch btop fish wezterm spicetify-cli python python-pywalfox
+# On the NVIDIA PC:
+paru -S --needed nvidia-utils
 git clone https://github.com/vijfkebabs/dot-files.git
 cd dot-files
 ```
@@ -262,13 +264,13 @@ Install the configs with:
 ./install.sh
 ```
  
-By default, this symlinks supported configs into `~/.config` and backs up existing targets as `.bak.<timestamp>`. Use `./install.sh --dry-run` to preview, `--copy` to copy instead, or `--move` to move files out of the repo. On NixOS, follow the [NixOS](#nixos) section instead.
+By default, this symlinks supported configs into `~/.config`, links popup helpers into `~/.local/bin`, and backs up existing targets as `.bak.<timestamp>`. Use `./install.sh --dry-run` to preview, `--copy` to copy instead, or `--move` to move files out of the repo. On NixOS, follow the [NixOS](#nixos) section instead.
  
 ## Linux desktop
  
 ### Dependencies
  
-Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell` (wallpaper and clipboard pickers, hover popups and notification center), `cliphist`, `wl-clipboard`, `imagemagick` (clipboard image previews), `rofi`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). Install what you actually use.
+Used by the Wayland configs and their keybinds: `hyprland` or `mangowc` (choose one compositor), `awww` (+ `awww-daemon`), `waypaper`, `wallust`, `waybar`, `quickshell` (wallpaper and clipboard pickers, hover popups and notification center), `cliphist`, `wl-clipboard`, `imagemagick` (clipboard image previews), `python` (popup helper scripts), `rofi`, `kitty`, `hyprshot`, `hyprpicker`, `hyprpolkitagent`, `brightnessctl`, `playerctl`, `wpctl` (PipeWire), `nm-applet`, `bluez`/`bluez-utils` (Bluetooth widget), `upower` and `power-profiles-daemon` (battery widget), `lm_sensors` (CPU temperature), `rsync` (config sync), `udiskie`, and `hyprtasking` (via `hyprpm`, Hyprland only). NVIDIA systems also need `nvidia-utils`. Install what you actually use.
  
 The font is GohuFont 14 Mono.
  
@@ -349,11 +351,11 @@ qs -c clipboard-picker -d
 qs -c music-popup -d
 ```
  
-The installer deploys Waybar and QuickShell configs. Waybar shows the status modules, and QuickShell provides their widgets. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Start the optional transparent clock with `quickshell --config desktop-clock`; it displays the time and date over the wallpaper and follows the generated Wallust colors.
+The installer deploys Waybar and QuickShell configs. Waybar shows the status modules, and QuickShell provides their widgets. The wallpaper picker opens with `SUPER + W`; `SUPER + SHIFT + W` applies a random wallpaper. It previews images in a searchable grid, supports sorting by name, date added, file type and size, arrow-key navigation, Enter to apply, and F2 to rename while preserving the extension. Applying a wallpaper updates the background with awww and regenerates Wallust colors. Mango starts the optional transparent clock with the session; launch it manually with `quickshell --config desktop-clock`. It displays the time and date over the wallpaper and follows generated Wallust colors.
  
 On Mango, the clipboard picker opens with `SUPER + C` and starts automatically with the clipboard watchers. It searches recent text and image entries, previews images, and supports arrow-key selection, Enter to copy, Delete to remove and `Ctrl + P` to pin or unpin. Pinned entries are kept separately in `~/.local/share/clipboard-pins`, survive history clearing and the 100-item recent-history limit, and are private to your user. Entries marked sensitive by the clipboard source are skipped. Install `cliphist`, `wl-clipboard` and `imagemagick`; the Mango autostart starts the watchers.
 
-QuickShell also runs the notification center. Hovering the Waybar bell opens it and clicking pins it; `SUPER + N` toggles it. Notifications appear as larger popups below the bar and stay in the menu list. Cards support icons, actions and individual dismissal, with Do Not Disturb suppressing non-critical popups while keeping them in the list. Critical notifications remain until dismissed.
+QuickShell also runs the notification center. Hovering the Waybar bell opens it and clicking pins it; `SUPER + N` toggles it. Notifications appear as larger popups below the bar and stay in the menu list. Cards support icons, actions and individual dismissal, with Do Not Disturb suppressing non-critical popups while keeping them in the list. Critical notifications remain until dismissed. Do not autostart SwayNC in this session; it would compete with QuickShell for desktop notifications.
 
 ### Hover popups
  
@@ -405,11 +407,9 @@ It copies new and changed files from `~/.config` into the matching repo folders.
  
 ### Dotfile profile switcher
  
-The installer places the script in `~/.config/scripts`. Link and launch it with `SUPER + ALT + O`:
+The installer links the helper scripts in `~/.local/bin`; launch the profile switcher with `SUPER + ALT + O`:
  
 ```bash
-mkdir -p ~/.local/bin
-ln -sfn "$PWD/scripts/dotfile-switcher" ~/.local/bin/dotfile-switcher
 dotfile-switcher
 ```
  
@@ -527,7 +527,7 @@ On NixOS the Linux configs are linked by a flake using [Home Manager](https://gi
 The modules use `mkOutOfStoreSymlink`, so `~/.config/<name>` points straight at the cloned repo instead of a read-only copy in the Nix store. This is needed because wallust and waypaper write into those folders. Edits to the config files apply immediately, and `home-manager switch` is only needed after changing a `.nix` file.
  
 > [!IMPORTANT]
-> The modules expect the repo at `~/dot-files` and the user `vijfkebabs`. If yours differs, change the path in each `modules/*.nix` and the `homeConfigurations.vijfkebabs` name, `home.username` and `home.homeDirectory` in `flake.nix`.
+> The modules expect the repo at `~/dot-files`. The Home Manager configuration reads `USER` and `HOME` from the environment, so evaluate it with `--impure` and use your username as the configuration name.
  
 ### 1. System config
  
@@ -557,7 +557,7 @@ Add this to `/etc/nixos/configuration.nix` and run `sudo nixos-rebuild switch`:
 git clone https://github.com/vijfkebabs/dot-files.git ~/dot-files
 cd ~/dot-files
 git add -A    # flakes only see files tracked by git
-nix run home-manager/master -- switch --flake .#vijfkebabs
+nix run --impure home-manager/master -- switch --flake ".#$(id -un)" --impure
 ```
  
 If Home Manager complains that an existing folder "would be clobbered", move or remove the old folder first (for example `rm -rf ~/.config/kitty` after saving anything you need), or use `-b backup` to keep a copy.
@@ -565,7 +565,7 @@ If Home Manager complains that an existing folder "would be clobbered", move or 
 After the first run, `programs.home-manager.enable = true` provides the command:
  
 ```bash
-home-manager switch --flake ~/dot-files#vijfkebabs
+home-manager switch --flake ~/dot-files#$(id -un) --impure
 ```
  
 ### 3. First login

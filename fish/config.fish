@@ -72,9 +72,4 @@ if status is-interactive
 
 end
 
-# Created by `pipx` on 2026-10-21 07:21:32
-set PATH $PATH /home/bruinhol/.local/bin
-
-# >>> lyrics launcher >>>
-function lyrics; "/home/bruinhol/lyrics/install.sh" $argv; end
-# <<< lyrics launcher <<<
+fish_add_path "$HOME/.local/bin"

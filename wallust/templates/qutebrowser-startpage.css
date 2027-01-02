@@ -5,6 +5,6 @@
   --iris: #{{color4 | strip}};
   --text: #{{foreground | strip}};
   --muted: #{{color8 | strip}};
-  --wallpaper: url("{{wallpaper}}");
+  --wallpaper: url("current-wallpaper");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

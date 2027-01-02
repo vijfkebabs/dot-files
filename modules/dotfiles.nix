@@ -121,6 +121,8 @@ in
     link "${repo}/scripts/rename-wallpaper";
   home.file.".local/bin/list-wallpapers".source = 
     link "${repo}/scripts/list-wallpapers";
+  home.file.".local/bin/clipboard-control".source =
+    link "${repo}/scripts/clipboard-control";
 
   home.activation.wallustTargets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ${config.home.homeDirectory}/.cache/wallust ${config.home.homeDirectory}/.cache/wal \

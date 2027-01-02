@@ -93,8 +93,6 @@ boxes:
     # ─────────────────────────────────────────
 
     - type: logo
-      logo: /home/bruinhol/.config/dripfetch/logo
-
       # Logo to display.
       # If omitted, the logo is detected from the operating system.
       # Uncomment to force a specific logo.

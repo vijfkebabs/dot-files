@@ -1,5 +1,5 @@
 [hooks]
-pywalfox = '/home/bruinhol/.local/bin/pywalfox update'
+pywalfox = 'pywalfox update'
 
 [templates]
 cava = { template = 'cava.conf',                                  target = '~/.config/cava/themes/wallust' }
@@ -15,7 +15,7 @@ vscode_raw    = { template = "colors",                            target = "~/.c
 pywalfox = { template = "colors-pywalfox.json",                   target = "~/.cache/wal/colors.json" }
 btop = { template = "btop.theme",                                 target = "~/.config/btop/themes/wallust.theme" }
 vencord = { template = "vencord.theme.css",                       target = "~/.config/Vencord/themes/wallust.theme.css" }
-sunbird = { template = "sunbird.theme.css",                       target = "~//.local/share/discord-phoenix/sunbird/themes/wallust.theme.css" }
+sunbird = { template = "sunbird.theme.css",                        target = "~/.local/share/discord-phoenix/sunbird/themes/wallust.theme.css" }
 spicetify = { template = "spicetify.ini",                         target = "~/.config/spicetify/Themes/wallust/color.ini" }
 nvim = { template = "nvim.lua",                                   target = "~/.config/nvim/colors/wallust.lua" }
 yazi = { template = "yazi-theme.toml",                            target = "~/.config/yazi/theme.toml" }

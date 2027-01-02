@@ -42,7 +42,7 @@ image-panel {
     width: 350px;
 
     background-color: @base;
-    background-image: url("/home/bruinhol/.config/rofi/saturn.png", width);
+    background-image: url("~/.config/rofi/saturn.png", width);
 }
 
 content-panel {

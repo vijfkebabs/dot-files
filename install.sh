@@ -41,6 +41,20 @@ declare -A CONFIG_MAP=(
   ["yazi"]=".config/yazi"
 )
 
+LOCAL_BIN_SCRIPTS=(
+  "audio-control"
+  "bluetooth-control"
+  "clipboard-control"
+  "dotfile-switcher"
+  "list-wallpapers"
+  "rename-wallpaper"
+  "toggle-audio-menu"
+  "toggle-bluetooth-menu"
+  "toggle-power-menu"
+  "toggle-wifi-menu"
+  "wifi-control"
+)
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -110,6 +124,28 @@ deploy_item() {
   esac
 }
 
+deploy_local_helper() {
+  local name="$1"
+  local source="$HOME/.config/scripts/$name"
+  local target="$HOME/.local/bin/$name"
+  local link="../../.config/scripts/$name"
+
+  if (( ! DRY_RUN )) && [[ ! -e "$source" ]]; then
+    log_warn "Installed helper not found, skipping: $source"
+    return 2
+  fi
+
+  if [[ -L "$target" && "$(readlink "$target")" == "$link" ]]; then
+    log_info "already linked  .local/bin/$name"
+    return 2
+  fi
+
+  run mkdir -p "$(dirname "$target")" || return 1
+  backup "$target" || return 1
+  run ln -sfn "$link" "$target" || return 1
+  log_ok "linked   .local/bin/$name  ->  .config/scripts/$name"
+}
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -155,6 +191,16 @@ main() {
       *) failed=$((failed + 1)); log_err "Failed: $name" ;;
     esac
   done < <(printf '%s\n' "${!CONFIG_MAP[@]}" | sort)
+
+  for name in "${LOCAL_BIN_SCRIPTS[@]}"; do
+    rc=0
+    deploy_local_helper "$name" || rc=$?
+    case "$rc" in
+      0) deployed=$((deployed + 1)) ;;
+      2) skipped=$((skipped + 1))   ;;
+      *) failed=$((failed + 1)); log_err "Failed helper: $name" ;;
+    esac
+  done
 
   echo
   log_info "Done. Deployed: $deployed, Skipped: $skipped, Failed: $failed"

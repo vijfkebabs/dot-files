@@ -5,6 +5,6 @@
   --iris: #717599;
   --text: #DEB0DC;
   --muted: #8D658D;
-  --wallpaper: url("/home/bruinhol/Pictures/wallpapers/01. Lucid Aurora Tux.png");
+  --wallpaper: url("current-wallpaper");
   --border: color-mix(in srgb, var(--text) 10%, transparent);
 }

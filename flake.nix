@@ -24,6 +24,8 @@
   outputs = inputs@{ self, nixpkgs, nixpkgs-system, home-manager, areofyl-fetch, mangowm, spicetify-nix, discord-phoenix, omen-space, ... }:
     let
       system = "x86_64-linux";
+      username = builtins.getEnv "USER";
+      homeDirectory = builtins.getEnv "HOME";
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;   # vscode, discord, spotify
@@ -67,15 +69,15 @@
         };
       };
 
-      homeConfigurations.vijfkebabs = home-manager.lib.homeManagerConfiguration {
+      homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = { inherit inputs; };
         modules = [
           self.homeManagerModules.default
           areofyl-fetch.homeManagerModules.default
           {
-            home.username = "vijfkebabs";
-            home.homeDirectory = "/home/vijfkebabs";
+            home.username = username;
+            home.homeDirectory = homeDirectory;
             home.stateVersion = "25.11";
             programs.home-manager.enable = true;
             programs.fetch.enable = true;
